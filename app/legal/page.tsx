@@ -26,7 +26,7 @@ function Clause({ id, title, children }: { id: string; title: string; children: 
         <span className="text-emerald-deep/60 font-mono text-sm mt-1 flex-shrink-0 print:text-gray-400">§</span>
         {title}
       </h2>
-      <div className="space-y-4 text-platinum/65 text-sm leading-relaxed print:text-gray-700 print:text-sm">
+      <div className="space-y-4 text-platinum/75 text-sm leading-relaxed print:text-gray-700 print:text-sm">
         {children}
       </div>
     </div>
@@ -34,14 +34,14 @@ function Clause({ id, title, children }: { id: string; title: string; children: 
 }
 
 function Para({ children }: { children: React.ReactNode }) {
-  return <p className="text-platinum/65 print:text-gray-700">{children}</p>;
+  return <p className="text-platinum/75 print:text-gray-700">{children}</p>;
 }
 
 function List({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2 pl-4">
       {items.map((item, i) => (
-        <li key={i} className="flex items-start gap-2.5 text-platinum/60 print:text-gray-700">
+        <li key={i} className="flex items-start gap-2.5 text-platinum/75 print:text-gray-700">
           <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald-deep flex-shrink-0 print:bg-gray-400" />
           <span>{item}</span>
         </li>
@@ -68,10 +68,10 @@ function Table({ rows }: { rows: [string, string][] }) {
         <tbody>
           {rows.map(([label, value], i) => (
             <tr key={i} className="border-b border-white/5 print:border-gray-200">
-              <td className="py-3 pr-6 font-display text-platinum/50 uppercase tracking-wider w-1/3 print:text-gray-500">
+              <td className="py-3 pr-6 font-display text-platinum/75 uppercase tracking-wider w-1/3 print:text-gray-500">
                 {label}
               </td>
-              <td className="py-3 text-platinum/70 print:text-gray-700">{value}</td>
+              <td className="py-3 text-platinum/75 print:text-gray-700">{value}</td>
             </tr>
           ))}
         </tbody>
@@ -179,8 +179,8 @@ const PrivacyContent = () => (
         <table className="w-full text-xs border-collapse">
           <thead>
             <tr className="border-b border-white/10 print:border-gray-300">
-              <th className="py-3 pr-4 text-left font-display text-platinum/40 uppercase tracking-wider print:text-gray-500">Purpose</th>
-              <th className="py-3 pr-4 text-left font-display text-platinum/40 uppercase tracking-wider print:text-gray-500">Legal Basis</th>
+              <th className="py-3 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">Purpose</th>
+              <th className="py-3 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">Legal Basis</th>
             </tr>
           </thead>
           <tbody className="space-y-1">
@@ -198,8 +198,8 @@ const PrivacyContent = () => (
               ["Compliance with legal obligations and court orders", "Legal obligation"],
             ].map(([purpose, basis], i) => (
               <tr key={i} className="border-b border-white/5 print:border-gray-100">
-                <td className="py-3 pr-4 text-platinum/65 print:text-gray-700">{purpose}</td>
-                <td className="py-3 text-emerald-deep/80 font-display text-[11px] print:text-gray-600">{basis}</td>
+                <td className="py-3 pr-4 text-platinum/75 print:text-gray-700">{purpose}</td>
+                <td className="py-3 text-emerald-deep font-display text-[11px] print:text-gray-600">{basis}</td>
               </tr>
             ))}
           </tbody>
@@ -689,7 +689,7 @@ const CookieContent = () => (
             <thead>
               <tr className="border-b border-white/10 print:border-gray-300">
                 {["Cookie Name", "Purpose", "Duration"].map(h => (
-                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/40 uppercase tracking-wider print:text-gray-500">{h}</th>
+                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -701,8 +701,8 @@ const CookieContent = () => (
               ].map(([name, purpose, duration], i) => (
                 <tr key={i} className="border-b border-white/5 print:border-gray-100">
                   <td className="py-2 pr-4 font-mono text-emerald-deep/70 print:text-gray-600">{name}</td>
-                  <td className="py-2 pr-4 text-platinum/60 print:text-gray-700">{purpose}</td>
-                  <td className="py-2 text-platinum/50 print:text-gray-600">{duration}</td>
+                  <td className="py-2 pr-4 text-platinum/75 print:text-gray-700">{purpose}</td>
+                  <td className="py-2 text-platinum/75 print:text-gray-600">{duration}</td>
                 </tr>
               ))}
             </tbody>
@@ -721,7 +721,7 @@ const CookieContent = () => (
             <thead>
               <tr className="border-b border-white/10 print:border-gray-300">
                 {["Cookie Name", "Purpose", "Duration"].map(h => (
-                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/40 uppercase tracking-wider print:text-gray-500">{h}</th>
+                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -732,8 +732,8 @@ const CookieContent = () => (
               ].map(([name, purpose, duration], i) => (
                 <tr key={i} className="border-b border-white/5 print:border-gray-100">
                   <td className="py-2 pr-4 font-mono text-emerald-deep/70 print:text-gray-600">{name}</td>
-                  <td className="py-2 pr-4 text-platinum/60 print:text-gray-700">{purpose}</td>
-                  <td className="py-2 text-platinum/50 print:text-gray-600">{duration}</td>
+                  <td className="py-2 pr-4 text-platinum/75 print:text-gray-700">{purpose}</td>
+                  <td className="py-2 text-platinum/75 print:text-gray-600">{duration}</td>
                 </tr>
               ))}
             </tbody>
@@ -1128,7 +1128,7 @@ export default function LegalPage() {
         <div className="no-print fixed top-0 inset-x-0 z-50 glass border-b border-white/5">
           <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
             <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-              <ArrowLeft size={14} className="text-platinum/40 group-hover:text-emerald-glow transition-colors" />
+              <ArrowLeft size={14} className="text-platinum/75 group-hover:text-emerald-glow transition-colors" />
               <Image
                 src="/assets/ecadel_logos_icons/ecadel_logo_dark_512.png"
                 alt="ECADEL GROUP"
@@ -1136,7 +1136,7 @@ export default function LegalPage() {
                 height={24}
                 className="opacity-60 object-contain"
               />
-              <span className="font-display text-xs tracking-[0.15em] text-platinum/50 group-hover:text-softwhite transition-colors uppercase">
+              <span className="font-display text-xs tracking-[0.15em] text-platinum/75 group-hover:text-softwhite transition-colors uppercase">
                 ECADEL GROUP
               </span>
             </Link>
@@ -1150,7 +1150,7 @@ export default function LegalPage() {
                   className={`flex-shrink-0 px-4 py-1.5 text-xs tracking-wide font-display transition-all duration-200 ${
                     activeDoc.id === doc.id
                       ? "text-emerald-glow border-b border-emerald-deep bg-emerald-deep/5"
-                      : "text-platinum/50 hover:text-softwhite"
+                      : "text-platinum/75 hover:text-softwhite"
                   }`}
                 >
                   {doc.label}
@@ -1162,7 +1162,7 @@ export default function LegalPage() {
             <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 onClick={copyLink}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] text-platinum/50 hover:text-softwhite border border-white/8 hover:border-white/15 transition-all duration-200"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] text-platinum/75 hover:text-softwhite border border-white/10 hover:border-white/15 transition-all duration-200"
                 title="Copy link"
               >
                 {copied ? <Check size={12} className="text-emerald-glow" /> : <Link2 size={12} />}
@@ -1170,7 +1170,7 @@ export default function LegalPage() {
               </button>
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] text-platinum/50 hover:text-softwhite border border-white/8 hover:border-white/15 transition-all duration-200"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] text-platinum/75 hover:text-softwhite border border-white/10 hover:border-white/15 transition-all duration-200"
                 title="Print"
               >
                 <Printer size={12} />
@@ -1183,7 +1183,7 @@ export default function LegalPage() {
         {/* ── Print Header ── */}
         <div className="hidden print:block pt-8 pb-6 border-b border-gray-200 mb-8">
           <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">ECADEL GROUP LIMITED — Legal Document</p>
-          <h1 className="text-2xl font-bold text-gray-900">{activeDoc.label}</h1>
+          <p className="text-2xl font-bold text-gray-900">{activeDoc.label}</p>
           <p className="text-xs text-gray-500 mt-1">Effective: {activeDoc.effectiveDate}</p>
         </div>
 
@@ -1193,7 +1193,7 @@ export default function LegalPage() {
           {/* ── Sidebar TOC ── */}
           <aside className="no-print hidden lg:block w-56 flex-shrink-0">
             <div className="sticky top-24 space-y-1">
-              <p className="text-[10px] tracking-[0.3em] uppercase text-platinum/30 font-display mb-4">
+              <p className="text-[10px] tracking-[0.3em] uppercase text-platinum/75 font-display mb-4">
                 Contents
               </p>
               {activeDoc.sections.map((sec) => (
@@ -1207,7 +1207,7 @@ export default function LegalPage() {
                   className={`flex items-center gap-2 py-1.5 text-xs transition-all duration-150 group ${
                     activeSection === sec.id
                       ? "text-emerald-glow"
-                      : "text-platinum/40 hover:text-platinum/70"
+                      : "text-platinum/75 hover:text-platinum/75"
                   }`}
                 >
                   <ChevronRight
@@ -1224,23 +1224,23 @@ export default function LegalPage() {
           <main ref={contentRef} className="flex-1 min-w-0 print-area">
 
             {/* Document header */}
-            <div className="mb-12 pb-8 border-b border-white/8 print:hidden">
+            <div className="mb-12 pb-8 border-b border-white/10 print:hidden">
               <span className="inline-block text-[10px] tracking-[0.3em] uppercase text-emerald-glow font-display mb-4">
                 Legal Document
               </span>
               <h1 className="font-display font-bold text-3xl md:text-4xl text-softwhite mb-4">
                 {activeDoc.label}
               </h1>
-              <div className="flex flex-wrap gap-x-8 gap-y-1 text-xs text-platinum/40">
-                <span>Effective: <span className="text-platinum/60">{activeDoc.effectiveDate}</span></span>
-                <span>Last reviewed: <span className="text-platinum/60">{activeDoc.lastReviewed}</span></span>
-                <span>Jurisdiction: <span className="text-platinum/60">Republic of Uganda</span></span>
+              <div className="flex flex-wrap gap-x-8 gap-y-1 text-xs text-platinum/75">
+                <span>Effective: <span className="text-platinum/75">{activeDoc.effectiveDate}</span></span>
+                <span>Last reviewed: <span className="text-platinum/75">{activeDoc.lastReviewed}</span></span>
+                <span>Jurisdiction: <span className="text-platinum/75">Republic of Uganda</span></span>
               </div>
             </div>
 
             {/* Legal preamble notice */}
             <div className="mb-10 p-5 border border-emerald-deep/20 bg-emerald-deep/5 print:border-gray-300 print:bg-gray-50">
-              <p className="text-xs text-platinum/55 leading-relaxed print:text-gray-600">
+              <p className="text-xs text-platinum/75 leading-relaxed print:text-gray-600">
                 <strong className="text-softwhite/70 print:text-gray-800">Important Notice:</strong>{" "}
                 This document constitutes a legally binding agreement between you and ECADEL GROUP LIMITED.
                 Please read it carefully. If you have questions, contact us at{" "}
@@ -1255,13 +1255,13 @@ export default function LegalPage() {
             </div>
 
             {/* Document footer */}
-            <div className="mt-16 pt-8 border-t border-white/8 print:border-gray-200">
+            <div className="mt-16 pt-8 border-t border-white/10 print:border-gray-200">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <p className="font-display font-semibold text-softwhite text-sm print:text-gray-900">
                     ECADEL GROUP LIMITED
                   </p>
-                  <p className="text-platinum/40 text-xs mt-0.5 print:text-gray-500">
+                  <p className="text-platinum/75 text-xs mt-0.5 print:text-gray-500">
                     Kampala, Uganda · {activeDoc.label} · Effective {activeDoc.effectiveDate}
                   </p>
                 </div>
@@ -1272,7 +1272,7 @@ export default function LegalPage() {
                       <button
                         key={d.id}
                         onClick={() => switchDoc(d)}
-                        className="text-xs text-platinum/40 hover:text-emerald-glow transition-colors"
+                        className="text-xs text-platinum/75 hover:text-emerald-glow transition-colors"
                       >
                         {d.label}
                       </button>

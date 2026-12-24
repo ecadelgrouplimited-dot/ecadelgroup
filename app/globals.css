@@ -2,28 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Theme ────────────────────────────────────────────────────────────────
+   Every colour on the site comes from here, as "R G B" so Tailwind can apply
+   opacity. A client page may override --c-gold and --c-gold-2 on its wrapper. */
 :root {
-  /* Brand backgrounds */
-  --obsidian: #060608;
-  --graphite: #0E1018;
-  --carbon: #131720;
-  --navy: #141928;
-  /* Brand accent — gold */
-  --gold: #C8A96E;
-  --gold-light: #D4B97E;
-  --gold-dim: rgba(200, 169, 110, 0.5);
-  /* Text */
-  --cream: #F0EDE6;
-  --text-primary: #E8E4DC;
-  --text-secondary: #9A9590;
-  --text-muted: #5A5650;
-  --muted-border: rgba(255, 255, 255, 0.07);
-  /* Legacy aliases kept for compatibility */
-  --emerald: #C8A96E;
-  --emerald-glow: #D4B97E;
-  --platinum: #9A9590;
-  --softwhite: #F0EDE6;
+  color-scheme: dark;
+  --c-page: 6 6 8;
+  --c-surface: 14 16 24;
+  --c-raised: 19 23 32;
+  --c-alert: 248 113 113;
+  --c-gold: 200 169 110;
+  --c-gold-2: 212 185 126;
+  --c-steel: 139 167 199;
+  --c-text: 240 237 230;
+  --c-text-2: 200 196 190;
+  --c-line: 255 255 255;
+  --c-shadow: 0 0 0;
 }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-page: 250 248 243;
+  --c-surface: 241 237 228;
+  --c-raised: 255 255 255;
+  --c-alert: 176 32 32;
+  --c-gold: 125 91 28;
+  --c-gold-2: 104 74 18;
+  --c-steel: 52 86 124;
+  --c-text: 22 21 26;
+  --c-text-2: 44 42 46;
+  --c-line: 30 26 18;
+  --c-shadow: 120 104 76;
+}
+:root {
+  --gold: rgb(var(--c-gold));
+  --gold-light: rgb(var(--c-gold-2));
+  --steel: rgb(var(--c-steel));
+  --obsidian: rgb(var(--c-page));
+  --graphite: rgb(var(--c-surface));
+  --carbon: rgb(var(--c-raised));
+  --cream: rgb(var(--c-text));
+}
+/* A client's own colour, set by the page as --a-dark and --a-light. */
+.client-accent { --c-gold: var(--a-dark); --c-gold-2: var(--a-dark); --gold: rgb(var(--a-dark)); --gold-light: rgb(var(--a-dark)); }
+:root[data-theme="light"] .client-accent { --c-gold: var(--a-light); --c-gold-2: var(--a-light); --gold: rgb(var(--a-light)); --gold-light: rgb(var(--a-light)); }
 
 * {
   box-sizing: border-box;
@@ -70,8 +91,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(200, 169, 110, 0.25);
-  color: #F0EDE6;
+  background-color: rgb(var(--c-gold) / 0.25);
+  color: var(--cream);
 }
 
 /* ── Typography polish ────────────────────────────────────────────────────── */
@@ -85,15 +106,15 @@ p {
 /* ── Focus visibility ─────────────────────────────────────────────────────── */
 /* The page hides the native cursor, so keyboard affordance has to be explicit. */
 :focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 a:focus-visible,
 button:focus-visible,
 [role="tab"]:focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(200, 169, 110, 0.12);
+  box-shadow: 0 0 0 4px rgb(var(--c-gold) / 0.12);
 }
 
 /* Skip link — first tab stop, invisible until focused. */
@@ -124,7 +145,7 @@ button:focus-visible,
   background: var(--obsidian);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, var(--gold), rgba(200, 169, 110, 0.45));
+  background: linear-gradient(to bottom, var(--gold), rgb(var(--c-gold) / 0.45));
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -148,23 +169,23 @@ body::after {
 
 /* glass effect */
 .glass {
-  background: rgba(14, 16, 24, 0.7);
+  background: rgb(var(--c-surface) / 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 169, 110, 0.08);
+  border: 1px solid rgb(var(--c-gold) / 0.08);
 }
 
 /* grid background — gold tint */
 .bg-intelligence-grid {
   background-image:
-    linear-gradient(rgba(200, 169, 110, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 169, 110, 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(var(--c-gold) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-gold) / 0.035) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 /* gold glow text */
 .text-glow {
-  text-shadow: 0 0 30px rgba(200, 169, 110, 0.45);
+  text-shadow: 0 0 30px rgb(var(--c-gold) / 0.45);
 }
 
 /* line clamp utilities */
@@ -185,12 +206,12 @@ body::after {
 [id*="clone-widget"],
 [class*="chat-bubble-btn"],
 [class*="widget-launcher"] {
-  background: rgba(6, 6, 8, 0.97) !important;
+  background: rgb(var(--c-page) / 0.97) !important;
   background-image: none !important;
-  border: 1px solid rgba(200, 169, 110, 0.42) !important;
+  border: 1px solid rgb(var(--c-gold) / 0.42) !important;
   border-radius: 3px !important;
-  color: #C8A96E !important;
-  box-shadow: 0 0 28px rgba(200, 169, 110, 0.18), 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+  color: var(--gold) !important;
+  box-shadow: 0 0 28px rgb(var(--c-gold) / 0.18), 0 8px 32px rgb(var(--c-shadow) / 0.55) !important;
   font-family: "Space Grotesk", sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
@@ -203,9 +224,43 @@ body::after {
 [class*="pame-widget"] *,
 [class*="pame-clone"] *,
 [class*="clone-widget"] * {
-  color: #C8A96E !important;
-  fill: #C8A96E !important;
+  color: var(--gold) !important;
+  fill: var(--gold) !important;
 }
+
+/* Cards rise as they enter the screen. Browsers without scroll timelines, and
+   readers who prefer less motion, simply see the finished page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: 0.25; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Buttons and links on the newer pages */
+@layer components {
+  main section h2, main section h3 { scroll-margin-top: 7rem; }
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-6; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 px-6 py-3 text-center font-display text-[15px] font-semibold transition-colors duration-200; }
+  .btn-main { @apply bg-emerald-deep text-obsidian hover:bg-emerald-glow; }
+  .btn-line { @apply border border-white/25 text-softwhite hover:border-emerald-deep hover:text-emerald-glow; }
+  .link { @apply inline-flex items-center gap-1.5 font-medium text-emerald-glow underline decoration-emerald-deep/40 underline-offset-4 transition-colors hover:decoration-emerald-deep; }
+  .h-page { @apply font-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-softwhite sm:text-6xl; }
+  .h-section { @apply font-display text-[1.875rem] font-bold leading-[1.12] tracking-[-0.02em] text-softwhite sm:text-[2.75rem]; }
+  .lead { @apply max-w-[62ch] text-lg leading-relaxed text-platinum/90; }
+}
+
+.fab-whatsapp { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 10px 30px rgb(6 6 8 / 0.35); }
+@media print { .fab-whatsapp { display: none; } }
+
+dialog::backdrop { background: rgb(6 6 8 / 0.88); }
 
 /* section transitions */
 .section-fade-in {
@@ -248,3 +303,53 @@ body::after {
     z-index: auto !important;
   }
 }
+
+/* ── The story: light that stays on ───────────────────────────────────────── */
+/* .night keeps a section dark in both themes, by using the dark colours inside it. */
+.night {
+  color-scheme: dark;
+  --c-page: 7 8 15; --c-surface: 15 17 32; --c-raised: 24 27 48;
+  --c-gold: 232 180 96; --c-gold-2: 246 201 125; --c-steel: 139 167 199;
+  --c-text: 246 241 231; --c-text-2: 208 206 212; --c-line: 255 255 255; --c-shadow: 0 0 0;
+  --gold: rgb(var(--c-gold)); --gold-light: rgb(var(--c-gold-2)); --cream: rgb(var(--c-text)); --obsidian: rgb(var(--c-page));
+  background-color: rgb(var(--c-page));
+  color: rgb(var(--c-text));
+}
+.client-accent .night { --c-gold: var(--a-dark); --c-gold-2: var(--a-dark); }
+/* Nightfall, with a full-dark sky laid over it when the power goes. */
+.stage { background-image: linear-gradient(#14163A 0%, #2B2350 34%, #6A3B55 58%, #C0703F 78%); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -20; background: linear-gradient(#04050B, #0B0F26 80%); opacity: 0; transition: opacity 1.1s ease; }
+.stage[data-power="off"]::before { opacity: 1; }
+/* Words sit on the sky: this darkens it behind them, and stays behind the street so no light is dimmed. */
+.stage::after { content: ""; position: absolute; inset: 0; z-index: -15; pointer-events: none; background: linear-gradient(100deg, rgb(10 11 28 / 0.8) 0%, rgb(10 11 28 / 0.55) 42%, transparent 72%); }
+.scene { position: absolute; inset: auto 0 0 0; width: 100%; height: 330px; }
+@media (min-width: 640px) { .scene { height: 78%; } }
+.s-stars { opacity: 0.12; transition: opacity 1.8s ease 0.3s; }
+.s-grid { transition: opacity 0.12s linear; }
+.s-wire { stroke: #07080F; stroke-width: 2.2; }
+[data-power="off"] .s-stars { opacity: 0.95; }
+[data-power="off"] .s-grid { opacity: 0; animation: power-fails 0.95s linear; }
+[data-power="back"] .s-grid { transition: opacity 0.5s ease; }
+[data-power="back"] .s-wire { stroke: #F2B45E; transition: stroke 0.6s ease; }
+/* Two dips, then dark. Never more than three flashes in a second. */
+@keyframes power-fails { 0%, 14% { opacity: 1; } 20% { opacity: 0.25; } 48% { opacity: 0.85; } 62% { opacity: 0.12; } 100% { opacity: 0; } }
+
+.breaker { position: relative; width: 58px; height: 88px; flex: none; border: 2px solid rgb(var(--c-text) / 0.75); background: #101226; }
+@media (min-width: 1024px) { .breaker { width: 84px; height: 136px; } }
+.breaker-lever { position: absolute; top: 6px; left: 6px; right: 6px; height: calc(50% - 6px); background: rgb(var(--c-gold)); transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.2s; box-shadow: inset 0 -7px 0 rgb(0 0 0 / 0.28), 0 0 26px rgb(var(--c-gold) / 0.45); }
+.breaker[aria-checked="false"] .breaker-lever { transform: translateY(100%); background: #5A5F86; box-shadow: inset 0 7px 0 rgb(0 0 0 / 0.28); }
+
+.light-ring { transition: opacity 0.7s ease; }
+
+/* Page headers: the same street, after the power has gone. */
+.nightfall { background-image: linear-gradient(#070918, #141838 85%); }
+.nightfall .scene { inset: auto 0 0 auto; height: 100%; width: min(100%, 900px); -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+@media (max-width: 1023px) { .nightfall .scene { height: 210px; -webkit-mask-image: none; mask-image: none; } }
+
+/* Each reality brightens as it is reached. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reality { animation: switch-on linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+  }
+}
+@keyframes switch-on { from { opacity: 0.3; } to { opacity: 1; } }

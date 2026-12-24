@@ -9,43 +9,43 @@ const partnerCategories = [
     icon: Landmark,
     title: "Governments & Agencies",
     desc: "National road authorities, transport ministries, and civic agencies deploying SafeRoad intelligence dashboards and public safety infrastructure.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Globe,
     title: "NGOs & Donor Bodies",
     desc: "Foundations, bilateral agencies, and international development bodies using SBB's NGO Mode for USAID/EU-standard grant accounting and donor reporting.",
-    accent: "#8BA7C7",
+    accent: "var(--steel)",
   },
   {
     icon: Shield,
     title: "Insurance Companies",
     desc: "Live driver risk scoring and fleet telematics via SafeRoad APIs — enabling intelligent, usage-based insurance products for African carriers.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Building2,
     title: "Enterprises & SMEs",
     desc: "African businesses across 6 markets — Uganda, Kenya, Nigeria, Ghana, Tanzania, Rwanda — running operations on SBB's full-stack platform.",
-    accent: "#8BA7C7",
+    accent: "var(--steel)",
   },
   {
     icon: Layers,
     title: "Payment Providers",
     desc: "Live integrations with Paystack, Flutterwave, and M-Pesa STK Push — embedded across SBB's invoice checkout and payment infrastructure.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Car,
     title: "Tax Authorities",
     desc: "eTIMS-compliant invoice signing for Kenya KRA and Nigeria FIRS — real-time submission to tax authorities built into SBB's compliance layer.",
-    accent: "#8BA7C7",
+    accent: "var(--steel)",
   },
   {
     icon: FlaskConical,
     title: "Research Institutions",
     desc: "Universities and research bodies advancing African intelligence systems, policy intelligence, and data science in partnership with ECADEL GROUP LIMITED.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function Partnerships() {
             <motion.line key={i}
               x1={`${na.x}%`} y1={`${na.y}%`}
               x2={`${nb.x}%`} y2={`${nb.y}%`}
-              stroke="#C8A96E" strokeWidth="0.06"
+              stroke="var(--gold)" strokeWidth="0.06"
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 0.12 } : {}}
               transition={{ duration: 1, delay: 0.4 + i * 0.05 }}
@@ -90,7 +90,7 @@ export default function Partnerships() {
         {NET_NODES.map((n, i) => (
           <motion.circle key={i}
             cx={`${n.x}%`} cy={`${n.y}%`} r="0.25%"
-            fill="#C8A96E"
+            fill="var(--gold)"
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 0.35 } : {}}
             transition={{ duration: 0.4, delay: 0.5 + i * 0.04 }}
@@ -115,13 +115,13 @@ export default function Partnerships() {
             className="font-display font-bold text-4xl md:text-5xl text-softwhite leading-tight"
           >
             Built for
-            <br /><span style={{ color: "#C8A96E" }}>Institutional Scale</span>
+            <br /><span style={{ color: "var(--gold)" }}>Institutional Scale</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-platinum/68 max-w-md text-sm leading-relaxed"
+            className="text-platinum/75 max-w-md text-sm leading-relaxed"
           >
             ECADEL GROUP LIMITED is positioned to partner with the institutions and
             organisations that shape African infrastructure — from national governments
@@ -141,38 +141,38 @@ export default function Partnerships() {
               {/* Hover glow */}
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
-                style={{ background: `radial-gradient(ellipse 80% 60% at 0% 0%, ${cat.accent}06 0%, transparent 65%)` }}
+                style={{ background: `radial-gradient(ellipse 80% 60% at 0% 0%, color-mix(in srgb, ${cat.accent} 2%, transparent) 0%, transparent 65%)` }}
               />
 
               {/* Icon box */}
               <div
                 className="w-11 h-11 flex items-center justify-center border mb-6 relative transition-all duration-300"
                 style={{
-                  borderColor: `${cat.accent}20`,
-                  background: `${cat.accent}06`,
+                  borderColor: `color-mix(in srgb, ${cat.accent} 13%, transparent)`,
+                  background: `color-mix(in srgb, ${cat.accent} 2%, transparent)`,
                 }}
               >
                 <cat.icon
                   size={16}
-                  style={{ color: `${cat.accent}70` }}
+                  style={{ color: `color-mix(in srgb, ${cat.accent} 44%, transparent)` }}
                   className="group-hover:scale-110 transition-all duration-200"
                 />
                 {/* Icon glow on hover */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ boxShadow: `0 0 12px ${cat.accent}25, inset 0 0 8px ${cat.accent}10` }}
+                  style={{ boxShadow: `0 0 12px color-mix(in srgb, ${cat.accent} 15%, transparent), inset 0 0 8px color-mix(in srgb, ${cat.accent} 6%, transparent)` }}
                 />
               </div>
 
               <h3 className="font-display font-semibold text-softwhite text-sm mb-3 tracking-wide group-hover:text-white transition-colors duration-200">
                 {cat.title}
               </h3>
-              <p className="text-platinum/65 text-xs leading-relaxed">{cat.desc}</p>
+              <p className="text-platinum/75 text-xs leading-relaxed">{cat.desc}</p>
 
               {/* Bottom sweep */}
               <div
                 className="absolute bottom-0 left-0 h-px w-0 group-hover:w-full transition-all duration-500"
-                style={{ background: `linear-gradient(to right, ${cat.accent}60, transparent)` }}
+                style={{ background: `linear-gradient(to right, color-mix(in srgb, ${cat.accent} 38%, transparent), transparent)` }}
               />
             </motion.div>
           ))}
@@ -191,7 +191,7 @@ export default function Partnerships() {
             {/* Background pulse */}
             <motion.div
               className="absolute inset-0 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse 100% 80% at 50% 100%, rgba(200,169,110,0.06) 0%, transparent 70%)" }}
+              style={{ background: "radial-gradient(ellipse 100% 80% at 50% 100%, rgb(var(--c-gold) / 0.06) 0%, transparent 70%)" }}
               animate={{ opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 4, repeat: Infinity }}
             />
@@ -201,14 +201,14 @@ export default function Partnerships() {
               <h3 className="font-display font-semibold text-softwhite text-base mb-3 tracking-wide">
                 Become a Partner
               </h3>
-              <p className="text-platinum/65 text-sm leading-relaxed">
+              <p className="text-platinum/75 text-sm leading-relaxed">
                 Ready to build Africa&apos;s intelligence infrastructure together?
                 We want to hear from you.
               </p>
             </div>
 
             <a
-              href="#contact"
+              href="/contact"
               className="group/link mt-8 inline-flex items-center gap-2 text-xs text-emerald-glow border-b border-emerald-deep/40 pb-0.5 hover:border-emerald-glow transition-all duration-200"
             >
               Get in touch

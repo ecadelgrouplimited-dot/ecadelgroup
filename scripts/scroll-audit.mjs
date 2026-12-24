@@ -57,10 +57,10 @@ const PROBE = `(async () => {
   jump(0, window.scrollY);
 
   // 3. fixed elements must still pin to the viewport after scrolling
-  const nav = document.querySelector("nav");
+  const nav = document.querySelector("header");
   const navRect = nav ? nav.getBoundingClientRect() : null;
   out.navTop = navRect ? Math.round(navRect.top) : null;
-  out.navFixed = nav ? getComputedStyle(nav).position === "fixed" : null;
+  out.navFixed = nav ? getComputedStyle(nav).position === "sticky" : null;
   const skips = Array.from(document.querySelectorAll("a.skip-link"));
   out.skipLinkTop = skips.length ? Math.round(skips[0].getBoundingClientRect().top) : null;
 
@@ -72,11 +72,9 @@ const PROBE = `(async () => {
   out.progressBarFound = !!bar;
   out.progressScale = bar ? Math.round(new DOMMatrixReadOnly(getComputedStyle(bar).transform).a * 100) / 100 : null;
 
-  // 5. the scroll-to-top control appears once scrolled
-  const up = Array.from(document.querySelectorAll("button")).find(
-    (b) => (b.getAttribute("aria-label") || "") === "Scroll to top"
-  );
-  out.scrollTopButtonVisible = up ? up.getBoundingClientRect().width > 0 : false;
+  // 5. the WhatsApp button stays on screen
+  const fab = document.querySelector(".fab-whatsapp")?.getBoundingClientRect();
+  out.fabOnScreen = !!fab && fab.width > 0 && fab.bottom <= window.innerHeight && fab.right <= window.innerWidth;
 
   // 6. nothing may be clipped off the right edge
   out.offRightEdge = Array.from(document.querySelectorAll("body *")).filter((el) => {
@@ -150,10 +148,10 @@ check(r.pageIsTaller, "page is taller than the viewport", `${r.docHeight}px cont
 check(r.scrolledY === 1500, "vertical scrolling works", `scrollY after scrollTo(0,1500) = ${r.scrolledY}`);
 check(r.scrolledX === 0, "horizontal scrolling is impossible", `scrollX after instant scrollTo(250) = ${r.scrolledX} (scrollable overflow ${r.maxHorizontalScroll}px)`);
 check(r.backToTopY === 0, "scrolling back to the top works", `scrollY = ${r.backToTopY}`);
-check(r.navFixed && r.navTop === 0, "fixed nav stays pinned after scrolling", `position ${r.navFixed}, top ${r.navTop}px`);
+check(r.navFixed && r.navTop === 0, "sticky header stays pinned after scrolling", `sticky ${r.navFixed}, top ${r.navTop}px`);
 check(r.skipLinkTop !== null, "skip link still in the layer", `top ${r.skipLinkTop}px`);
 check(r.progressBarFound && r.progressScale > 0, "scroll-driven progress bar is being driven", `scaleX ${r.progressScale}`);
-check(r.scrollTopButtonVisible, "scroll-to-top control appears after scrolling");
+check(r.fabOnScreen, "WhatsApp button stays on screen after scrolling");
 check(r.offRightEdge === 0, "nothing rendered past the right edge", `${r.offRightEdge} element(s)`);
 
 ws.close(); proc.kill();

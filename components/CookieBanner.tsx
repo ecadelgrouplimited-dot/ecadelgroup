@@ -46,13 +46,13 @@ export default function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9998] w-[calc(100%-3rem)] max-w-2xl"
+          className="fixed bottom-24 left-4 right-4 z-[9998] max-w-2xl lg:bottom-6 lg:left-6"
           role="dialog"
           aria-label="Cookie consent"
         >
           <div
-            className="glass border border-white/8 px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5"
-            style={{ boxShadow: "0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,110,0.08)" }}
+            className="glass border border-white/10 px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5"
+            style={{ boxShadow: "0 8px 40px rgb(var(--c-shadow) / 0.6), 0 0 0 1px rgb(var(--c-gold) / 0.08)" }}
           >
             {/* Icon */}
             <div className="flex-shrink-0 w-9 h-9 border border-emerald-deep/30 flex items-center justify-center text-emerald-deep">
@@ -64,7 +64,7 @@ export default function CookieBanner() {
               <p className="text-softwhite/90 text-sm font-display font-medium mb-0.5">
                 This site uses cookies
               </p>
-              <p className="text-platinum/68 text-xs leading-relaxed">
+              <p className="text-platinum/75 text-xs leading-relaxed">
                 We use strictly necessary cookies and optional analytics cookies to improve your
                 experience.{" "}
                 <Link
@@ -80,20 +80,20 @@ export default function CookieBanner() {
             <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 onClick={decline}
-                className="px-4 py-2 text-xs text-platinum/72 hover:text-softwhite border border-white/8 hover:border-white/15 transition-all duration-200 tracking-wide"
+                className="px-4 py-2 text-xs text-platinum/75 hover:text-softwhite border border-white/10 hover:border-white/15 transition-all duration-200 tracking-wide"
               >
                 Decline
               </button>
               <button
                 onClick={accept}
                 className="px-5 py-2 text-xs text-softwhite bg-emerald-deep hover:bg-emerald-glow transition-all duration-200 tracking-wide font-medium"
-                style={{ boxShadow: "0 0 16px rgba(200,169,110,0.3)" }}
+                style={{ boxShadow: "0 0 16px rgb(var(--c-gold) / 0.3)" }}
               >
                 Accept All
               </button>
               <button
                 onClick={decline}
-                className="p-1.5 text-platinum/50 hover:text-platinum/70 transition-colors"
+                className="p-1.5 text-platinum/75 hover:text-platinum/75 transition-colors"
                 aria-label="Dismiss"
               >
                 <X size={14} />

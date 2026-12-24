@@ -13,9 +13,9 @@
 2. [Tech Stack](#2-tech-stack)
 3. [Local Development](#3-local-development)
 4. [Project Structure](#4-project-structure)
-5. [Page Sections — What Each File Controls](#5-page-sections--what-each-file-controls)
+5. [Pages — Where the Content Lives](#5-pages--where-the-content-lives)
 6. [Making Content Changes](#6-making-content-changes)
-7. [Adding a New Section](#7-adding-a-new-section)
+7. [Theme](#7-theme)
 8. [Contact Form & Email](#8-contact-form--email)
 9. [Deployment — GitHub to VPS](#9-deployment--github-to-vps)
 10. [Environment Variables](#10-environment-variables)
@@ -33,9 +33,9 @@
 This is the official corporate website for **ECADEL GROUP LIMITED** — a digital infrastructure and systems conglomerate headquartered in Kampala, Uganda.
 
 The site showcases:
-- The seven group platforms (SBB, PAME AI, SafeRoad UG, Hapa, PROSEQ, Akili Code OS, Kazi OS)
-- Client-facing services (software dev, mobile/web, hosting, consultancy, AI integration)
-- Delivered client projects (FLEETS.HQ, Reberon Hotel & "The House" HMS, Neptune Guards Ltd, Reberon Investments, 256 Logistics, Einstein Rising Canada, Bunyonyi Resort, Simon Sharp, Ambrosoli)
+- The seven group platforms (SBB, PAME AI, SafeRoad UG, Hapa, PROSEQ, Akili OS, Kazi OS)
+- What the company builds: any kind of software, at any size, for African conditions
+- Delivered client projects (FLEETS.HQ, Reberon Hotel & "The House" HMS, Neptune Guards Ltd, Reberon Investments, 256 Logistics, Einstein Rising Canada, Simon Sharp, Ambrosoli)
 - ECADEL LABS — the research and innovation engine
 - Client testimonials
 - Leadership team
@@ -100,7 +100,7 @@ The site runs at **http://localhost:3000**
 | `npm run lint` | Run ESLint |
 | `npm run audit` | Responsive audit — no horizontal overflow, nav fits, form fields labelled (needs `npm run start` running, and Chrome) |
 | `npm run audit:scroll` | Scroll audit — asserts vertical scrolling works, horizontal scrolling is impossible, and fixed/scroll-driven behaviour survives the viewport clip |
-| `npm run audit:reduced-motion` | Accessibility audit — asserts reduced motion is honoured, the intro is skipped and the native cursor returns |
+| `npm run audit:reduced-motion` | Accessibility audit — asserts nothing keeps moving and the native cursor returns |
 
 There is no unit-test suite; `npm run lint` is the automated gate, and the three `npm run
 audit*` scripts are how layout, scroll and accessibility regressions get caught (see §16).
@@ -112,261 +112,101 @@ old chunk manifest, the stylesheet 404s, and an unstyled page audits clean.
 ## 4. Project Structure
 
 ```
-ecadel group/
-├── app/
-│   ├── api/
-│   │   └── contact/
-│   │       └── route.ts        # Contact form API — sends emails
-│   ├── legal/
-│   │   └── page.tsx            # Privacy, Terms, Cookies, DPA
-│   ├── globals.css             # Global styles + Tailwind base
-│   ├── layout.tsx              # Root layout: metadata, SEO, schema.org
-│   ├── not-found.tsx           # 404 page
-│   ├── page.tsx                # Homepage — assembles all sections
-│   └── sitemap.ts              # Auto-generated sitemap.xml
-│
-├── components/
-│   ├── sections/               # One file per page section
-│   │   ├── HeroSection.tsx
-│   │   ├── MarqueeStrip.tsx
-│   │   ├── CompanyOverview.tsx
-│   │   ├── StatsSection.tsx
-│   │   ├── StrategicFocus.tsx
-│   │   ├── Services.tsx        # Client services offering
-│   │   ├── FlagshipProjects.tsx# 6 group platforms
-│   │   ├── AkiliOSFeature.tsx  # Akili Code OS — featured product + models
-│   │   ├── EcadelLabs.tsx      # ECADEL LABS — The Engine
-│   │   ├── ClientProjects.tsx  # Delivered client work
-│   │   ├── Testimonials.tsx    # Client testimonials carousel
-│   │   ├── WhyAfrica.tsx
-│   │   ├── Leadership.tsx
-│   │   ├── TechSystems.tsx
-│   │   ├── Partnerships.tsx
-│   │   ├── FutureVision.tsx
-│   │   ├── Contact.tsx         # Contact form
-│   │   └── Footer.tsx
-│   ├── CookieBanner.tsx
-│   ├── CustomCursor.tsx
-│   ├── LoadingScreen.tsx
-│   ├── Navbar.tsx              # Navigation + mobile menu
-│   ├── UIExtras.tsx            # Scroll progress + scroll-to-top
-│   └── ui/
-│       └── cn.ts               # Tailwind class merge utility
-│
-├── docs/
-│   └── ecadel_group_profile.html  # Standalone company profile (v1.2)
-│
-├── public/
-│   ├── assets/
-│   │   └── ecadel_logos_icons/ # All logo variants (dark/light/transparent)
-│   ├── og-image.png            # Social share image (1200×630)
-│   ├── robots.txt
-│   └── site.webmanifest
-│
-├── .env.example                # Template for environment variables
-├── .gitignore
-├── deploy.sh                   # One-command VPS deployment script
-├── next.config.ts
-├── tailwind.config.ts
-└── tsconfig.json
+app/
+├── layout.tsx            # <html>, fonts, theme script, organisation schema, chat widget
+├── (site)/               # every page with the shared header, footer and WhatsApp button
+│   ├── layout.tsx
+│   ├── page.tsx          # landing page
+│   ├── work/             # all client work, and work/[slug] for each project
+│   ├── services/         # all services, and services/[slug]
+│   ├── platforms/        # our own products, and platforms/[slug]
+│   ├── about/  labs/  contact/
+├── legal/                # privacy, terms, cookies, DPA (own header)
+├── api/contact/route.ts  # contact form email
+├── not-found.tsx  sitemap.ts  globals.css
+components/
+├── story/                # the blackout scene and the sections that tell why we exist
+├── site/                 # header, footer, cards, theme switch, WhatsApp button
+├── case-study/           # the parts a client page is built from
+├── sections/             # About, Labs and Contact content
+lib/                      # THE CONTENT — edit here first
+├── site.ts               # phone, WhatsApp, email, menu
+├── projects/             # one file for Reberon Hotel, others.ts for the rest
+├── services.ts  platforms.ts  testimonials.ts
+├── seo.tsx  theme.ts
+docs/plan/                # the plan for this site, and what comes next
 ```
+
+`projects_assets/` holds raw client material and is ignored by Git. Never copy a file from
+it to `public/` without checking it for guest, staff or money details.
 
 ---
 
-## 5. Page Sections — What Each File Controls
+## 5. Pages — Where the Content Lives
 
-The page is assembled in `app/page.tsx`. Each section is a separate component:
-
-| Section | File | What to edit |
-|---------|------|-------------|
-| Hero (landing) | `HeroSection.tsx` | Headline, subheadline, animated background |
-| Marquee ticker | `MarqueeStrip.tsx` | The scrolling text items |
-| Who We Are | `CompanyOverview.tsx` | Mission, vision, philosophy pillars |
-| Stats bar | `StatsSection.tsx` | The 5 stat numbers and descriptions |
-| Strategic Focus | `StrategicFocus.tsx` | The 8 focus domain cards |
-| Services | `Services.tsx` | 5 client service cards + CTA |
-| Platforms (SBB/PAME etc.) | `FlagshipProjects.tsx` | All 6 platform writeups + mockups |
-| **Akili Code OS (featured)** | `AkiliOSFeature.tsx` | The Akili OS pitch, why-try reasons, terminal mock, the two models (Fundi/Core), and link-outs to akilios.dev. Anchor `#akili-os` |
-| ECADEL LABS | `EcadelLabs.tsx` | Labs description, pillars, orbital visual |
-| Client Projects | `ClientProjects.tsx` | 9 client projects, sector filter tabs, interactive galleries for FLEETS.HQ, Reberon Hotel & HMS, and Neptune Guards |
-| Testimonials | `Testimonials.tsx` | 5 attributed client testimonials (sign-off required to add) |
-| Why Africa | `WhyAfrica.tsx` | Africa thesis section |
-| Leadership | `Leadership.tsx` | Leadership profiles |
-| Tech Systems | `TechSystems.tsx` | Technical architecture breakdown |
-| Partnerships | `Partnerships.tsx` | Partner categories |
-| Future Vision | `FutureVision.tsx` | Roadmap and long-term vision |
-| Contact | `Contact.tsx` | Form + email list |
-| Footer | `Footer.tsx` | Links, social, copyright |
-| Navigation | `Navbar.tsx` | Top nav links |
+| Page | Content |
+|------|---------|
+| `/` | `app/(site)/page.tsx`, plus the lists below |
+| `/work`, `/work/[slug]` | `lib/projects/` |
+| `/services`, `/services/[slug]` | `lib/services.ts` |
+| `/platforms`, `/platforms/[slug]` | `lib/platforms.ts` (`components/AkiliDetails.tsx` for the extra Akili OS sections) |
+| `/about`, `/labs` | `components/sections/` |
+| `/contact` | `components/sections/Contact.tsx` |
+| Menu, phone, WhatsApp number | `lib/site.ts` |
 
 ---
 
 ## 6. Making Content Changes
 
-### Update a platform's status (e.g., SafeRoad goes live)
-**File:** `components/sections/FlagshipProjects.tsx`
+### Add a client project
+1. Put its pictures in `public/assets/work/<slug>/`.
+2. Add a `Project` to `lib/projects/others.ts`, or give it its own file and list it in
+   `lib/projects/index.ts`. `lib/projects/types.ts` explains every field.
+3. Build. The page, card, filter, sitemap entry, share data and related links follow.
 
-Find the platform section and change:
-```tsx
-<PlatformBadge label="03 / 07 — SAFEROAD UG™ · Awaiting Regulatory Approval" />
-```
-to:
-```tsx
-<PlatformBadge label="03 / 07 — SAFEROAD UG™ · LIVE AT SAFEROAD.UG" />
-```
-Also update the CTA link from `#contact` to the live URL.
+Only the basics are required. A section without data does not appear, so a small website
+gets a short page and a hotel gets the full one. `reberon-hotel.ts` shows every section.
 
-### Add a platform to the portfolio
-The portfolio band (`FlagshipProjects.tsx`, `#platforms`) is the source of truth for the
-group's platform list. Adding one means touching every place the count is stated, so the
-numbers never disagree:
+Rules for client pages:
+- The client agrees in writing before the page goes live.
+- No real customer names, bookings or income in any picture. Use a demo account.
+- Every number can be proved. Otherwise leave it out.
+- A project still being built says "In development" and shows no results.
+- A quote shows only when `permission` is `true`.
+- Add `liveUrl` only when the address works.
 
-| Where | What to change |
-|-------|----------------|
-| `components/sections/FlagshipProjects.tsx` | New `<PlatformBadge label="NN / TT — …" />` block + mockup; renumber all `NN / TT` badges and the `Seven Platforms.` heading |
-| `components/sections/HeroSection.tsx` | `"Six platforms. One mission."` + the `Platforms` stat value |
-| `components/sections/StatsSection.tsx` | `Group Platforms` value (a `count-up` number) and its `description` list |
-| `components/sections/CompanyOverview.tsx` | The `Our portfolio spans seven platforms:` sentence |
-| `components/sections/FutureVision.tsx` | The `2026 — Foundation` milestone text, the orbital `PLATFORM_NODES` array, and the section paragraph |
-| `components/sections/EcadelLabs.tsx` | The `ORBITAL_NODES` array (evenly spaced angles) and the `Platforms Powered` stat |
-| `components/sections/Footer.tsx` | The `Platforms` link list |
-| `components/sections/MarqueeStrip.tsx` | Add the name to `rowOne` |
-| `app/layout.tsx` | `description`, `keywords`, OpenGraph `description`, and the JSON-LD `sameAs` / `SoftwareApplication` entries |
+### Change a platform or a service
+Edit `lib/platforms.ts` or `lib/services.ts`. Three places also name platforms by hand:
+`CompanyOverview.tsx`, `FutureVision.tsx` and `EcadelLabs.tsx` in `components/sections/`.
 
-Platforms are numbered in brand order: `01` Smart Business Book, `02` PAME AI,
-`03` SafeRoad UG, `04` Hapa, `05` PROSEQ, `06` Akili Code OS, `07` Kazi OS.
+Akili OS facts come from <https://akilios.dev/docs/>. Check there before changing them.
 
-Kazi OS's card uses a real screenshot of the kazios.app homepage
-(`public/assets/projects/kazios-home.webp`, browser chrome cropped off). Its claims come from
-[kazios.app](https://kazios.app) and <https://docs.kazios.app/start/introduction/>.
-
-### Akili Code OS claims come from its own docs
-**File:** `components/sections/AkiliOSFeature.tsx` (anchor `#akili-os`)
-
-Every factual claim in the featured section — the two model names and what each is for,
-the 1,000,000-token context, the install command and the CLI flags — is taken from the
-product's own documentation. If something changes upstream, change it here to match:
-
-| Claim | Source |
-|-------|--------|
-| Fundi vs Core, when to use each, 1M context, mid-conversation switching | <https://akilios.dev/docs/models> |
-| Install command, `inspect` / `ask` / `edit --apply --verify --revert-on-fail` | <https://akilios.dev/docs/getting-started> |
-| Budgets, policy, checkpoints, audit log | <https://akilios.dev/docs/trust> |
-
-**Pricing is deliberately not mirrored here.** Plans, daily allowances and billing live on
-[akilios.dev](https://akilios.dev) where they are always current; this page keeps to what
-Akili Code OS does and why it matters, and links out for the commercial detail. If you ever
-add a price to this section, you have created a second source of truth — don't.
-
-### Add a new client testimonial
-**File:** `components/sections/Testimonials.tsx`
-
-Add a new object to the `testimonials` array:
-```typescript
-{
-  quote: "Your testimonial text here...",
-  name: "Client Name",
-  title: "Their Title",
-  org: "Their Organisation",
-  project: "Project Type · website.com",
-  initials: "CN",
-},
-```
-
-### Add a new client project
-**File:** `components/sections/ClientProjects.tsx`
-
-Add an object to the `projects` array. There is no index number to maintain — the
-summary strip and the filter-tab counts are derived from the array itself.
-
-```typescript
-{
-  id: "unique-slug",              // React key; must be unique
-  status: "live",                 // "live" | "upcoming"
-  featured: false,                // only one project should be featured
-  sector: "Corporate Web",        // "Platforms & Systems" | "Corporate Web" | "E-Commerce"
-  icon: Building2,                // any lucide-react icon, imported at the top
-  accent: STEEL,                  // alternate STEEL / GOLD_LIGHT; GOLD is reserved for the flagship
-  name: "Client Name",
-  client: "Contact · Role",
-  type: "What was built",
-  region: "United Kingdom",       // feeds the "Countries" figure in the summary strip
-  description: "…",
-  metrics: [{ value: "40+", label: "Fleet Vehicles" }],  // 1–4 items, rendered as a stat strip
-  url: "example.com",
-  href: "https://example.com",
-  tags: ["Corporate Web", "Logistics"],
-}
-```
-
-Keep the palette disciplined: gold `#C8A96E` marks the flagship only, everything
-else alternates light gold `#D4B97E` and steel `#8BA7C7`. Adding a fourth colour
-is what makes the grid look scattered.
-
-Also update, in the same change:
-- `StatsSection.tsx` → the **Client Projects Delivered** figure
-- `HeroSection.tsx` → the **Client Builds** figure in the hero stat bar
-- `Footer.tsx` → the `clientWork` array (outbound links)
-- `app/layout.tsx` → the `ItemList` in `schemaOrg`, plus brand keywords
-- `README.md` → the Delivered Client Projects table below
-
-### Update stats
-**File:** `components/sections/StatsSection.tsx`
-
-Each stat has a `value` (number), `suffix` (string like `+` or `%`), `label`, and `description`.
+### Add a testimonial
+Edit `lib/testimonials.ts`, with written approval from the person named.
 
 ### Update the company profile document
-**File:** `docs/ecadel_group_profile.html`
-
-This is a standalone HTML file — open it directly in a browser to preview. The version number is in the footer (`Company Profile v1.2`). Update it when making significant changes.
+`docs/ecadel_group_profile.html` is a standalone file. Open it in a browser to preview it,
+and update the version number in its footer.
 
 ---
 
-## 7. Adding a New Section
+## 7. Theme
 
-1. **Create the component:**
-```bash
-# Create the file
-touch components/sections/NewSection.tsx
-```
+The idea behind the design is in [docs/plan/06-story.md](docs/plan/06-story.md). Read it before changing the look.
 
-2. **Write the component** following the pattern of existing sections:
-```tsx
-"use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+Colours are variables in `app/globals.css`: one set for dark, one for light. Use the Tailwind
+names (`bg-obsidian`, `text-softwhite`) and both themes work. A fixed colour such as
+`#0A0C12` will be wrong in one of them. `snow` and `ink` never change, for text on photos.
 
-export default function NewSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  return (
-    <section id="new-section" ref={ref} className="relative py-32 bg-graphite">
-      {/* your content */}
-    </section>
-  );
-}
-```
-
-3. **Import and add it to `app/page.tsx`:**
-```tsx
-import NewSection from "@/components/sections/NewSection";
-// Add <NewSection /> in the correct position inside <main>
-```
-
-4. **Add a nav link in `components/Navbar.tsx`** if it needs one:
-```typescript
-{ label: "New", href: "#new-section" },
-```
-
-5. **Update the sitemap** in `app/sitemap.ts` if it's a significant section.
+`lib/theme.ts` must stay a plain file, never `"use client"`. Its text goes in `<head>`; when
+it came from a client file, one visit in five re-rendered the whole page (React error #418).
 
 ---
 
 ## 8. Contact Form & Email
 
 ### How it works
-1. User submits the form at `ecadelgroup.com/#contact`
+1. User submits the form at `ecadelgroup.com/contact`
 2. The form POSTs to `/api/contact` (server-side Next.js route)
 3. Two emails are sent simultaneously via Hostinger SMTP:
    - **Auto-reply** to the person who submitted — branded HTML email
@@ -529,15 +369,13 @@ certbot --nginx -d ecadelgroup.com -d www.ecadelgroup.com --non-interactive --ag
 ## 11. SEO — How It Works
 
 ### What's in place
-- **`app/layout.tsx`** — Title, description, keywords, Open Graph, Twitter card, canonical URL, `metadataBase`, `robots` directives
-- **Schema.org JSON-LD** — Organisation, WebSite, SoftwareApplication (SBB & PAME AI), Services — injected in `<head>`
-- **`app/sitemap.ts`** — Generates `/sitemap.xml` automatically at build time
-- **`public/robots.txt`** — Allows all crawlers, blocks `/api/` and `/_next/`, points to sitemap
+- Each page sets its own title, description, canonical address and share image with `pageMeta` in `lib/seo.tsx`
+- Structured data: organisation on every page, plus articles, services, software, breadcrumbs and questions where they apply
+- `app/sitemap.ts` lists every project, service and platform automatically
+- Old links such as `/#client-work` go to the new pages (`components/LegacyHashRedirect.tsx`)
 
-### To update SEO after content changes
-1. Update `LAST_UPDATED` in `app/sitemap.ts` to today's date
-2. Update keywords/description in `app/layout.tsx` if new content warrants it
-3. Add new schema.org entries for new platforms or services
+### After content changes
+Update `LAST_UPDATED` in `app/sitemap.ts`.
 
 ### Submit to search engines
 After deploying changes:
@@ -770,46 +608,10 @@ ss -tlnp | grep ':3000 '
 
 ## 15. Platforms & Client Projects
 
-### Group Platforms
+The lists are in `lib/platforms.ts` and `lib/projects/`, so they are not repeated here.
+FLEETS.HQ was once called the *256 Logistics Compliance Hub*. Treat that name as out of date.
 
-| Platform | Status | URL |
-|----------|--------|-----|
-| Smart Business Book (SBB) | Live | [sbb.finance](https://sbb.finance) |
-| PAME AI | Live | — |
-| SafeRoad UG | Awaiting regulatory approval | — |
-| Hapa | Pre-launch (Kampala) | — |
-| PROSEQ | Playbook stage | — |
-| Akili Code OS | Live | [akilios.dev](https://akilios.dev) |
-| Kazi OS | Live | [kazios.app](https://kazios.app) |
-
-### Delivered Client Projects
-
-Source of truth: the `projects` array in `components/sections/ClientProjects.tsx`.
-Each project has a `sector` (drives the filter tabs), an `accent`, and a `metrics`
-array rendered as the stat strip on the card.
-
-| Project | Client | Type | Sector | Status |
-|---------|--------|------|--------|--------|
-| [fleetshq.com](https://fleetshq.com) | 256 Logistics Ltd (operator) | Transport operating platform — 5 domains, 10 role panels | Platforms & Systems | Live · Flagship |
-| [reberonhotel.com](https://reberonhotel.com) | Denis Mayamba · Reberon Hospitality | Luxury highland sanctuary website, Sipi Concierge AI & "The House" Hotel Management System | Hospitality & Security | Live · Flagship |
-| [neptuneguards.com](https://neptuneguards.com) | Edwin Rwensiisira · Director | Private security corporate platform & operations admin panel (6 security divisions) | Hospitality & Security | Live |
-| [reberoninvestments.com](https://reberoninvestments.com) | Denis Mayamba, MD | Construction & investment corporate platform | Corporate Web | Live |
-| [256logisticsltd.co.uk](https://256logisticsltd.co.uk) | 256 Logistics Ltd | UK freight & haulage corporate website | Corporate Web | Live |
-| [einsteinrisingcanada.org](https://einsteinrisingcanada.org) | Derek J Lobo | Organisation management system | Platforms & Systems | Live |
-| [bunyonyiluxuryresort.com](https://bunyonyiluxuryresort.com) | Precious | Resort website + bookings | Hospitality & Security | Live |
-| [simonsharpproducts.com](https://simonsharpproducts.com) | Simon Sharp | Mini e-commerce platform | E-Commerce | Live |
-| ambrosolicreations.com | Ambrose | Premium handcraft e-commerce | E-Commerce | In development |
-
-**FLEETS.HQ** is the flagship. It began as the *256 Logistics Compliance Hub* at
-`256logisticsltd.com/welcome` and has since been rebuilt and rebranded as a
-standalone transport SaaS at `fleetshq.com` — developed and managed by ECADEL
-GROUP, operated by 256 Logistics Ltd. Any reference to the old name or URL is
-stale; the site renders it as the featured card with a live operator-console panel.
-
-> **Note on testimonials.** `components/sections/Testimonials.tsx` carries
-> attributed client quotes. Do not add a quote for a named individual without
-> written sign-off from that client. Drafts awaiting sign-off live in
-> `docs/testimonial-drafts.md` and must not be shipped to the site until approved.
+Draft client quotes wait in `docs/testimonial-drafts.md` until the client approves them.
 
 ---
 
@@ -822,9 +624,9 @@ audits after any change to a section's layout, entry animations or the nav — a
 
 | Command | Asserts |
 |---------|---------|
-| `npm run audit` | No horizontal overflow at 360–1920px, the nav row fits with at least 16px of slack, no unlabelled form fields, every image has `alt` |
-| `npm run audit:scroll` | Vertical scrolling works, horizontal scrolling is impossible, the fixed nav stays pinned, scroll-driven animation is driven |
-| `npm run audit:reduced-motion` | `prefers-reduced-motion` is honoured: intro skipped, native cursor restored, marquees frozen |
+| `npm run audit` | On 13 pages at nine widths (360–1920px): no horizontal overflow, the header fits, one main heading, labelled form fields, every image has `alt` |
+| `npm run audit:scroll` | Vertical scrolling works, horizontal scrolling is impossible, the header and WhatsApp button stay in place, the progress bar follows |
+| `npm run audit:reduced-motion` | `prefers-reduced-motion` is honoured on 13 pages: native cursor restored, nothing keeps moving |
 | `./deploy.sh` (on the VPS) | Static files clean, app responds 200, previous state backed up and rollback printed |
 
 All three need the production server already running (`npm run start`) and launch their own
@@ -860,11 +662,10 @@ a cheerful PASS on a broken page. Both audits now assert the stylesheet actually
 otherwise. **Restart the server after every build before auditing.**
 
 **2 · Reduced motion is honoured.** `prefers-reduced-motion: reduce` must:
-- skip the branded intro entirely (`LoadingScreen.tsx`),
 - restore the native cursor (`CustomCursor.tsx` + the `@media` gate in `globals.css`),
-- freeze the marquees and orbit rings.
+- freeze the orbit rings and other loops.
 
-CSS alone cannot do the third one — Framer Motion drives transforms from JS and ignores
+CSS alone cannot do the second one — Framer Motion drives transforms from JS and ignores
 the media query — so `components/MotionProvider.tsx` wraps the app in
 `<MotionConfig reducedMotion="user">`. Put any new global motion policy there.
 

@@ -1,108 +1,25 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { platforms } from "@/lib/platforms";
+import { projects } from "@/lib/projects";
+import { abs } from "@/lib/seo";
+import { services } from "@/lib/services";
 
-const BASE = "https://ecadelgroup.com";
-
-// Use a fixed date that reflects actual last content update.
-// Update this when you make significant content changes.
-const LAST_UPDATED = new Date("2026-10-30");
-const LEGAL_DATE   = new Date("2026-01-01");
+// Update when shared pages change. Client pages carry their own date.
+const UPDATED = "2026-12-25";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const page = (path: string, lastModified = UPDATED, images?: string[]) => ({ url: abs(path), lastModified, ...(images && { images }) });
   return [
-    // ── Core pages ────────────────────────────────────────────────────────────
-    {
-      url:             BASE,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "weekly",
-      priority:        1.0,
-    },
-
-    // ── Key anchor sections (hint crawlers about section content) ─────────────
-    {
-      url:             `${BASE}/#overview`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.85,
-    },
-    {
-      url:             `${BASE}/#services`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.9,
-    },
-    {
-      url:             `${BASE}/#platforms`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.9,
-    },
-    {
-      url:             `${BASE}/#akili-os`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "weekly",
-      priority:        0.9,
-    },
-    {
-      url:             `${BASE}/#labs`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.8,
-    },
-    {
-      url:             `${BASE}/#client-work`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.85,
-    },
-    {
-      url:             `${BASE}/#testimonials`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.75,
-    },
-    {
-      url:             `${BASE}/#leadership`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.7,
-    },
-    {
-      url:             `${BASE}/#contact`,
-      lastModified:    LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority:        0.8,
-    },
-
-    // ── Legal pages ───────────────────────────────────────────────────────────
-    {
-      url:             `${BASE}/legal`,
-      lastModified:    LEGAL_DATE,
-      changeFrequency: "yearly",
-      priority:        0.4,
-    },
-    {
-      url:             `${BASE}/legal#privacy`,
-      lastModified:    LEGAL_DATE,
-      changeFrequency: "yearly",
-      priority:        0.4,
-    },
-    {
-      url:             `${BASE}/legal#terms`,
-      lastModified:    LEGAL_DATE,
-      changeFrequency: "yearly",
-      priority:        0.4,
-    },
-    {
-      url:             `${BASE}/legal#cookies`,
-      lastModified:    LEGAL_DATE,
-      changeFrequency: "yearly",
-      priority:        0.3,
-    },
-    {
-      url:             `${BASE}/legal#dpa`,
-      lastModified:    LEGAL_DATE,
-      changeFrequency: "yearly",
-      priority:        0.3,
-    },
+    page("/"),
+    page("/work"),
+    ...projects.map((p) => page(`/work/${p.slug}`, p.updated, p.hero.image && [abs(p.hero.image.src)])),
+    page("/services"),
+    ...services.map((s) => page(`/services/${s.slug}`)),
+    page("/platforms"),
+    ...platforms.map((p) => page(`/platforms/${p.slug}`)),
+    page("/about"),
+    page("/labs"),
+    page("/contact"),
+    page("/legal", "2026-01-01"),
   ];
 }

@@ -10,8 +10,8 @@ const leaders = [
     discipline: "Founder & AI Architect",
     bio: "The solo architect behind ECADEL's entire portfolio — Wilson has independently designed, built, and launched production-ready platforms while simultaneously developing others at the conceptual and playbook stage. His work spans AI architecture, systems engineering, product design, go-to-market strategy, and investor relations. He is the kind of builder who does not wait for a team before starting — he builds the foundations first, then builds the team around them.",
     initials: "WE",
-    accentColor: "#C8A96E",
-    glowColor: "rgba(200,169,110,0.35)",
+    accentColor: "var(--gold)",
+    glowColor: "rgb(var(--c-gold) / 0.35)",
     patternAngle: 45,
     tags: ["AI Architecture", "Systems Engineering", "Product Vision"],
   },
@@ -21,8 +21,8 @@ const leaders = [
     discipline: "Co-Founder",
     bio: "Catherine Ademun co-founded ECADEL GROUP LIMITED with a mandate that extends beyond product. As the institution scales, she shapes how ECADEL positions itself within African markets, builds strategic partnerships, and connects its systems to the communities they are built to serve. Her role evolves with the company — a founder invested in the long-term mission at every stage of its growth.",
     initials: "CA",
-    accentColor: "#D4B97E",
-    glowColor: "rgba(212,185,126,0.3)",
+    accentColor: "var(--gold-light)",
+    glowColor: "rgb(var(--c-gold-2) / 0.3)",
     patternAngle: -45,
     tags: ["Co-Founder", "ECADEL Group", "Founding Vision"],
   },
@@ -32,8 +32,8 @@ const leaders = [
     discipline: "Chief Marketing Officer",
     bio: "Ricardo Osujal leads brand strategy, growth marketing, and market positioning across ECADEL GROUP's entire portfolio. With five years of experience in marketing, he specialises in making technically complex products legible to the markets that need them most — translating ECADEL's intelligence infrastructure into narratives that resonate with enterprises, governments, and investors. He is responsible for how SBB, PROSEQ, SafeRoad, PAME AI, and Hapa are understood, positioned, and remembered in every market ECADEL enters.",
     initials: "RO",
-    accentColor: "#8BA7C7",
-    glowColor: "rgba(139,167,199,0.3)",
+    accentColor: "var(--steel)",
+    glowColor: "rgb(var(--c-steel) / 0.3)",
     patternAngle: 30,
     tags: ["Brand Strategy", "Growth Marketing", "Market Intelligence"],
   },
@@ -74,7 +74,7 @@ function LeaderCard({
         <div
           className="absolute inset-0"
           style={{
-            background: `linear-gradient(145deg, ${leader.accentColor}18 0%, #16181D 55%, #0B0B0D 100%)`,
+            background: `linear-gradient(145deg, color-mix(in srgb, ${leader.accentColor} 9%, transparent) 0%, var(--carbon) 55%, var(--obsidian) 100%)`,
           }}
         />
 
@@ -84,7 +84,7 @@ function LeaderCard({
           style={{
             fontSize: "clamp(8rem, 20vw, 14rem)",
             color: "transparent",
-            WebkitTextStroke: `1px ${leader.accentColor}15`,
+            WebkitTextStroke: `1px color-mix(in srgb, ${leader.accentColor} 8%, transparent)`,
           }}
         >
           {leader.initials}
@@ -109,10 +109,10 @@ function LeaderCard({
           <div
             className="relative w-28 h-28 rounded-full flex items-center justify-center font-display font-bold text-4xl z-10 transition-transform duration-500 group-hover:scale-105"
             style={{
-              background: `radial-gradient(circle at 35% 35%, ${leader.accentColor}55 0%, ${leader.accentColor}22 50%, transparent 80%)`,
-              border: `1px solid ${leader.accentColor}50`,
+              background: `radial-gradient(circle at 35% 35%, color-mix(in srgb, ${leader.accentColor} 33%, transparent) 0%, color-mix(in srgb, ${leader.accentColor} 13%, transparent) 50%, transparent 80%)`,
+              border: `1px solid color-mix(in srgb, ${leader.accentColor} 31%, transparent)`,
               color: leader.accentColor,
-              boxShadow: `0 0 40px ${leader.glowColor}, inset 0 1px 0 rgba(255,255,255,0.05)`,
+              boxShadow: `0 0 40px ${leader.glowColor}, inset 0 1px 0 rgb(var(--c-line) / 0.05)`,
             }}
           >
             {leader.initials}
@@ -142,7 +142,7 @@ function LeaderCard({
         {/* Bottom info overlay */}
         <div className="absolute bottom-0 inset-x-0 p-6"
           style={{
-            background: "linear-gradient(to top, rgba(11,11,13,0.95) 0%, transparent 100%)",
+            background: "linear-gradient(to top, rgb(var(--c-page) / 0.95) 0%, transparent 100%)",
           }}
         >
           {/* Tags */}
@@ -152,8 +152,8 @@ function LeaderCard({
                 key={tag}
                 className="text-[9px] px-2 py-0.5 tracking-wider uppercase font-display"
                 style={{
-                  background: `${leader.accentColor}15`,
-                  border: `1px solid ${leader.accentColor}30`,
+                  background: `color-mix(in srgb, ${leader.accentColor} 8%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${leader.accentColor} 19%, transparent)`,
                   color: leader.accentColor,
                 }}
               >
@@ -175,9 +175,9 @@ function LeaderCard({
         <div className="flex items-start justify-between mb-1">
           <h3 className="font-display font-bold text-softwhite text-2xl">{leader.name}</h3>
         </div>
-        <p className="text-platinum/65 text-xs tracking-[0.15em] uppercase mb-5">{leader.title}</p>
+        <p className="text-platinum/75 text-xs tracking-[0.15em] uppercase mb-5">{leader.title}</p>
         <div className="w-10 h-px mb-5" style={{ background: leader.accentColor }} />
-        <p className="text-platinum/72 text-sm leading-relaxed">{leader.bio}</p>
+        <p className="text-platinum/75 text-sm leading-relaxed">{leader.bio}</p>
       </div>
     </motion.div>
   );
@@ -195,7 +195,7 @@ export default function Leadership() {
       <div
         className="absolute -left-40 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgb(var(--c-gold) / 0.08) 0%, transparent 70%)",
         }}
       />
 
@@ -218,14 +218,14 @@ export default function Leadership() {
         >
           The People Behind
           <br />
-          <span style={{ color: "#C8A96E" }}>the Systems</span>
+          <span style={{ color: "var(--gold)" }}>the Systems</span>
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.25 }}
-          className="text-platinum/68 text-sm max-w-lg mb-16 leading-relaxed"
+          className="text-platinum/75 text-sm max-w-lg mb-16 leading-relaxed"
         >
           ECADEL GROUP LIMITED is built by people who combine deep technical expertise with
           strategic operational discipline — and the marketing conviction to make it matter.

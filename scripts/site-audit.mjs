@@ -3,7 +3,7 @@
  * Site audit — launches its own headless Chrome and drives it over the
  * DevTools Protocol. Two modes:
  *
- *   node scripts/site-audit.mjs [url]                  responsive sweep
+ *   node scripts/site-audit.mjs [url]                  responsive sweep of the PAGES below
  *   node scripts/site-audit.mjs [url] --reduced-motion accessibility checks
  *
  * Why this exists: this site animates a lot, and animated content can quietly
@@ -24,6 +24,9 @@ const ARGS = process.argv.slice(2);
 const REDUCED_MOTION = ARGS.includes("--reduced-motion");
 const URL_ = ARGS.find((a) => !a.startsWith("--")) || "http://localhost:3100/";
 const PORT = 9333;
+const PAGES = ["/", "/work", "/work/reberon-hotel", "/work/fleets-hq", "/services", "/services/hotel-management-system", "/services/government-and-civic",
+  "/platforms", "/platforms/akili-os", "/about", "/labs", "/contact", "/legal"];
+const TABS = 4; // pages measured at the same time
 const WIDTHS = [360, 390, 768, 834, 1024, 1180, 1280, 1440, 1920];
 
 const CHROME =
@@ -64,24 +67,16 @@ const RESPONSIVE = `(() => {
     out.offenders = out.offenders.slice(0, 5);
   }
 
-  const nav = document.querySelector("nav");
-  if (nav && nav.firstElementChild) {
-    const inner = nav.firstElementChild;
-    const kids = Array.from(inner.children)
-      .filter((k) => k.getBoundingClientRect().width > 0)
-      .map((k) => k.getBoundingClientRect());
-    const wrap = inner.querySelector("div.hidden") || inner.children[1];
-    const links = wrap
-      ? Array.from(wrap.querySelectorAll("a"))
-          .map((a) => a.getBoundingClientRect())
-          .filter((r) => r.width > 0)
-      : [];
+  const row = document.querySelector("header > div.wrap");
+  if (row) {
+    const seen = (e) => e.getBoundingClientRect().width > 0;
+    const kids = Array.from(row.children).filter(seen).map((k) => k.getBoundingClientRect());
+    const burger = row.querySelector("[aria-controls=mobile-menu]");
     out.nav = {
-      overflowsRow: inner.scrollWidth - Math.round(inner.getBoundingClientRect().width) > 1,
-      overlap: kids.some((r, i) => i > 0 && r.left < kids[i - 1].right - 0.5),
-      links: links.length,
-      slackEachSide: kids.length > 1 ? kids.slice(1).map((r, i) => Math.round(r.left - kids[i].right)) : [],
-      burger: (() => { const b = nav.querySelector("button"); if (!b) return null; return b.getBoundingClientRect().width > 0; })(),
+      overflowsRow: row.scrollWidth - Math.round(row.getBoundingClientRect().width) > 1,
+      links: Array.from(row.querySelectorAll("nav a")).filter(seen).length,
+      slack: kids.slice(1).map((r, i) => Math.round(r.left - kids[i].right)),
+      burger: !!burger && seen(burger),
     };
   }
   // Preconditions: if the stylesheet failed to load (e.g. the dev server is
@@ -93,11 +88,11 @@ const RESPONSIVE = `(() => {
   out.chunksOk = !Array.from(document.querySelectorAll("link[rel=stylesheet]"))
     .some((l) => l.sheet === null); // a null .sheet means the CSS 404'd
 
-  out.sections = document.querySelectorAll("section[id]").length;
-  out.hasFeaturedSection = !!document.getElementById("akili-os");
+  out.h1 = document.querySelectorAll("h1").length;
+  out.main = document.querySelectorAll("main").length;
 
   // every field on the enquiry form must resolve to a real <label>
-  const ids = ["contact-name", "contact-org", "contact-email", "contact-type", "contact-message"];
+  const ids = !location.pathname.startsWith("/contact") ? [] : ["contact-name", "contact-org", "contact-email", "contact-type", "contact-message"];
   out.unlabelledFields = ids.filter((id) => {
     const el = document.getElementById(id);
     return !el || el.labels === null || el.labels.length === 0;
@@ -112,19 +107,13 @@ const RESPONSIVE = `(() => {
 const REDUCED = `(async () => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const t = (el) => el ? getComputedStyle(el).transform : null;
-  const isIntro = (d) => getComputedStyle(d).zIndex === "99999" && getComputedStyle(d).position === "fixed";
-  const introVisible = () => Array.from(document.querySelectorAll("div")).some(isIntro);
-
-  // Sample the intro from the moment the probe runs. A single late check would
-  // miss a brief flash — "skipped" has to mean never shown, not just gone later.
-  const samples = [];
-  for (let i = 0; i < 24; i++) { samples.push(introVisible()); await wait(50); }
-
-  const marquee = document.querySelector('[class*="whitespace-nowrap"]');
-  const track = marquee ? marquee.querySelector("div") : null;
-  const before = t(track);
+  // Anything still moving on its own shows up as a transform that changes.
+  // Keyed by element, because the cookie banner is added while this runs.
+  const read = () => new Map(Array.from(document.querySelectorAll("body *")).map((el) => [el, t(el)]));
+  await wait(1200);
+  const before = read();
   await wait(900);
-  const after = t(track);
+  const after = read();
 
   // Precondition: an unstyled page (stale server build) would trivially "pass".
   const styled = getComputedStyle(document.body).backgroundColor !== "rgba(0, 0, 0, 0)";
@@ -133,12 +122,7 @@ const REDUCED = `(async () => {
     styled,
     mediaMatches: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     bodyCursor: getComputedStyle(document.body).cursor,
-    introEverVisible: samples.some(Boolean),
-    introFramesVisible: samples.filter(Boolean).length,
-    introStillVisible: samples[samples.length - 1],
-    marqueeTransformStatic: before === after,
-    marqueeTransform: before,
-    hasFeaturedSection: !!document.getElementById("akili-os"),
+    moving: [...before].filter(([el, v]) => after.has(el) && after.get(el) !== v).length,
   };
 })()`;
 
@@ -178,13 +162,13 @@ class Chrome {
       else if (m.method) this.events.push(m);
     };
     this.ws = ws;
+  }
+  async tab() {
     const { result: { targetId } } = await this.send("Target.createTarget", { url: "about:blank" });
     const { result: { sessionId } } = await this.send("Target.attachToTarget", { targetId, flatten: true });
-    this.targetId = targetId;
-    this.session = sessionId;
     await this.send("Page.enable", {}, sessionId);
     await this.send("Runtime.enable", {}, sessionId);
-    await this.send("Log.enable", {}, sessionId);
+    return sessionId;
   }
   send(method, params = {}, sessionId) {
     return new Promise((res) => {
@@ -193,28 +177,27 @@ class Chrome {
       this.ws.send(JSON.stringify({ id, method, params, sessionId }));
     });
   }
-  async open(width, mobile, reducedMotion) {
-    if (width) await this.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile }, this.session);
+  async open(session, url, width, mobile, reducedMotion) {
+    if (width) await this.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile }, session);
     if (reducedMotion !== undefined) {
       await this.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-motion", value: reducedMotion ? "reduce" : "no-preference" }],
-      }, this.session);
+      }, session);
     }
-    this.events.length = 0;
-    await this.send("Page.navigate", { url: URL_ }, this.session);
+    this.events = this.events.filter((e) => e.sessionId !== session);
+    await this.send("Page.navigate", { url }, session);
     for (let i = 0; i < 80; i++) {
-      if (this.events.some((e) => e.method === "Page.loadEventFired")) break;
+      if (this.events.some((e) => e.sessionId === session && e.method === "Page.loadEventFired")) break;
       await sleep(100);
     }
     await sleep(1600);
   }
-  async evaluate(expression) {
-    const reply = await this.send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, this.session);
+  async evaluate(session, expression) {
+    const reply = await this.send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, session);
     if (reply.result?.exceptionDetails) throw new Error(reply.result.exceptionDetails.text || "evaluate threw");
     return reply.result?.result?.value;
   }
   async close() {
-    try { await this.send("Target.closeTarget", { targetId: this.targetId }); } catch { /* going away anyway */ }
     this.ws?.close();
     this.proc?.kill();
     try { rmSync(this.profile, { recursive: true, force: true }); } catch { /* best effort */ }
@@ -229,56 +212,39 @@ await chrome.connect();
 let failures = 0;
 const fail = (m) => { failures++; console.log("  FAIL " + m); };
 
-if (REDUCED_MOTION) {
-  console.log(`Reduced-motion audit — ${URL_}\n`);
-  await chrome.open(1280, false, true);
-  const r = await chrome.evaluate(REDUCED);
-  const check = (ok, label, detail = "") => {
-    if (ok) console.log(`  ok   ${label}${detail ? "  (" + detail + ")" : ""}`);
-    else fail(`${label}${detail ? "  (" + detail + ")" : ""}`);
-  };
-  check(r.styled, "page stylesheet loaded (measurements are meaningful)");
-  check(r.mediaMatches, "browser reports prefers-reduced-motion: reduce");
-  check(r.bodyCursor === "auto", "native cursor restored", `cursor: ${r.bodyCursor}`);
-  check(!r.introEverVisible, "branded intro never shown", `visible in ${r.introFramesVisible}/24 samples, still visible at end: ${r.introStillVisible}`);
-  check(r.marqueeTransformStatic, "marquee is not animating", `transform ${r.marqueeTransform}`);
-  check(r.hasFeaturedSection, "Akili Code OS section present");
-} else {
-  console.log(`Responsive audit — ${URL_}\n`);
-  console.log("  width  overflow  navFits  overlap  burger  links  slack");
-  for (const width of WIDTHS) {
-    await chrome.open(width, width < 768, false);
-    const r = await chrome.evaluate(RESPONSIVE);
-    const nav = r.nav || {};
-    const line = [
-      String(width).padStart(7),
-      (r.hOverflow > 1 ? `+${r.hOverflow}` : "none").padStart(9),
-      String(!nav.overflowsRow).padStart(8),
-      String(!nav.overlap).padStart(8),
-      String(nav.burger).padStart(7),
-      String(nav.links).padStart(6),
-      JSON.stringify(nav.slackEachSide).padStart(8),
-    ].join("  ");
-    console.log(line);
-    if (!r.styled || !r.chunksOk) {
-      fail(`page is NOT styled at ${width}px (css 404 — restart the server after a build). Every measurement below is unreliable.`);
+const queue = (REDUCED_MOTION ? PAGES.map((page) => ({ page, width: 1280 })) : PAGES.flatMap((page) => WIDTHS.map((width) => ({ page, width }))));
+const total = queue.length;
+console.log(`${REDUCED_MOTION ? "Reduced-motion" : "Responsive"} audit — ${URL_} — ${total} checks\n`);
+
+await Promise.all(Array.from({ length: TABS }, async () => {
+  const session = await chrome.tab();
+  while (queue.length) {
+    const { page, width } = queue.shift();
+    const at = `${page} at ${width}px`;
+    await chrome.open(session, new URL(page, URL_).href, width, width < 768, REDUCED_MOTION);
+    const r = await chrome.evaluate(session, REDUCED_MOTION ? REDUCED : RESPONSIVE);
+    if (!r.styled || r.chunksOk === false) { fail(`${at}: page is NOT styled. Restart the server after a build.`); continue; }
+    if (REDUCED_MOTION) {
+      if (!r.mediaMatches) fail(`${at}: browser does not report reduced motion`);
+      if (r.bodyCursor !== "auto") fail(`${at}: native cursor not restored (${r.bodyCursor})`);
+      if (r.moving) fail(`${at}: ${r.moving} element(s) still moving`);
       continue;
     }
     if (r.hOverflow > 1) {
-      fail(`horizontal overflow of ${r.hOverflow}px at ${width}px`);
-      for (const o of r.offenders) console.log(`         #${o.section} · ${o.row} · <${o.tag}> +${o.over}px  ${o.cls}`);
+      fail(`${at}: horizontal overflow of ${r.hOverflow}px`);
+      for (const o of r.offenders) console.log(`         ${o.section} · ${o.row} · <${o.tag}> +${o.over}px  ${o.cls}`);
     }
-    if (nav.overflowsRow) fail(`nav row overflows at ${width}px`);
-    if (nav.overlap) fail(`nav children collide at ${width}px`);
-    if (r.sections < 10) fail(`only ${r.sections} sections rendered at ${width}px`);
-    if (r.unlabelledFields.length) fail(`unlabelled form fields at ${width}px: ${r.unlabelledFields.join(", ")}`);
-    if (r.imagesMissingAlt) fail(`${r.imagesMissingAlt} image(s) without alt text at ${width}px`);
-    if (width >= 1024 && nav.links < 8) fail(`expected 8 nav links at ${width}px, saw ${nav.links}`);
-    if (width >= 1024 && nav.slackEachSide.some((g) => g < 16)) {
-      fail(`nav slack below 16px at ${width}px: ${JSON.stringify(nav.slackEachSide)}`);
-    }
+    if (r.h1 !== 1) fail(`${at}: ${r.h1} h1 headings, expected 1`);
+    if (r.main !== 1) fail(`${at}: ${r.main} main landmarks, expected 1`);
+    if (r.unlabelledFields.length) fail(`${at}: unlabelled fields ${r.unlabelledFields.join(", ")}`);
+    if (r.imagesMissingAlt) fail(`${at}: ${r.imagesMissingAlt} image(s) without alt`);
+    if (page === "/legal") continue; // has its own header
+    if (!r.nav) { fail(`${at}: site header missing`); continue; }
+    if (r.nav.overflowsRow) fail(`${at}: header row overflows`);
+    if (r.nav.slack.some((g) => g < 16)) fail(`${at}: header slack below 16px ${JSON.stringify(r.nav.slack)}`);
+    if (width >= 1024 ? r.nav.links < 6 || r.nav.burger : !r.nav.burger) fail(`${at}: wrong menu (links ${r.nav.links}, button ${r.nav.burger})`);
   }
-}
+}));
 
 await chrome.close();
 console.log(`\n${failures === 0 ? "PASS" : `FAIL (${failures})`}`);

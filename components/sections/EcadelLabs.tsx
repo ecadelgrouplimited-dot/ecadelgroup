@@ -86,7 +86,7 @@ function LabsOrb() {
             key={node.label + "-line"}
             x1={200} y1={200}
             x2={node.x} y2={node.y}
-            stroke="#C8A96E"
+            stroke="var(--gold)"
             strokeWidth="0.8"
             strokeOpacity="0.2"
             strokeDasharray="4 4"
@@ -98,14 +98,14 @@ function LabsOrb() {
           <g key={node.label}>
             <circle
               cx={node.x} cy={node.y} r={14}
-              fill="rgba(200,169,110,0.1)"
-              stroke="rgba(200,169,110,0.4)"
+              fill="rgb(var(--c-gold) / 0.1)"
+              stroke="rgb(var(--c-gold) / 0.4)"
               strokeWidth="1"
             />
             <motion.circle
               cx={node.x} cy={node.y} r={14}
               fill="transparent"
-              stroke="rgba(200,169,110,0.6)"
+              stroke="rgb(var(--c-gold) / 0.6)"
               strokeWidth="1"
               animate={{ opacity: [0.6, 0.2, 0.6] }}
               transition={{ duration: 2.5 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
@@ -114,7 +114,7 @@ function LabsOrb() {
               x={node.lx} y={node.ly}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill="#C8A96E"
+              fill="var(--gold)"
               fontSize="8"
               fontFamily="monospace"
               opacity="0.7"
@@ -127,14 +127,14 @@ function LabsOrb() {
 
         {/* Center glow circle */}
         <circle cx={200} cy={200} r={38}
-          fill="rgba(200,169,110,0.08)"
-          stroke="rgba(200,169,110,0.35)"
+          fill="rgb(var(--c-gold) / 0.08)"
+          stroke="rgb(var(--c-gold) / 0.35)"
           strokeWidth="1"
         />
         <motion.circle
           cx={200} cy={200} r={44}
           fill="none"
-          stroke="rgba(200,169,110,0.15)"
+          stroke="rgb(var(--c-gold) / 0.15)"
           strokeWidth="1"
           animate={{ r: [38, 52, 38], opacity: [0.3, 0, 0.3] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -149,13 +149,13 @@ function LabsOrb() {
         >
           <div
             className="font-serif font-bold leading-none mb-1"
-            style={{ fontSize: "3rem", color: "#C8A96E" }}
+            style={{ fontSize: "3rem", color: "var(--gold)" }}
           >
             ΛΣ
           </div>
           <div
             className="font-display text-[9px] tracking-[0.3em] uppercase"
-            style={{ color: "rgba(200,169,110,0.5)" }}
+            style={{ color: "rgb(var(--c-gold) / 0.5)" }}
           >
             ECADEL LABS
           </div>
@@ -169,7 +169,7 @@ function LabsOrb() {
           width: 180,
           height: 180,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgb(var(--c-gold) / 0.12) 0%, transparent 70%)",
           filter: "blur(24px)",
         }}
       />
@@ -191,7 +191,7 @@ export default function EcadelLabs() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 70% at 70% 50%, rgba(200,169,110,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 70% at 70% 50%, rgb(var(--c-gold) / 0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -213,15 +213,15 @@ export default function EcadelLabs() {
             <h2 className="font-display font-bold text-5xl md:text-6xl text-softwhite leading-none mb-6 tracking-tight">
               ECADEL
               <br />
-              <span style={{ color: "#C8A96E" }}>LABS</span>
+              <span style={{ color: "var(--gold)" }}>LABS</span>
             </h2>
 
-            <p className="text-platinum/60 text-lg leading-relaxed mb-4">
+            <p className="text-platinum/75 text-lg leading-relaxed mb-4">
               Every great institution has a research engine powering everything built above it.
               For ECADEL GROUP, that engine is <span className="text-softwhite/80">ECADEL LABS</span>.
             </p>
 
-            <p className="text-platinum/68 leading-relaxed mb-10">
+            <p className="text-platinum/75 leading-relaxed mb-10">
               ECADEL LABS is our research and innovation institution — the place where ideas are
               stress-tested before they become subsidiaries, where shared technical foundations are
               built that every platform in the group runs on, and where we publish work that
@@ -240,14 +240,14 @@ export default function EcadelLabs() {
                     transition={{ duration: 0.55, delay: 0.3 + i * 0.07 }}
                     className="flex items-start gap-4 group"
                   >
-                    <div className="w-9 h-9 flex items-center justify-center border border-white/8 group-hover:border-emerald-deep/40 group-hover:bg-emerald-deep/8 transition-all duration-300 flex-shrink-0 mt-0.5">
-                      <Icon size={14} className="text-platinum/56 group-hover:text-emerald-deep transition-colors duration-300" />
+                    <div className="w-9 h-9 flex items-center justify-center border border-white/10 group-hover:border-emerald-deep/40 group-hover:bg-emerald-deep/8 transition-all duration-300 flex-shrink-0 mt-0.5">
+                      <Icon size={14} className="text-platinum/75 group-hover:text-emerald-deep transition-colors duration-300" />
                     </div>
                     <div>
                       <div className="font-display font-semibold text-softwhite text-sm mb-1 tracking-wide">
                         {pillar.title}
                       </div>
-                      <p className="text-platinum/65 text-xs leading-relaxed">
+                      <p className="text-platinum/75 text-xs leading-relaxed">
                         {pillar.desc}
                       </p>
                     </div>
@@ -263,7 +263,7 @@ export default function EcadelLabs() {
               transition={{ duration: 0.6, delay: 0.75 }}
               className="border border-white/5 bg-white/2 p-6 mb-8"
             >
-              <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/42 font-display mb-3">
+              <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/75 font-display mb-3">
                 Target Grant Partners
               </div>
               <div className="flex flex-wrap gap-3">
@@ -276,7 +276,7 @@ export default function EcadelLabs() {
                 ].map((g) => (
                   <span
                     key={g}
-                    className="text-[10px] tracking-[0.12em] uppercase text-platinum/65 border border-white/6 px-3 py-1 hover:border-emerald-deep/30 hover:text-platinum/65 transition-all duration-200"
+                    className="text-[10px] tracking-[0.12em] uppercase text-platinum/75 border border-white/6 px-3 py-1 hover:border-emerald-deep/30 hover:text-platinum/75 transition-all duration-200"
                   >
                     {g}
                   </span>
@@ -285,7 +285,7 @@ export default function EcadelLabs() {
             </motion.div>
 
             <motion.a
-              href="#contact"
+              href="/contact"
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.5, delay: 0.85 }}
@@ -317,8 +317,8 @@ export default function EcadelLabs() {
           {[
             {
               value: "7",
-              label: "Platforms Powered",
-              sub: "Every ECADEL platform runs on shared Lab infrastructure",
+              label: "Platforms",
+              sub: "Three available today, four in development",
             },
             {
               value: "∞",
@@ -337,14 +337,14 @@ export default function EcadelLabs() {
             >
               <div
                 className="font-display font-bold text-4xl md:text-5xl mb-2 leading-none"
-                style={{ color: "#C8A96E" }}
+                style={{ color: "var(--gold)" }}
               >
                 {stat.value}
               </div>
               <div className="font-display font-semibold text-softwhite text-xs tracking-wide mb-1">
                 {stat.label}
               </div>
-              <div className="text-platinum/50 text-[10px] leading-relaxed">
+              <div className="text-platinum/75 text-[10px] leading-relaxed">
                 {stat.sub}
               </div>
             </div>

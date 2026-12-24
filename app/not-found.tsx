@@ -3,12 +3,12 @@ import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-obsidian flex flex-col items-center justify-center text-center px-6 bg-intelligence-grid">
+    <main className="min-h-screen bg-obsidian flex flex-col items-center justify-center text-center px-6 bg-intelligence-grid">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,169,110,0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 50%, rgb(var(--c-gold) / 0.06) 0%, transparent 70%)",
         }}
       />
 
@@ -25,27 +25,24 @@ export default function NotFound() {
           className="font-display font-bold text-[10rem] leading-none select-none mb-4"
           style={{
             color: "transparent",
-            WebkitTextStroke: "1px rgba(200,169,110,0.2)",
+            WebkitTextStroke: "1px rgb(var(--c-gold) / 0.2)",
           }}
         >
           404
         </div>
 
         <h1 className="font-display font-bold text-2xl text-softwhite mb-4">
-          Signal Not Found
+          We can’t find that page
         </h1>
-        <p className="text-platinum/50 text-sm max-w-xs mb-10 leading-relaxed">
-          The intelligence node you&apos;re looking for doesn&apos;t exist or has been
-          decommissioned.
+        <p className="text-platinum/75 text-sm max-w-xs mb-10 leading-relaxed">
+          The link may be old. Our client work and services are a good place to start.
         </p>
 
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-7 py-3 border border-emerald-deep/50 text-emerald-glow text-sm tracking-wide hover:bg-emerald-deep/10 transition-all duration-300"
-        >
-          Return to Base
-        </Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/work" className="btn btn-main">See client work</Link>
+          <Link href="/" className="btn btn-line">Go to the home page</Link>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

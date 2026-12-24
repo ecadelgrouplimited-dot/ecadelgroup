@@ -76,7 +76,7 @@ export default function CustomCursor() {
       >
         <div
           className="w-1.5 h-1.5 rounded-full bg-emerald-deep"
-          style={{ boxShadow: "0 0 8px rgba(200,169,110,0.8)" }}
+          style={{ boxShadow: "0 0 8px rgb(var(--c-gold) / 0.8)" }}
         />
       </motion.div>
     </>

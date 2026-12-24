@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 
-# Block internal/build paths
 Disallow: /api/
-Disallow: /_next/
-Disallow: /404
 
 Sitemap: https://ecadelgroup.com/sitemap.xml

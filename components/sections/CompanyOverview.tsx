@@ -7,7 +7,7 @@ import Image from "next/image";
 // Pre-computed at module level — same values on server and client, no hydration drift.
 const ORBIT_DOTS = [0, 72, 144, 216, 288].map((deg, i) => ({
   deg,
-  color: i % 2 === 0 ? "#C8A96E" : "#D4B97E",
+  color: i % 2 === 0 ? "var(--gold)" : "var(--gold-light)",
   duration: 2 + i * 0.4,
 }));
 
@@ -80,7 +80,7 @@ function LogoOrb() {
         >
           <motion.div
             className="w-full h-full rounded-full"
-            style={{ background: color, boxShadow: "0 0 8px rgba(200,169,110,0.8)" }}
+            style={{ background: color, boxShadow: "0 0 8px rgb(var(--c-gold) / 0.8)" }}
             animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.2, 0.8] }}
             transition={{ duration, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -91,7 +91,7 @@ function LogoOrb() {
       <div
         className="absolute w-40 h-40 rounded-full"
         style={{
-          background: "radial-gradient(circle, rgba(200,169,110,0.18) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgb(var(--c-gold) / 0.18) 0%, transparent 70%)",
           filter: "blur(20px)",
         }}
       />
@@ -105,7 +105,7 @@ function LogoOrb() {
         >
           <div
             className="absolute inset-0 blur-xl rounded-full"
-            style={{ background: "rgba(200,169,110,0.4)" }}
+            style={{ background: "rgb(var(--c-gold) / 0.4)" }}
           />
           <Image
             src="/assets/ecadel_logos_icons/ecadel_logo_dark_512.png"
@@ -163,9 +163,9 @@ export default function CompanyOverview() {
             <h2 className="font-display font-bold text-4xl md:text-5xl text-softwhite leading-tight mb-8">
                 Africa&apos;s Strategic
                 <br />
-                <span style={{ color: "#C8A96E" }}>Intelligence Company</span>
+                <span style={{ color: "var(--gold)" }}>Intelligence Company</span>
               </h2>
-              <p className="text-platinum/60 text-lg leading-relaxed mb-8">
+              <p className="text-platinum/75 text-lg leading-relaxed mb-8">
                 ECADEL GROUP LIMITED is a digital infrastructure and systems conglomerate
                 headquartered in Kampala, Uganda. Our portfolio spans seven platforms:{" "}
                 <span className="text-softwhite/70">Smart Business Book</span> for African SMEs,{" "}
@@ -173,14 +173,13 @@ export default function CompanyOverview() {
                 <span className="text-softwhite/70">SafeRoad UG</span> for road safety infrastructure,{" "}
                 <span className="text-softwhite/70">Hapa</span> for city intelligence and local discovery,{" "}
                 <span className="text-softwhite/70">PROSEQ</span> for consequence intelligence,{" "}
-                <span className="text-softwhite/70">Akili Code OS</span> as a native engine for autonomous AI work,
+                <span className="text-softwhite/70">Akili OS</span> as a native engine for autonomous AI work,
                 and <span className="text-softwhite/70">Kazi OS</span>, the free office suite that works offline.
               </p>
-            <p className="text-platinum/68 leading-relaxed">
-              We are not a software agency. We are not a startup. We are a
-              long-term technology institution — building the foundational systems
-              that will define how African governments, enterprises, and
-              communities operate for the next generation.
+            <p className="text-platinum/75 leading-relaxed">
+              We build for clients as well as for ourselves. What we learn running our
+              own products goes into every system we deliver, and we plan to be
+              here to look after them.
             </p>
           </motion.div>
 
@@ -211,7 +210,7 @@ export default function CompanyOverview() {
               <h3 className="font-display font-semibold text-softwhite text-lg mb-4 tracking-wide">
                 {pillar.label}
               </h3>
-              <p className="text-platinum/72 text-sm leading-relaxed">
+              <p className="text-platinum/75 text-sm leading-relaxed">
                 {pillar.text}
               </p>
             </div>

@@ -9,7 +9,7 @@ const milestones = [
   {
     year: "2026",
     label: "Foundation",
-    desc: "All seven ECADEL platforms operational in Uganda. SBB, PAME AI, SafeRoad, Hapa, PROSEQ, Akili Code OS and Kazi OS live — African intelligence infrastructure begins here.",
+    desc: "Akili OS, Smart Business Book and Kazi OS are available. PAME AI, SafeRoad, Hapa and PROSEQ are in development.",
     active: true,
   },
   {
@@ -27,7 +27,7 @@ const milestones = [
   {
     year: "2030",
     label: "Pan-African Scale",
-    desc: "PROSEQ deployed across multiple African governments. ECADEL infrastructure serving 100M+ people across the continent.",
+    desc: "Our goal: PROSEQ in use by African governments, and our platforms serving 100 million people across the continent.",
     active: false,
   },
   {
@@ -45,42 +45,42 @@ const pillars = [
     label: "Advanced AI Infrastructure",
     desc: "Sovereign AI models trained on African data, optimised for African languages, contexts, and infrastructure realities.",
     phase: "Near-term",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Bot,
     label: "Autonomous Systems",
     desc: "Intelligent logistics, transport, and civic automation built specifically for African urban and rural environments.",
     phase: "Near-term",
-    accent: "#8BA7C7",
+    accent: "var(--steel)",
   },
   {
     icon: Building,
     label: "Smart City Intelligence",
     desc: "City-scale operational intelligence managing energy, traffic, public safety, and civic services in real time.",
     phase: "Mid-term",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Globe2,
     label: "Strategic Intelligence Networks",
     desc: "Cross-continental intelligence linking governments, development banks, and institutions with consequence foresight.",
     phase: "Mid-term",
-    accent: "#8BA7C7",
+    accent: "var(--steel)",
   },
   {
     icon: MapPin,
     label: "Regional Infrastructure",
     desc: "Fully operational intelligence infrastructure spanning East, West, Central, and Southern Africa simultaneously.",
     phase: "Long-term",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     icon: Network,
     label: "Continental Intelligence Grid",
     desc: "A unified, sovereign intelligence layer covering all 54 African nations — the backbone of a continent.",
     phase: "Long-term",
-    accent: "#D4A96E",
+    accent: "var(--gold-light)",
   },
 ];
 
@@ -203,7 +203,7 @@ export default function FutureVision() {
             key={i}
             x1={`${c.x1}%`} y1={`${c.y1}%`}
             x2={`${c.x2}%`} y2={`${c.y2}%`}
-            stroke="#C8A96E"
+            stroke="var(--gold)"
             strokeWidth="0.08"
             opacity={c.opacity}
             style={{
@@ -217,7 +217,7 @@ export default function FutureVision() {
             key={i}
             cx={`${p.x}%`} cy={`${p.y}%`}
             r={`${p.r * 0.22}%`}
-            fill="#C8A96E"
+            fill="var(--gold)"
             opacity={p.opacity}
             style={{
               // @ts-expect-error custom CSS vars
@@ -234,12 +234,12 @@ export default function FutureVision() {
         <div style={{
           position: "absolute", bottom: "-10%", left: "50%", transform: "translateX(-50%)",
           width: "70vw", height: "60vh",
-          background: "radial-gradient(ellipse, rgba(200,169,110,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, rgb(var(--c-gold) / 0.07) 0%, transparent 70%)",
         }} />
         <div style={{
           position: "absolute", top: "20%", right: "-10%",
           width: "40vw", height: "40vh",
-          background: "radial-gradient(ellipse, rgba(139,167,199,0.04) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, rgb(var(--c-steel) / 0.04) 0%, transparent 70%)",
         }} />
       </div>
 
@@ -256,8 +256,8 @@ export default function FutureVision() {
               className="font-display font-black tracking-[0.1em] uppercase shrink-0"
               style={{
                 fontSize: "clamp(48px, 8vw, 110px)",
-                color: "rgba(200,169,110,0.05)",
-                WebkitTextStroke: "1px rgba(200,169,110,0.22)",
+                color: "rgb(var(--c-gold) / 0.05)",
+                WebkitTextStroke: "1px rgb(var(--c-gold) / 0.22)",
                 lineHeight: 1,
               }}
             >
@@ -291,20 +291,18 @@ export default function FutureVision() {
           >
             <span className="text-softwhite">The Infrastructure</span>
             <br />
-            <span style={{ color: "#C8A96E" }}>Modern Africa Runs On</span>
+            <span style={{ color: "var(--gold)" }}>Modern Africa Runs On</span>
           </motion.h2>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-platinum/74 text-lg leading-relaxed max-w-3xl mx-auto"
+            className="text-platinum/75 text-lg leading-relaxed max-w-3xl mx-auto"
           >
-            ECADEL GROUP operates seven platforms across AI infrastructure, road safety,
-            financial operations, city intelligence, consequence foresight, autonomous
-            AI work on the desktop, and offline-first office productivity — fully
-            operational in Uganda today, and expanding systematically across East Africa,
-            West Africa, and the continent.
+            We are building seven platforms across AI, road safety, business finance, city
+            discovery and office work. Three are available today, and we plan to grow from Uganda
+            across East Africa and beyond.
           </motion.p>
         </div>
 
@@ -317,7 +315,7 @@ export default function FutureVision() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/50 font-display mb-8">
+            <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/75 font-display mb-8">
               Expansion Timeline
             </div>
 
@@ -346,8 +344,8 @@ export default function FutureVision() {
                       <div
                         className="w-[23px] h-[23px] rounded-full border flex items-center justify-center z-10 relative"
                         style={{
-                          borderColor: m.active ? "#C8A96E" : "rgba(255,255,255,0.12)",
-                          background:  m.active ? "rgba(200,169,110,0.15)" : "rgba(6,6,8,0.8)",
+                          borderColor: m.active ? "var(--gold)" : "rgb(var(--c-line) / 0.12)",
+                          background:  m.active ? "rgb(var(--c-gold) / 0.15)" : "rgb(var(--c-page) / 0.8)",
                         }}
                       >
                         {m.active && (
@@ -368,13 +366,13 @@ export default function FutureVision() {
                       <div className="flex items-baseline gap-3 mb-1">
                         <span
                           className="font-display font-bold text-lg leading-none"
-                          style={{ color: m.active ? "#C8A96E" : "rgba(240,237,230,0.7)" }}
+                          style={{ color: m.active ? "var(--gold)" : "rgb(var(--c-text) / 0.7)" }}
                         >
                           {m.year}
                         </span>
                         <span
                           className="text-[10px] tracking-[0.18em] uppercase font-display"
-                          style={{ color: m.active ? "#C8A96E" : "rgba(200,196,190,0.45)" }}
+                          style={{ color: m.active ? "var(--gold)" : "rgb(var(--c-text-2) / 0.75)" }}
                         >
                           {m.label}
                         </span>
@@ -384,7 +382,7 @@ export default function FutureVision() {
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-platinum/60 leading-relaxed max-w-xs">
+                      <p className="text-sm text-platinum/75 leading-relaxed max-w-xs">
                         {m.desc}
                       </p>
                     </div>
@@ -414,7 +412,7 @@ export default function FutureVision() {
                   <motion.circle
                     cx="200" cy="200" r={ring.r}
                     fill="none"
-                    stroke="#C8A96E"
+                    stroke="var(--gold)"
                     strokeWidth="0.8"
                     strokeOpacity={ring.stroke}
                     strokeDasharray={ring.dash ? "3 6" : "none"}
@@ -426,7 +424,7 @@ export default function FutureVision() {
                   <circle
                     cx="200" cy="200" r={ring.r}
                     fill="none"
-                    stroke="#C8A96E"
+                    stroke="var(--gold)"
                     strokeWidth="1.5"
                     style={{ animation: `ring-glow ${8 + i * 3}s ${i * 1.5}s ease-in-out infinite` }}
                   />
@@ -438,7 +436,7 @@ export default function FutureVision() {
                 <circle
                   key={`pulse-${idx}`}
                   cx={200 + ring.r} cy="200" r="3"
-                  fill="#C8A96E"
+                  fill="var(--gold)"
                   opacity="0.8"
                   style={{
                     transformOrigin: "200px 200px",
@@ -454,7 +452,7 @@ export default function FutureVision() {
                   <line
                     x1="200" y1="200"
                     x2={node.cx} y2={node.cy}
-                    stroke="#C8A96E"
+                    stroke="var(--gold)"
                     strokeWidth="0.5"
                     strokeOpacity="0.12"
                     strokeDasharray="3 4"
@@ -462,8 +460,8 @@ export default function FutureVision() {
                   {/* Outer glow ring */}
                   <motion.circle
                     cx={node.cx} cy={node.cy} r={12}
-                    fill="rgba(200,169,110,0.06)"
-                    stroke="#C8A96E"
+                    fill="rgb(var(--c-gold) / 0.06)"
+                    stroke="var(--gold)"
                     strokeWidth="0.8"
                     strokeOpacity="0.35"
                     animate={{ opacity: [0.35, 0.8, 0.35], scale: [1, 1.15, 1] }}
@@ -471,13 +469,13 @@ export default function FutureVision() {
                     style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
                   />
                   {/* Inner dot */}
-                  <circle cx={node.cx} cy={node.cy} r="4" fill="#C8A96E" opacity="0.9" />
+                  <circle cx={node.cx} cy={node.cy} r="4" fill="var(--gold)" opacity="0.9" />
                   {/* Label */}
                   <text
                     x={node.lx} y={node.ly}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="#C8A96E"
+                    fill="var(--gold)"
                     fontSize="7.5"
                     fontFamily="monospace"
                     opacity="0.75"
@@ -490,15 +488,15 @@ export default function FutureVision() {
 
               {/* Center core */}
               <circle cx="200" cy="200" r="20"
-                fill="rgba(200,169,110,0.12)"
-                stroke="#C8A96E"
+                fill="rgb(var(--c-gold) / 0.12)"
+                stroke="var(--gold)"
                 strokeWidth="1.2"
                 strokeOpacity="0.5"
               />
               <motion.circle
                 cx="200" cy="200"
                 fill="none"
-                stroke="#C8A96E"
+                stroke="var(--gold)"
                 strokeWidth="1"
                 strokeOpacity="0.3"
                 animate={{ r: [20, 34, 20], opacity: [0.3, 0, 0.3] }}
@@ -507,7 +505,7 @@ export default function FutureVision() {
               <motion.circle
                 cx="200" cy="200"
                 fill="none"
-                stroke="#C8A96E"
+                stroke="var(--gold)"
                 strokeWidth="0.6"
                 strokeOpacity="0.15"
                 animate={{ r: [20, 50, 20], opacity: [0.15, 0, 0.15] }}
@@ -515,25 +513,25 @@ export default function FutureVision() {
               />
 
               {/* ECADEL label in center */}
-              <text x="200" y="197" textAnchor="middle" fill="#C8A96E" fontSize="8"
+              <text x="200" y="197" textAnchor="middle" fill="var(--gold)" fontSize="8"
                 fontFamily="'Space Grotesk', sans-serif" fontWeight="700"
                 letterSpacing="0.15em" opacity="0.9"
               >
                 ECADEL
               </text>
-              <text x="200" y="208" textAnchor="middle" fill="#C8A96E" fontSize="6"
+              <text x="200" y="208" textAnchor="middle" fill="var(--gold)" fontSize="6"
                 fontFamily="monospace" letterSpacing="0.08em" opacity="0.55"
               >
                 EST. 2026
               </text>
 
               {/* Outer arc labels */}
-              <text x="200" y="22" textAnchor="middle" fill="rgba(200,196,190,0.35)"
+              <text x="200" y="22" textAnchor="middle" fill="rgb(var(--c-text-2) / 0.75)"
                 fontSize="7" fontFamily="monospace" letterSpacing="0.2em"
               >
                 AFRICA
               </text>
-              <text x="200" y="388" textAnchor="middle" fill="rgba(200,196,190,0.35)"
+              <text x="200" y="388" textAnchor="middle" fill="rgb(var(--c-text-2) / 0.75)"
                 fontSize="7" fontFamily="monospace" letterSpacing="0.2em"
               >
                 CONTINENTAL
@@ -549,7 +547,7 @@ export default function FutureVision() {
           transition={{ duration: 0.7, delay: 0.9 }}
           className="mb-4"
         >
-          <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/50 font-display mb-8 text-center">
+          <div className="text-[9px] tracking-[0.3em] uppercase text-platinum/75 font-display mb-8 text-center">
             What We Are Building
           </div>
         </motion.div>
@@ -569,7 +567,7 @@ export default function FutureVision() {
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{
-                    background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${pillar.accent}08 0%, transparent 70%)`,
+                    background: `radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, ${pillar.accent} 3%, transparent) 0%, transparent 70%)`,
                   }}
                 />
 
@@ -584,21 +582,21 @@ export default function FutureVision() {
                   <div
                     className="w-11 h-11 flex items-center justify-center border transition-all duration-300"
                     style={{
-                      borderColor: `${pillar.accent}30`,
-                      background: `${pillar.accent}08`,
+                      borderColor: `color-mix(in srgb, ${pillar.accent} 19%, transparent)`,
+                      background: `color-mix(in srgb, ${pillar.accent} 3%, transparent)`,
                     }}
                   >
                     <Icon
                       size={17}
-                      style={{ color: `${pillar.accent}80` }}
+                      style={{ color: `color-mix(in srgb, ${pillar.accent} 50%, transparent)` }}
                       className="group-hover:scale-110 transition-transform duration-200"
                     />
                   </div>
                   <span
                     className="text-[8px] tracking-[0.2em] uppercase font-mono border px-2 py-0.5"
                     style={{
-                      color: `${pillar.accent}90`,
-                      borderColor: `${pillar.accent}25`,
+                      color: `color-mix(in srgb, ${pillar.accent} 56%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${pillar.accent} 15%, transparent)`,
                     }}
                   >
                     {pillar.phase}
@@ -607,16 +605,16 @@ export default function FutureVision() {
 
                 <h3
                   className="font-display font-semibold text-sm mb-2 tracking-wide leading-snug transition-colors duration-200"
-                  style={{ color: "rgba(240,237,230,0.85)" }}
+                  style={{ color: "rgb(var(--c-text) / 0.85)" }}
                 >
                   {pillar.label}
                 </h3>
-                <p className="text-platinum/60 text-xs leading-relaxed">
+                <p className="text-platinum/75 text-xs leading-relaxed">
                   {pillar.desc}
                 </p>
 
                 <div className="absolute bottom-0 left-0 h-px w-0 group-hover:w-full transition-all duration-500"
-                  style={{ background: `${pillar.accent}40` }}
+                  style={{ background: `color-mix(in srgb, ${pillar.accent} 25%, transparent)` }}
                 />
               </motion.div>
             );
@@ -639,15 +637,15 @@ export default function FutureVision() {
                 className="font-display font-black leading-none mb-3"
                 style={{
                   fontSize: "clamp(2rem, 4vw, 3.5rem)",
-                  color: "#C8A96E",
-                  textShadow: "0 0 40px rgba(200,169,110,0.25)",
+                  color: "var(--gold)",
+                  textShadow: "0 0 40px rgb(var(--c-gold) / 0.25)",
                 }}
                 animate={inView ? { opacity: [0, 1], y: [20, 0] } : {}}
                 transition={{ duration: 0.7, delay: 1.6 }}
               >
                 {m.value}
               </motion.div>
-              <div className="text-platinum/60 text-xs leading-relaxed max-w-[160px] mx-auto">
+              <div className="text-platinum/75 text-xs leading-relaxed max-w-[160px] mx-auto">
                 {m.label}
               </div>
             </div>
@@ -661,16 +659,16 @@ export default function FutureVision() {
           transition={{ duration: 0.6, delay: 1.7 }}
           className="text-center"
         >
-          <p className="text-platinum/50 text-sm mb-6 italic font-serif">
+          <p className="text-platinum/75 text-sm mb-6 italic font-serif">
             &ldquo;We are not building for the Africa that was. We are building for the Africa that will be.&rdquo;
           </p>
           <a
-            href="#contact"
-            className="group inline-flex items-center gap-3 px-10 py-4 border border-emerald-deep/40 text-platinum/72 text-sm tracking-widest hover:border-emerald-deep hover:text-softwhite transition-all duration-300 relative overflow-hidden"
+            href="/contact"
+            className="group inline-flex items-center gap-3 px-10 py-4 border border-emerald-deep/40 text-platinum/75 text-sm tracking-widest hover:border-emerald-deep hover:text-softwhite transition-all duration-300 relative overflow-hidden"
           >
             <span
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-              style={{ background: "rgba(200,169,110,0.04)" }}
+              style={{ background: "rgb(var(--c-gold) / 0.04)" }}
             />
             <span className="relative">Partner in the Vision</span>
             <motion.span

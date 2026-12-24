@@ -5,29 +5,29 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        // Brand backgrounds — dark navy/black
-        obsidian: "#060608",
-        graphite: "#0E1018",
-        carbon: "#131720",
-        navy: "#141928",
-        // Brand accent — gold (replaces green)
+        // Names describe the dark theme. Values swap in app/globals.css.
+        obsidian: "rgb(var(--c-page) / <alpha-value>)",     // page background
+        graphite: "rgb(var(--c-surface) / <alpha-value>)",  // alternate section
+        carbon: "rgb(var(--c-raised) / <alpha-value>)",     // cards and inputs
+        navy: "rgb(var(--c-raised) / <alpha-value>)",
         emerald: {
-          deep: "#C8A96E",   // primary gold
-          glow: "#D4B97E",   // lighter gold
+          deep: "rgb(var(--c-gold) / <alpha-value>)",       // accent
+          glow: "rgb(var(--c-gold-2) / <alpha-value>)",     // accent, stronger
         },
-        // Navy graph node color
-        indigo: {
-          deep: "#0D1220",
-        },
-        // Text
-        platinum: "#C8C4BE",    // secondary text (warm) — lifted from #9A9590 for readability
-        softwhite: "#F0EDE6",   // primary text — warm cream
-        cream: "#F0EDE6",
-        muted: "#7A7670",       // lifted from #5A5650 for readability
+        platinum: "rgb(var(--c-text-2) / <alpha-value>)",   // secondary text
+        softwhite: "rgb(var(--c-text) / <alpha-value>)",    // main text
+        cream: "rgb(var(--c-text) / <alpha-value>)",
+        muted: "rgb(var(--c-text-2) / <alpha-value>)",
+        // Lines and tints: white on dark, near-black on light.
+        white: "rgb(var(--c-line) / <alpha-value>)",
+        // Fixed in both themes, for use over photographs.
+        snow: "#FFFFFF",
+        ink: "#060608",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -36,9 +36,9 @@ const config: Config = {
       },
       backgroundImage: {
         "grid-pattern":
-          "linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px)",
+          "linear-gradient(rgb(var(--c-gold) / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-gold) / 0.04) 1px, transparent 1px)",
         "radial-glow":
-          "radial-gradient(ellipse at center, rgba(200,169,110,0.10) 0%, transparent 70%)",
+          "radial-gradient(ellipse at center, rgb(var(--c-gold) / 0.10) 0%, transparent 70%)",
       },
       backgroundSize: {
         grid: "60px 60px",
@@ -64,9 +64,9 @@ const config: Config = {
         },
       },
       boxShadow: {
-        glow: "0 0 40px rgba(200,169,110,0.25)",
-        "glow-sm": "0 0 20px rgba(200,169,110,0.15)",
-        "glow-lg": "0 0 80px rgba(200,169,110,0.30)",
+        glow: "0 0 40px rgb(var(--c-gold) / 0.25)",
+        "glow-sm": "0 0 20px rgb(var(--c-gold) / 0.15)",
+        "glow-lg": "0 0 80px rgb(var(--c-gold) / 0.30)",
       },
     },
   },

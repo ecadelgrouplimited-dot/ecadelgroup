@@ -9,28 +9,28 @@ const realities = [
     title: "Designed for Local Infrastructure",
     description:
       "Most global technology fails in Africa because it assumes reliable power, unlimited bandwidth, and western governance structures. Our systems are built from the ground up for African infrastructure realities — offline-first, resilient, and adaptive.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     number: "02",
     title: "African-Owned Intelligence",
     description:
       "Africa's intelligence infrastructure should not be owned, operated, or extracted by foreign institutions. We are building sovereign intelligence systems — data stays in Africa, decisions are made in Africa, and the value remains in Africa.",
-    accent: "#D4B97E",
+    accent: "var(--gold-light)",
   },
   {
     number: "03",
     title: "Scalable Civic Technology",
     description:
       "African cities are growing faster than any on earth. The civic technology needed to govern, monitor, and manage this growth must be purpose-built — not adapted from systems designed for static Western demographics.",
-    accent: "#C8A96E",
+    accent: "var(--gold)",
   },
   {
     number: "04",
     title: "The Future of African Infrastructure",
     description:
       "The institutions that define the next 50 years of African development will be built now. ECADEL GROUP LIMITED is building the foundational intelligence infrastructure that those institutions will depend on.",
-    accent: "#D4B97E",
+    accent: "var(--gold-light)",
   },
 ];
 
@@ -79,7 +79,7 @@ export default function WhyAfrica() {
               key={i}
               x1={`${na.x}%`} y1={`${na.y}%`}
               x2={`${nb.x}%`} y2={`${nb.y}%`}
-              stroke="#C8A96E"
+              stroke="var(--gold)"
               strokeWidth="0.08"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={inView ? { pathLength: 1, opacity: 0.12 } : {}}
@@ -93,7 +93,7 @@ export default function WhyAfrica() {
           <g key={i}>
             <motion.circle
               cx={`${n.x}%`} cy={`${n.y}%`} r={`${n.r * 0.18}%`}
-              fill="#C8A96E"
+              fill="var(--gold)"
               initial={{ opacity: 0, scale: 0 }}
               animate={inView ? { opacity: 0.5, scale: 1 } : {}}
               transition={{ duration: 0.4, delay: 0.8 + i * 0.05 }}
@@ -104,7 +104,7 @@ export default function WhyAfrica() {
               <motion.circle
                 cx={`${n.x}%`} cy={`${n.y}%`}
                 fill="none"
-                stroke="#C8A96E"
+                stroke="var(--gold)"
                 strokeWidth="0.06"
                 animate={{ r: [`${n.r * 0.18}%`, `${n.r * 0.6}%`], opacity: [0.4, 0] }}
                 transition={{ duration: n.d, repeat: Infinity, ease: "easeOut" }}
@@ -119,12 +119,12 @@ export default function WhyAfrica() {
         <div style={{
           position: "absolute", top: "-10%", left: "50%", transform: "translateX(-50%)",
           width: "60vw", height: "50vh",
-          background: "radial-gradient(ellipse, rgba(200,169,110,0.09) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, rgb(var(--c-gold) / 0.09) 0%, transparent 70%)",
         }} />
         <div style={{
           position: "absolute", bottom: "0", right: "5%",
           width: "30vw", height: "30vh",
-          background: "radial-gradient(ellipse, rgba(139,167,199,0.04) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, rgb(var(--c-steel) / 0.04) 0%, transparent 70%)",
         }} />
       </div>
 
@@ -153,9 +153,9 @@ export default function WhyAfrica() {
           >
             <span className="text-softwhite">Africa Requires Infrastructure</span>
             <br />
-            <span style={{ color: "#C8A96E" }}>Designed for Reality</span>
+            <span style={{ color: "var(--gold)" }}>Designed for Reality</span>
           </h2>
-          <p className="text-platinum/74 text-lg leading-relaxed">
+          <p className="text-platinum/75 text-lg leading-relaxed">
             The African continent is not a market to be served by adapted foreign
             technology. It is a civilisation requiring original intelligence
             infrastructure — built by Africans, for Africa, at African scale.
@@ -180,7 +180,7 @@ export default function WhyAfrica() {
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{
-                  background: `radial-gradient(ellipse 80% 50% at 0% 0%, ${item.accent}08 0%, transparent 60%)`,
+                  background: `radial-gradient(ellipse 80% 50% at 0% 0%, color-mix(in srgb, ${item.accent} 3%, transparent) 0%, transparent 60%)`,
                 }}
               />
 
@@ -195,7 +195,7 @@ export default function WhyAfrica() {
                 <span
                   style={{
                     color: "transparent",
-                    WebkitTextStroke: `1px ${item.accent}40`,
+                    WebkitTextStroke: `1px color-mix(in srgb, ${item.accent} 25%, transparent)`,
                     display: "block",
                   }}
                 >
@@ -206,8 +206,8 @@ export default function WhyAfrica() {
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
                   style={{
                     color: "transparent",
-                    WebkitTextStroke: `1px ${item.accent}90`,
-                    textShadow: `0 0 20px ${item.accent}60`,
+                    WebkitTextStroke: `1px color-mix(in srgb, ${item.accent} 56%, transparent)`,
+                    textShadow: `0 0 20px color-mix(in srgb, ${item.accent} 38%, transparent)`,
                     display: "block",
                   }}
                 >
@@ -218,7 +218,7 @@ export default function WhyAfrica() {
               <h3 className="font-display font-semibold text-xl mb-4 leading-snug text-softwhite group-hover:text-white transition-colors duration-200">
                 {item.title}
               </h3>
-              <p className="text-platinum/72 text-sm leading-relaxed">
+              <p className="text-platinum/75 text-sm leading-relaxed">
                 {item.description}
               </p>
 
@@ -241,7 +241,7 @@ export default function WhyAfrica() {
           {/* Animated vertical line */}
           <motion.div
             className="mx-auto mb-10"
-            style={{ width: 1, background: "linear-gradient(to bottom, transparent, rgba(200,169,110,0.5), transparent)" }}
+            style={{ width: 1, background: "linear-gradient(to bottom, transparent, rgb(var(--c-gold) / 0.5), transparent)" }}
             initial={{ height: 0 }}
             animate={inView ? { height: 72 } : { height: 0 }}
             transition={{ duration: 1, delay: 0.9 }}
@@ -259,7 +259,7 @@ export default function WhyAfrica() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 1.1 + i * 0.06 }}
-                  style={{ color: "rgba(199,204,212,0.75)" }}
+                  style={{ color: "rgb(var(--c-text-2) / 0.75)" }}
                 >
                   {word}
                 </motion.span>
@@ -273,7 +273,7 @@ export default function WhyAfrica() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 1.65 + i * 0.06 }}
-                  style={{ color: "rgba(199,204,212,0.75)" }}
+                  style={{ color: "rgb(var(--c-text-2) / 0.75)" }}
                 >
                   {word}
                 </motion.span>
@@ -283,8 +283,8 @@ export default function WhyAfrica() {
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.55, delay: 2.1 }}
                 style={{
-                  color: "#D4B97E",
-                  textShadow: "0 0 30px rgba(212,185,126,0.4)",
+                  color: "var(--gold-light)",
+                  textShadow: "0 0 30px rgb(var(--c-gold-2) / 0.4)",
                 }}
               >
                 will&nbsp;be.
@@ -293,7 +293,7 @@ export default function WhyAfrica() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4, delay: 2.3 }}
-                style={{ color: "rgba(199,204,212,0.75)" }}
+                style={{ color: "rgb(var(--c-text-2) / 0.75)" }}
               >
                 &rdquo;
               </motion.span>
@@ -303,7 +303,7 @@ export default function WhyAfrica() {
           {/* Pulsing dot under the quote */}
           <motion.div
             className="mx-auto mt-8 w-1.5 h-1.5 rounded-full"
-            style={{ background: "#C8A96E" }}
+            style={{ background: "var(--gold)" }}
             animate={{ opacity: [1, 0.3, 1], scale: [1, 1.6, 1] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
