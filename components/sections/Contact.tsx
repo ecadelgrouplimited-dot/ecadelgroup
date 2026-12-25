@@ -277,18 +277,19 @@ export default function Contact() {
                   className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-emerald-deep text-obsidian text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] hover:bg-emerald-glow transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                   style={{ boxShadow: "0 0 28px rgb(var(--c-gold) / 0.28)" }}
                 >
+                  {/* Whole pieces are swapped here, never loose text, so it also works on a translated page. */}
                   {loading ? (
-                    <>
+                    <span key="sending" className="contents">
                       <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                       </svg>
                       Sending…
-                    </>
+                    </span>
                   ) : (
-                    <>
+                    <span key="send" className="contents">
                       <Send size={14} />
                       Send your brief
-                    </>
+                    </span>
                   )}
                 </button>
               </form>

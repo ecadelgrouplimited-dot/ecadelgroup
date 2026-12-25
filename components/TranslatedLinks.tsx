@@ -3,6 +3,21 @@
 import { useEffect } from "react";
 import { isTranslated, translatedHref } from "@/lib/translated";
 
+/**
+ * Translators, Google's and the browser's own, swap the page's text for their own copies.
+ * React then fails looking for the text it wrote, and the whole page goes blank.
+ * When a piece of text has been swapped away, carry on without it.
+ */
+if (typeof window !== "undefined") {
+  const { insertBefore, removeChild } = Node.prototype;
+  Node.prototype.insertBefore = function <T extends Node>(this: Node, node: T, before: Node | null) {
+    return insertBefore.call(this, node, before && before.parentNode === this ? before : null) as T;
+  };
+  Node.prototype.removeChild = function <T extends Node>(this: Node, node: T) {
+    return node.parentNode === this ? (removeChild.call(this, node) as T) : node;
+  };
+}
+
 /** Keeps the visitor in their language as they move around Google's copy of the site. */
 export default function TranslatedLinks() {
   useEffect(() => {
