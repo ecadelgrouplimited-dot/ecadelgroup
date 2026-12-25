@@ -33,7 +33,7 @@
 This is the official corporate website for **ECADEL GROUP LIMITED** — a digital infrastructure and systems conglomerate headquartered in Kampala, Uganda.
 
 The site showcases:
-- The seven group platforms (SBB, PAME AI, SafeRoad UG, Hapa, PROSEQ, Akili OS, Kazi OS)
+- The group's platforms (Akili OS, Smart Business Book, Kazi OS, SafeRoad UG, Hapa, PROSEQ). PAME AI is paused: see `paused` in `lib/platforms.ts`
 - What the company builds: any kind of software, at any size, for African conditions
 - Delivered client projects (FLEETS.HQ, Reberon Hotel & "The House" HMS, Neptune Guards Ltd, Reberon Investments, 256 Logistics, Einstein Rising Canada, Simon Sharp, Ambrosoli)
 - ECADEL LABS — the research and innovation engine
@@ -113,27 +113,31 @@ old chunk manifest, the stylesheet 404s, and an unstyled page audits clean.
 
 ```
 app/
-├── layout.tsx            # <html>, fonts, theme script, organisation schema, chat widget
+├── layout.tsx            # <html>, fonts, theme script, organisation schema, visit counts
 ├── (site)/               # every page with the shared header, footer and WhatsApp button
 │   ├── layout.tsx
 │   ├── page.tsx          # landing page
 │   ├── work/             # all client work, and work/[slug] for each project
 │   ├── services/         # all services, and services/[slug]
+│   ├── sectors/[slug]    # guides for hotels, transport and security companies
 │   ├── platforms/        # our own products, and platforms/[slug]
 │   ├── about/  labs/  contact/
+├── (language)/[lang]/    # /sw and /fr, one full page each
 ├── legal/                # privacy, terms, cookies, DPA (own header)
-├── api/contact/route.ts  # contact form email
+├── api/contact/route.ts  # saves and emails enquiries
+├── api/event/route.ts    # counts visits, no cookies
 ├── not-found.tsx  sitemap.ts  globals.css
 components/
-├── story/                # the blackout scene and the sections that tell why we exist
+├── story/                # the scene of African realities and the sections that tell why we exist
 ├── site/                 # header, footer, cards, theme switch, WhatsApp button
 ├── case-study/           # the parts a client page is built from
-├── sections/             # About, Labs and Contact content
+├── sections/             # leadership and contact form
 lib/                      # THE CONTENT — edit here first
 ├── site.ts               # phone, WhatsApp, email, menu
 ├── projects/             # one file for Reberon Hotel, others.ts for the rest
 ├── services.ts  platforms.ts  testimonials.ts
-├── seo.tsx  theme.ts
+├── realities.ts  sectors.ts  translations.ts  languages.ts
+├── seo.tsx  theme.ts  mail.ts  store.ts  events.ts
 docs/plan/                # the plan for this site, and what comes next
 ```
 
@@ -150,7 +154,10 @@ it to `public/` without checking it for guest, staff or money details.
 | `/work`, `/work/[slug]` | `lib/projects/` |
 | `/services`, `/services/[slug]` | `lib/services.ts` |
 | `/platforms`, `/platforms/[slug]` | `lib/platforms.ts` (`components/AkiliDetails.tsx` for the extra Akili OS sections) |
-| `/about`, `/labs` | `components/sections/` |
+| `/about`, `/labs` | `app/(site)/about/page.tsx`, `app/(site)/labs/page.tsx`; people in `components/sections/Leadership.tsx` |
+| `/sectors/[slug]` | `lib/sectors.ts` |
+| `/sw`, `/fr` | `lib/translations.ts` |
+| The scene on the home page | `lib/realities.ts` |
 | `/contact` | `components/sections/Contact.tsx` |
 | Menu, phone, WhatsApp number | `lib/site.ts` |
 
@@ -176,8 +183,8 @@ Rules for client pages:
 - Add `liveUrl` only when the address works.
 
 ### Change a platform or a service
-Edit `lib/platforms.ts` or `lib/services.ts`. Three places also name platforms by hand:
-`CompanyOverview.tsx`, `FutureVision.tsx` and `EcadelLabs.tsx` in `components/sections/`.
+Edit `lib/platforms.ts` or `lib/services.ts`. Set `paused: true` to take a platform off the site
+without deleting it.
 
 Akili OS facts come from <https://akilios.dev/docs/>. Check there before changing them.
 
@@ -192,6 +199,9 @@ and update the version number in its footer.
 
 ## 7. Theme
 
+With no choice made, the site follows the sun in Kampala: light from 07:00 to 19:00 there. The
+reality shown on a page also sets its accent colour, in `app/globals.css` under "Realities".
+
 The idea behind the design is in [docs/plan/06-story.md](docs/plan/06-story.md). Read it before changing the look.
 
 Colours are variables in `app/globals.css`: one set for dark, one for light. Use the Tailwind
@@ -205,40 +215,33 @@ it came from a client file, one visit in five re-rendered the whole page (React 
 
 ## 8. Contact Form & Email
 
-### How it works
-1. User submits the form at `ecadelgroup.com/contact`
-2. The form POSTs to `/api/contact` (server-side Next.js route)
-3. Two emails are sent simultaneously via Hostinger SMTP:
-   - **Auto-reply** to the person who submitted — branded HTML email
-   - **Notification** to `ecadel@ecadelgroup.com` — with full form data and reply-to set to the sender
+An enquiry is **saved first and emailed second**, so a mail fault can't lose one.
 
-### Routing by inquiry type
-Currently all inquiry types route to `ecadel@ecadelgroup.com`. To route specific types to different addresses, update the `ROUTING` map in `app/api/contact/route.ts`:
-```typescript
-const ROUTING: Record<string, string> = {
-  services:    "ecadel@ecadelgroup.com",
-  partnership: "partnerships@ecadelgroup.com", // change when that mailbox is ready
-  investment:  "invest@ecadelgroup.com",
-  // ...
-};
-```
+1. The form posts to `app/api/contact/route.ts`, which checks it and saves it to `data/enquiries.jsonl` on the server.
+2. The team is told through the Ecadel mailbox (`lib/mail.ts`).
+3. If the mailbox refuses the login, the server's own mailer sends the notice instead, from `FALLBACK_FROM`. The visitor gets no receipt in that case.
+4. If nothing can be saved or sent, the visitor is offered WhatsApp with their message already written.
 
-### SMTP credentials
-Stored **only** on the VPS in `/var/www/ecadelgroup/.env.local` (never committed to git):
-```
-SMTP_HOST=smtp.hostinger.com
-SMTP_PORT=465
-SMTP_USER=ecadel@ecadelgroup.com
-SMTP_PASS=your_password
-```
+Read the messages on the server:
 
-To update the password on the VPS:
 ```bash
-ssh root@72.62.185.212
-nano /var/www/ecadelgroup/.env.local
-# Edit, save, then:
+cd /var/www/ecadelgroup
+runuser -u ecadel -- npm run enquiries        # the last 20
+runuser -u ecadel -- npm run visits           # page views and leads this month
+```
+
+A message marked **NOT EMAILED** has to be answered from there.
+
+### When the log says "535 Authentication failed"
+
+The mailbox password in `.env.local` is wrong. Set a new password for `ecadel@ecadelgroup.com` in Hostinger (hPanel, Emails), then:
+
+```bash
+nano /var/www/ecadelgroup/.env.local          # change SMTP_PASS
 systemctl restart ecadelgroup
 ```
+
+`data/` is private and is not in Git. The deploy script leaves it alone.
 
 ---
 
@@ -359,6 +362,9 @@ certbot --nginx -d ecadelgroup.com -d www.ecadelgroup.com --non-interactive --ag
 | `SMTP_PORT` | Yes | `465` |
 | `SMTP_USER` | Yes | `ecadel@ecadelgroup.com` |
 | `SMTP_PASS` | Yes | Hostinger email password |
+| `FALLBACK_FROM` | No | Sender used by the server's own mailer when the mailbox fails |
+| `ENQUIRY_TO` | No | Who receives enquiries. Default: `ecadel@ecadelgroup.com` |
+| `DATA_DIR` | No | Where enquiries and visit counts are kept. Default: `data` |
 
 **Local development:** Copy `.env.example` to `.env.local` and fill in real values.  
 **VPS production:** File lives at `/var/www/ecadelgroup/.env.local` with `chmod 600` permissions.  

@@ -9,7 +9,9 @@
     "lint": "next lint",
     "audit": "node scripts/site-audit.mjs",
     "audit:reduced-motion": "node scripts/site-audit.mjs --reduced-motion",
-    "audit:scroll": "node scripts/scroll-audit.mjs"
+    "audit:scroll": "node scripts/scroll-audit.mjs",
+    "enquiries": "node scripts/enquiries.mjs",
+    "visits": "node scripts/visits.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

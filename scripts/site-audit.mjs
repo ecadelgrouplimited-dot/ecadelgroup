@@ -23,9 +23,9 @@ import { join } from "node:path";
 const ARGS = process.argv.slice(2);
 const REDUCED_MOTION = ARGS.includes("--reduced-motion");
 const URL_ = ARGS.find((a) => !a.startsWith("--")) || "http://localhost:3100/";
-const PORT = 9333;
+const PORT = Number(process.env.CHROME_PORT ?? 9333);
 const PAGES = ["/", "/work", "/work/reberon-hotel", "/work/fleets-hq", "/services", "/services/hotel-management-system", "/services/government-and-civic",
-  "/platforms", "/platforms/akili-os", "/about", "/labs", "/contact", "/legal"];
+  "/platforms", "/platforms/akili-os", "/about", "/labs", "/contact", "/legal", "/sectors/hotels", "/sw", "/work/neptune-guards", "/work/256-logistics"];
 const TABS = 4; // pages measured at the same time
 const WIDTHS = [360, 390, 768, 834, 1024, 1180, 1280, 1440, 1920];
 
@@ -238,7 +238,7 @@ await Promise.all(Array.from({ length: TABS }, async () => {
     if (r.main !== 1) fail(`${at}: ${r.main} main landmarks, expected 1`);
     if (r.unlabelledFields.length) fail(`${at}: unlabelled fields ${r.unlabelledFields.join(", ")}`);
     if (r.imagesMissingAlt) fail(`${at}: ${r.imagesMissingAlt} image(s) without alt`);
-    if (page === "/legal") continue; // has its own header
+    if (page === "/legal" || page === "/sw") continue; // these have their own header
     if (!r.nav) { fail(`${at}: site header missing`); continue; }
     if (r.nav.overflowsRow) fail(`${at}: header row overflows`);
     if (r.nav.slack.some((g) => g < 16)) fail(`${at}: header slack below 16px ${JSON.stringify(r.nav.slack)}`);

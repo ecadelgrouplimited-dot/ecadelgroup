@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
-import CookieBanner from "@/components/CookieBanner";
 import MotionProvider from "@/components/MotionProvider";
 import CustomCursor from "@/components/CustomCursor";
+import Track from "@/components/Track";
 import { themeScript } from "@/lib/theme";
 import { JsonLd, ORG_ID } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -89,78 +88,8 @@ export default function RootLayout({
       <body>
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
-        <CookieBanner />
         <JsonLd data={organisation} />
-        {/* PAME AI Brain Clone — intelligent chat widget */}
-        <Script
-          src="https://pame.cc/api/clone/widget.js"
-          data-slug="ecadel-group"
-          data-position="bottom-left"
-          data-label="◆ Ask ECADEL AI"
-          data-delay="0"
-          data-theme="dark"
-          strategy="afterInteractive"
-        />
-        {/* Widget brand override — applies ECADEL gold/dark theme to the PAME button */}
-        <Script id="pame-brand-override" strategy="lazyOnload">{`
-          (function() {
-            var GOLD = 'rgb(var(--c-gold-2))';
-            var BG   = 'rgb(var(--c-raised))';
-            var BORDER = 'rgb(var(--c-gold) / 0.45)';
-            var SHADOW = '0 0 28px rgba(200,169,110,0.18), 0 8px 32px rgba(0,0,0,0.55)';
-
-            function restyle(el) {
-              if (!el || el._ecadelStyled || el.getAttribute('role') === 'dialog') return;
-              el._ecadelStyled = true;
-              el.style.cssText += [
-                'background:' + BG + ' !important',
-                'background-image:none !important',
-                'background-color:' + BG + ' !important',
-                'border:1px solid ' + BORDER + ' !important',
-                'border-radius:3px !important',
-                'color:' + GOLD + ' !important',
-                'box-shadow:' + SHADOW + ' !important',
-                'font-family:"Space Grotesk",sans-serif !important',
-                'font-size:12px !important',
-                'font-weight:600 !important',
-                'letter-spacing:0.1em !important',
-                'text-transform:uppercase !important',
-                'backdrop-filter:blur(16px) !important',
-                '-webkit-backdrop-filter:blur(16px) !important',
-              ].join(';');
-              el.querySelectorAll('*').forEach(function(c) {
-                c.style.setProperty('color', GOLD, 'important');
-                c.style.setProperty('fill', GOLD, 'important');
-                c.style.setProperty('background', 'transparent', 'important');
-              });
-            }
-
-            function findWidget() {
-              /* Strategy 1 — data attribute */
-              document.querySelectorAll('[data-slug="ecadel-group"]').forEach(restyle);
-              /* Strategy 2 — known class patterns */
-              ['pame','clone','widget-btn','chat-btn','chat-bubble'].forEach(function(k){
-                document.querySelectorAll('[class*="'+k+'"],[id*="'+k+'"]').forEach(restyle);
-              });
-              /* Strategy 3 — fixed-position bottom-right element with high z-index */
-              Array.from(document.querySelectorAll('body > div, body > button, body > a')).forEach(function(el){
-                try {
-                  var s = window.getComputedStyle(el);
-                  if (s.position === 'fixed' && parseInt(s.zIndex) > 900) restyle(el);
-                } catch(e){}
-              });
-            }
-
-            /* Run on mutations + timed fallbacks */
-            var obs = new MutationObserver(function(){ setTimeout(findWidget, 150); });
-            function start() {
-              obs.observe(document.body, { childList:true, subtree:true });
-              [800,2000,4000,8000].forEach(function(t){ setTimeout(findWidget, t); });
-            }
-            if (document.body) { start(); }
-            else { document.addEventListener('DOMContentLoaded', start); }
-          })();
-        `}</Script>
+        <Track />
       </body>
     </html>
   );

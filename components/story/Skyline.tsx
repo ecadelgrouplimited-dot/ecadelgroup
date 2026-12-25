@@ -1,3 +1,5 @@
+import Weather from "./Weather";
+
 /**
  * A Kampala street at nightfall, drawn once and used across the site.
  *
@@ -133,6 +135,7 @@ export default function Skyline({ place, className = "" }: { place?: ScenePlace;
         {poles.map((x) => <path key={x} d={`M${x + 22} 434L${x - 26} ${GROUND + 4}H${x + 76}z`} fill="#FFB45E" opacity="0.13" />)}
         <path d={poles.map((x) => box(x + 14, 429, 18, 5)).join("")} fill="#FFD9A0" />
       </g>
+      <Weather />
     </svg>
   );
 }

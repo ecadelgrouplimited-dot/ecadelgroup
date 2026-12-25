@@ -7,6 +7,7 @@ import PageHeader from "@/components/site/PageHeader";
 import ProjectCard from "@/components/site/ProjectCard";
 import { platforms } from "@/lib/platforms";
 import { projectsForService } from "@/lib/projects";
+import { sectorForService } from "@/lib/sectors";
 import { getService, services } from "@/lib/services";
 import { JsonLd, ORG_ID, abs, pageMeta } from "@/lib/seo";
 import { briefLink } from "@/lib/site";
@@ -25,6 +26,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
   const proof = projectsForService(s.slug).slice(0, 3);
+  const guide = sectorForService(s.slug);
   const own = platforms.filter((p) => s.platforms?.includes(p.slug));
 
   return (
@@ -65,6 +67,7 @@ export default async function ServicePage({ params }: Props) {
             <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {proof.map((p) => <li key={p.slug}><ProjectCard project={p} heading="h3" /></li>)}
             </ul>
+            {guide && <p className="mt-14 text-lg text-platinum">Comparing suppliers? Read <Link href={`/sectors/${guide.slug}`} className="link">our guide: {guide.headline.toLowerCase()}</Link></p>}
           </div>
         </section>
       )}

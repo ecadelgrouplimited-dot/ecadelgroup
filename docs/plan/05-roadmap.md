@@ -14,23 +14,31 @@
 - [x] Services widened from past projects to everything we build
 - [x] Search data and sitemap generated from content
 
-## Before publishing
+## Phase 2: done 25 December 2026
 
-- [ ] Owner of Reberon Hotel agrees in writing to the page, name and photographs
-- [ ] `fleetshq.com` shows "under maintenance". Restore it, then add `liveUrl` in `lib/projects/others.ts`
-- [ ] `pame.cc` has an expired certificate, so the chat widget does not load. Renew it, then check the widget next to the WhatsApp button
-- [ ] `256logisticsltd.co.uk` has a certificate error. Renew it, then add `liveUrl`
+- [x] Owner of Reberon Hotel approved the page
+- [x] `fleetshq.com`, `256logisticsltd.co.uk` and `256logisticsltd.com` back online over HTTPS
+- [x] PAME AI paused: chat widget removed, product hidden, old address sent to `/platforms`
+- [x] Full write-ups for every client
+- [x] Five African realities that change the scene and the colours ([06](06-story.md))
+- [x] Theme that follows the sun in Kampala, with a manual choice
+- [x] Enquiries saved on the server before they are emailed
+- [x] Visit and lead counts, with no cookies ([03](03-search-and-conversion.md))
+- [x] Swahili and French pages, and Google translation of every page ([04](04-theme-accessibility-language.md))
+- [x] Guides for hotels, transport and security companies
+- [x] About and Labs rewritten in plain words
 
-## Phase 2
+## Waiting for someone
 
+- [ ] New password for `ecadel@ecadelgroup.com`, so receipts go out again. `alerts@fleetshq.com` needs one too
+- [ ] Reberon's owner approves the wording in `docs/testimonial-drafts.md`. Then set `permission: true` in `lib/projects/reberon-hotel.ts`
+- [ ] A fluent speaker approves the Swahili and French text. Then set `reviewed: true` in `lib/translations.ts`
 - [ ] Demo-hotel screenshots: front desk, guest menu, evening report
 - [ ] Reberon results after the first full months, approved by the owner
-- [ ] Reberon quote, in the owner's own words, with permission
-- [ ] Full write-ups for FLEETS.HQ and Neptune Guards, to the Reberon standard
-- [ ] Analytics with the events in [03](03-search-and-conversion.md)
+- [ ] Ambrosoli Creations: payment keys, real stock and a test order before the shop opens
+- [ ] `sbb.finance` and `agrik.co` point to an old host with expired certificates. Their DNS should point to 72.62.185.212, where valid certificates are ready
 
-## Phase 3
+## Next
 
-- [ ] Languages, as planned in [04](04-theme-accessibility-language.md)
-- [ ] Rewrite the older About and Labs sections in the new, plainer style
-- [ ] Sector pages where we have proof: hotels first, then transport and security
+- [ ] More pages in Swahili and French, starting with contact and hotels
+- [ ] One new client story a month

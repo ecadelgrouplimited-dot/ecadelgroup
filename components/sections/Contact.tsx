@@ -2,16 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { SITE, whatsappLink } from "@/lib/site";
+import { track } from "@/lib/events";
 import { Mail, MapPin, Phone, Send, ArrowUpRight } from "lucide-react";
 
 
 const QUICK_SCOPES = [
-  { label: "Enterprise Platform / Operating System", type: "services" },
-  { label: "Hotel / Hospitality System & POS", type: "services" },
-  { label: "Corporate Website & Admin Panel", type: "services" },
-  { label: "AI Concierge / Custom AI Integration", type: "services" },
-  { label: "Fleet & Compliance System", type: "services" },
-  { label: "Institutional / Government Partnership", type: "partnership" },
+  { label: "System for an organisation", type: "services" },
+  { label: "Hotel system", type: "services" },
+  { label: "Payments or finance system", type: "services" },
+  { label: "Website or online shop", type: "services" },
+  { label: "AI system", type: "services" },
+  { label: "Fleet and transport system", type: "services" },
+  { label: "Government or civic system", type: "government" },
+  { label: "Something else", type: "other" },
 ];
 
 export default function Contact() {
@@ -22,6 +25,7 @@ export default function Contact() {
     email: "",
     type: "services",
     message: "",
+    website: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -40,7 +44,7 @@ export default function Contact() {
       type: inquiryType,
       message: prev.message
         ? prev.message
-        : `We are interested in discussing a ${scopeLabel} with ECADEL GROUP. `,
+        : `We would like to talk about: ${scopeLabel.toLowerCase()}. `,
     }));
   };
 
@@ -55,9 +59,10 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error("failed");
+      track("brief", new URLSearchParams(window.location.search).get("about") ?? form.type);
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please email us directly at ecadel@ecadelgroup.com");
+      setError("Your message did not reach us. Please send it on WhatsApp instead. The link here has it ready.");
     } finally {
       setLoading(false);
     }
@@ -148,7 +153,7 @@ export default function Contact() {
                   <div className="text-[10px] tracking-[0.22em] uppercase text-emerald-glow font-mono mb-2.5">
                     What do you need? (optional)
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {QUICK_SCOPES.map((sc) => {
                       const active = selectedScope === sc.label;
                       return (
@@ -157,7 +162,7 @@ export default function Contact() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => handleScopeSelect(sc.label, sc.type)}
-                          className="min-h-[36px] text-[13px] font-display px-3 py-1.5 border transition-all duration-200"
+                          className="min-h-[40px] text-[13px] font-display px-3 py-1.5 border transition-all duration-200"
                           style={{
                             borderColor: active ? "var(--gold)" : "rgb(var(--c-line) / 0.08)",
                             background: active ? "rgb(var(--c-gold) / 0.16)" : "rgb(var(--c-raised) / 0.7)",
@@ -188,12 +193,11 @@ export default function Contact() {
                   </div>
                   <div>
                     <label htmlFor="contact-org" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
-                      Organisation *
+                      Organisation
                     </label>
                     <input
                       id="contact-org"
                       autoComplete="organization"
-                      required
                       value={form.org}
                       onChange={(e) => setForm({ ...form, org: e.target.value })}
                       className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200"
@@ -221,7 +225,7 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor="contact-type" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
-                      Inquiry Type
+                      About
                     </label>
                     <select
                       id="contact-type"
@@ -251,15 +255,20 @@ export default function Contact() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200 resize-none"
-                    placeholder="Tell us about your operational goals, timeline, and the system or platform you want to build..."
+                    placeholder="What does your organisation do, and where does the work get stuck?"
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-red-400/90 text-xs leading-relaxed border border-red-400/20 bg-red-400/5 px-4 py-3">
-                    {error}
+                  <p role="alert" className="border border-[rgb(var(--c-alert)/0.4)] px-4 py-3 text-[15px] leading-relaxed text-[rgb(var(--c-alert))]">
+                    {error}{" "}
+                    <a className="link mt-2 !text-inherit" target="_blank" rel="noopener noreferrer" href={whatsappLink(`${form.message}\n\n${form.name}, ${form.org}`)}>Send it on WhatsApp</a>
                   </p>
                 )}
+
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} /></label>
+                </div>
 
                 <button
                   type="submit"
@@ -272,12 +281,12 @@ export default function Contact() {
                       <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                       </svg>
-                      Transmitting Brief…
+                      Sending…
                     </>
                   ) : (
                     <>
                       <Send size={14} />
-                      Submit Project Brief
+                      Send your brief
                     </>
                   )}
                 </button>

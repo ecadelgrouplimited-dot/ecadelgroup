@@ -30,16 +30,17 @@ These are chosen by judgement. Check them against Search Console after launch.
 3. **A demo, not a sales call.** Reberon's page offers a 20-minute demo using the visitor's own rooms and menu.
 4. **Proof next to the claim.** Service pages show the project that proves them.
 
-## What to measure
+## What we measure
 
-No analytics is installed today. Until it is, we can't say which page brings clients. Recommended: a privacy-friendly tool with these events.
+Counting is our own, in `app/api/event/route.ts`. No cookie, no address, no device details, and nothing if the browser asks not to be tracked. Read it on the server with `npm run visits`.
 
 | Event | Why |
 | --- | --- |
+| Page view, and the site the visitor came from | What brings people |
 | WhatsApp pressed, with page | Main lead signal |
 | Brief sent, with subject | Second lead signal |
 | Visit to a client's site | Interest in proof |
-| Theme and language changed | Whether those features matter |
+| Theme, language and scene chosen | Whether those features matter |
 
 Then ask every new lead how they found us. With a small number of leads, that answer is worth more than a chart.
 

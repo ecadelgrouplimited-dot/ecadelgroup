@@ -9,18 +9,20 @@ import ServiceList from "@/components/site/ServiceList";
 import Testimonials from "@/components/site/Testimonials";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import AnySize from "@/components/story/AnySize";
-import Blackout from "@/components/story/Blackout";
 import Realities from "@/components/story/Realities";
+import RealityStage from "@/components/story/RealityStage";
 import Skyline from "@/components/story/Skyline";
 import { projects } from "@/lib/projects";
 import { reberonHotel as lead } from "@/lib/projects/reberon-hotel";
 import { pageMeta } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
+import { homeLanguages } from "@/lib/translations";
 
 const title = "Ecadel Group | Software and systems built for Africa";
 export const metadata: Metadata = {
   ...pageMeta({ title, description: "Ecadel Group builds software and systems of any kind and size, designed in Kampala to keep working through blackouts and lost connections. Tell us what must not stop.", path: "/" }),
   title: { absolute: title },
+  alternates: { canonical: "/", languages: homeLanguages() },
 };
 
 export default function Home() {
@@ -29,14 +31,12 @@ export default function Home() {
     <>
       <LegacyHashRedirect />
 
-      <Blackout scene={<Skyline />}>
-        <h1 className="h-page max-w-[17ch] lg:!text-[4.5rem]">If it can’t survive a blackout, it isn’t made for Africa</h1>
-        <p className="lead mt-6 !max-w-[46ch] !text-softwhite">Ecadel builds software and systems of every size, starting from how this continent really works.</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <RealityStage scene={<Skyline />}>
+        <div className="flex flex-col gap-3 sm:flex-row">
           <a href={whatsappLink("Hello Ecadel Group, I would like to talk about a system we need.")} target="_blank" rel="noopener noreferrer" className="btn btn-main"><WhatsAppIcon /> Tell us what must not stop</a>
           <Link href="/services" className="btn btn-line bg-obsidian/50">See what we build</Link>
         </div>
-      </Blackout>
+      </RealityStage>
 
       <Realities />
       <AnySize />
@@ -73,7 +73,7 @@ export default function Home() {
       <section aria-labelledby="platforms" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
         <div className="wrap">
           <h2 id="platforms" className="h-section max-w-[20ch]">We also build for ourselves</h2>
-          <p className="lead mb-12 mt-5">Seven platforms of our own, designed and owned in Kampala. Three are open today and four are on the way.</p>
+          <p className="lead mb-12 mt-5">Our own platforms, designed and owned in Kampala. Some are open to everyone today, and the rest are on the way.</p>
           <PlatformList heading="h3" />
         </div>
       </section>

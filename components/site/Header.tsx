@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/lib/site";
+import LanguageMenu from "./LanguageMenu";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -46,7 +47,8 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0 sm:gap-1">
+          <LanguageMenu />
           <ThemeToggle />
           <Link href="/contact#brief" className="btn btn-main hidden !min-h-[44px] !py-2 sm:inline-flex">Start a project</Link>
           <button

@@ -164,7 +164,6 @@ const PrivacyContent = () => (
           "IP address and approximate geolocation derived from IP",
           "Browser type, version, and operating system",
           "Referring URLs, pages viewed, and time on site",
-          "Cookie identifiers (see our Cookie Policy)",
         ]} />
       </Sub>
     </Clause>
@@ -653,136 +652,34 @@ const TermsContent = () => (
 // ─── Cookie Policy ────────────────────────────────────────────────────────────
 
 const cookieSections: Section[] = [
-  { id: "what", title: "What Are Cookies" },
-  { id: "types", title: "Types We Use" },
-  { id: "third-party", title: "Third-Party Cookies" },
-  { id: "control", title: "Your Controls" },
+  { id: "what", title: "No Cookies" },
+  { id: "storage", title: "What Your Browser Keeps" },
+  { id: "counting", title: "How We Count Visits" },
+  { id: "third-party", title: "Other Websites" },
   { id: "updates", title: "Policy Updates" },
 ];
 
 const CookieContent = () => (
   <>
-    <Clause id="what" title="What Are Cookies">
-      <Para>
-        Cookies are small text files that are placed on your device when you visit a website.
-        They are widely used to make websites function properly, operate efficiently, and to
-        provide reporting information. Cookies set by us are called &ldquo;first-party cookies&rdquo;.
-        Cookies set by parties other than us are called &ldquo;third-party cookies&rdquo;.
-      </Para>
-      <Para>
-        Our website uses cookies and similar tracking technologies (including local storage and
-        session storage) to provide a functional, secure, and high-quality experience.
-        We do not use cookies to build advertising profiles or to sell your data to any party.
-      </Para>
+    <Clause id="what" title="No Cookies">
+      <Para>This website sets no cookies. It does no advertising, and it does not follow you to other websites.</Para>
+      <Para>Our products and our clients&rsquo; websites have their own policies.</Para>
     </Clause>
-
-    <Clause id="types" title="Types of Cookies We Use">
-      <Sub title="Strictly Necessary Cookies">
-        <Para>
-          These cookies are essential for the website to function and cannot be switched off.
-          They are set in response to actions you take such as setting privacy preferences,
-          logging in, or completing forms. These cookies do not store any personally identifiable
-          information beyond what is operationally necessary.
-        </Para>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-white/10 print:border-gray-300">
-                {["Cookie Name", "Purpose", "Duration"].map(h => (
-                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["__session", "Maintains authenticated user session state", "Session"],
-                ["csrf_token", "Protects against cross-site request forgery attacks", "Session"],
-                ["cookie_consent", "Records your cookie preference choices", "12 months"],
-              ].map(([name, purpose, duration], i) => (
-                <tr key={i} className="border-b border-white/5 print:border-gray-100">
-                  <td className="py-2 pr-4 font-mono text-emerald-deep/70 print:text-gray-600">{name}</td>
-                  <td className="py-2 pr-4 text-platinum/75 print:text-gray-700">{purpose}</td>
-                  <td className="py-2 text-platinum/75 print:text-gray-600">{duration}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Sub>
-      <Sub title="Performance & Analytics Cookies">
-        <Para>
-          These cookies collect information about how visitors use our website — which pages are
-          visited most often, how visitors arrive at the site, and whether error messages are
-          received. All information collected is aggregated and therefore anonymous. These
-          cookies help us understand and improve how our website performs.
-        </Para>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-white/10 print:border-gray-300">
-                {["Cookie Name", "Purpose", "Duration"].map(h => (
-                  <th key={h} className="py-2 pr-4 text-left font-display text-platinum/75 uppercase tracking-wider print:text-gray-500">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["_za_analytics", "Measures page views and visitor journeys (anonymised)", "13 months"],
-                ["_za_session", "Groups page views into sessions for analytics", "30 minutes"],
-              ].map(([name, purpose, duration], i) => (
-                <tr key={i} className="border-b border-white/5 print:border-gray-100">
-                  <td className="py-2 pr-4 font-mono text-emerald-deep/70 print:text-gray-600">{name}</td>
-                  <td className="py-2 pr-4 text-platinum/75 print:text-gray-700">{purpose}</td>
-                  <td className="py-2 text-platinum/75 print:text-gray-600">{duration}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Sub>
-      <Sub title="Functional Cookies">
-        <Para>
-          These cookies enable enhanced functionality and personalisation, such as remembering
-          your language preference or interface settings. Disabling these cookies may affect
-          functionality but will not prevent you from using our services.
-        </Para>
-      </Sub>
+    <Clause id="storage" title="What Your Browser Keeps">
+      <Para>If you choose the light or dark theme, your browser remembers it under the name &ldquo;ecadel-theme&rdquo;. It stays on your device and is never sent to us. Clearing your browsing data removes it.</Para>
     </Clause>
-
-    <Clause id="third-party" title="Third-Party Cookies">
-      <Para>
-        Our website may include content or features that set third-party cookies. We endeavour
-        to use only trusted, privacy-conscious third-party services. We do not permit third
-        parties to use cookies on our website for advertising, remarketing, or profiling purposes.
-      </Para>
-      <Para>
-        Third-party service providers may include mapping and geospatial visualisation providers.
-        Their use of cookies is governed by their own privacy policies.
-      </Para>
+    <Clause id="counting" title="How We Count Visits">
+      <Para>We count page views and a few actions, such as pressing the WhatsApp button. Each count holds the hour, the page, the action and the website you came from. It holds no name, address, device details or identifier, so it can&rsquo;t be linked to you.</Para>
+      <Para>To stop misuse, our server holds your internet address in memory for a few minutes. It is not saved with the counts.</Para>
+      <Para>If your browser sends &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo;, we count nothing.</Para>
     </Clause>
-
-    <Clause id="control" title="Your Cookie Controls">
-      <Para>
-        You can control and manage cookies in the following ways:
-      </Para>
-      <List items={[
-        "Browser settings — Most browsers allow you to refuse or delete cookies. Refer to your browser's help documentation. Note that disabling cookies may impair the functionality of our website",
-        "Our consent manager — When you first visit our website, you may set your cookie preferences via our consent banner. You can update these at any time via the Cookie Settings link in our footer",
-        "Opt-out tools — For analytics services, you may use available opt-out tools provided by those services",
-      ]} />
-      <Para>
-        Strictly necessary cookies cannot be refused as they are required for the website to function.
-      </Para>
+    <Clause id="third-party" title="Other Websites">
+      <Para>WhatsApp links, Google translations and links to clients&rsquo; websites open services we do not run. Their own policies apply there. Nothing is sent to them until you press the link.</Para>
     </Clause>
-
     <Clause id="updates" title="Policy Updates">
+      <Para>If this changes, we will update this page before the change takes effect.</Para>
       <Para>
-        We may update this Cookie Policy periodically to reflect changes in technology, law, or
-        our practices. We will notify you of significant changes by posting a notice on our website.
-        The effective date at the top of this Policy indicates when it was last revised.
-      </Para>
-      <Para>
-        Questions about our use of cookies may be directed to{" "}
+        Questions may be sent to{" "}
         <span className="text-emerald-deep print:text-gray-800">privacy@ecadelgroup.com</span>.
       </Para>
     </Clause>
@@ -1048,8 +945,8 @@ const documents: Document[] = [
   {
     id: "cookies",
     label: "Cookie Policy",
-    effectiveDate: "10 May 2025",
-    lastReviewed: "10 May 2025",
+    effectiveDate: "25 December 2026",
+    lastReviewed: "25 December 2026",
     sections: cookieSections,
     content: <CookieContent />,
   },

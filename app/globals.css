@@ -196,38 +196,6 @@ body::after {
   overflow: hidden;
 }
 
-/* ── PAME AI Widget — ECADEL brand override (CSS layer) ──────────────────── */
-/* These selectors try every likely class/attribute pattern the widget might use */
-[data-slug="ecadel-group"],
-[class*="pame-widget"],
-[class*="pame-clone"],
-[class*="clone-widget"],
-[id*="pame-widget"],
-[id*="clone-widget"],
-[class*="chat-bubble-btn"],
-[class*="widget-launcher"] {
-  background: rgb(var(--c-page) / 0.97) !important;
-  background-image: none !important;
-  border: 1px solid rgb(var(--c-gold) / 0.42) !important;
-  border-radius: 3px !important;
-  color: var(--gold) !important;
-  box-shadow: 0 0 28px rgb(var(--c-gold) / 0.18), 0 8px 32px rgb(var(--c-shadow) / 0.55) !important;
-  font-family: "Space Grotesk", sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-}
-[data-slug="ecadel-group"] *,
-[class*="pame-widget"] *,
-[class*="pame-clone"] *,
-[class*="clone-widget"] * {
-  color: var(--gold) !important;
-  fill: var(--gold) !important;
-}
-
 /* Cards rise as they enter the screen. Browsers without scroll timelines, and
    readers who prefer less motion, simply see the finished page. */
 @supports (animation-timeline: view()) {
@@ -334,14 +302,61 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
 /* Two dips, then dark. Never more than three flashes in a second. */
 @keyframes power-fails { 0%, 14% { opacity: 1; } 20% { opacity: 0.25; } 48% { opacity: 0.85; } 62% { opacity: 0.12; } 100% { opacity: 0; } }
 
-.breaker { position: relative; width: 58px; height: 88px; flex: none; border: 2px solid rgb(var(--c-text) / 0.75); background: #101226; }
-@media (min-width: 1024px) { .breaker { width: 84px; height: 136px; } }
-.breaker-lever { position: absolute; top: 6px; left: 6px; right: 6px; height: calc(50% - 6px); background: rgb(var(--c-gold)); transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.2s; box-shadow: inset 0 -7px 0 rgb(0 0 0 / 0.28), 0 0 26px rgb(var(--c-gold) / 0.45); }
-.breaker[aria-checked="false"] .breaker-lever { transform: translateY(100%); background: #5A5F86; box-shadow: inset 0 7px 0 rgb(0 0 0 / 0.28); }
-
 .light-ring { transition: opacity 0.7s ease; }
 
-/* Page headers: the same street, after the power has gone. */
+/* ── Realities ────────────────────────────────────────────────────────────────
+   The reality on show colours the whole page. Dark values first, then light ones.
+   Client pages keep their own colour. */
+:root:has([data-reality="network"]) { --c-gold: 134 170 250; --c-gold-2: 164 192 255; }
+:root:has([data-reality="rain"]) { --c-gold: 92 200 190; --c-gold-2: 128 220 210; }
+:root:has([data-reality="money"]) { --c-gold: 236 196 72; --c-gold-2: 250 214 104; }
+:root:has([data-reality="language"]) { --c-gold: 240 150 112; --c-gold-2: 252 176 142; }
+:root[data-theme="light"]:has([data-reality="network"]) { --c-gold: 38 82 176; --c-gold-2: 26 64 148; }
+:root[data-theme="light"]:has([data-reality="rain"]) { --c-gold: 6 96 92; --c-gold-2: 4 78 76; }
+:root[data-theme="light"]:has([data-reality="money"]) { --c-gold: 122 88 0; --c-gold-2: 100 72 0; }
+:root[data-theme="light"]:has([data-reality="language"]) { --c-gold: 156 58 24; --c-gold-2: 130 46 18; }
+:root:has([data-reality="network"]) .night { --c-gold: 150 182 255; --c-gold-2: 176 200 255; }
+:root:has([data-reality="rain"]) .night { --c-gold: 108 212 202; --c-gold-2: 140 226 217; }
+:root:has([data-reality="money"]) .night { --c-gold: 244 206 86; --c-gold-2: 252 220 120; }
+:root:has([data-reality="language"]) .night { --c-gold: 246 164 128; --c-gold-2: 255 188 156; }
+
+/* The sky of each one: late dusk, storm, market evening, first light. */
+.stage, .nightfall { transition: background-color 0.8s ease; }
+.stage[data-reality="network"] { background-image: linear-gradient(#0D1333 0%, #1F2A63 45%, #4A5C9E 80%); }
+.stage[data-reality="rain"] { background-image: linear-gradient(#0B1B22 0%, #17343B 45%, #35605F 82%); }
+.stage[data-reality="money"] { background-image: linear-gradient(#1B1736 0%, #4B2A45 38%, #A65A34 66%, #E3A444 84%); }
+.stage[data-reality="language"] { background-image: linear-gradient(#1C2150 0%, #54407A 36%, #B4627A 62%, #F0A47C 84%); }
+.nightfall[data-reality="network"] { background-image: linear-gradient(#070B1F, #182457 85%); }
+.nightfall[data-reality="rain"] { background-image: linear-gradient(#06131A, #143138 85%); }
+.nightfall[data-reality="money"] { background-image: linear-gradient(#120E22, #43262F 85%); }
+.nightfall[data-reality="language"] { background-image: linear-gradient(#101430, #43305C 85%); }
+
+.w { opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+[data-reality="network"] .w-network, [data-reality="rain"] .w-rain, [data-reality="money"] .w-money, [data-reality="language"] .w-language { opacity: 1; visibility: visible; transition: opacity 0.7s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-reality="network"] .w-wave { animation: wave 2.8s ease-in-out infinite; }
+  [data-reality="rain"] .w-fall { animation: fall 1.5s linear infinite; }
+  [data-reality="money"] .w-link, [data-reality="network"] .w-link { animation: flow 1.8s linear infinite; }
+  [data-reality="money"] .w-coin { animation: pay 2.8s ease-in-out infinite; }
+  [data-reality="language"] .w-word { animation: speak 0.7s cubic-bezier(0.2, 1.3, 0.5, 1) both; }
+}
+.w-coin { offset-distance: 60%; }
+@keyframes wave { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+@keyframes fall { to { transform: translateY(640px); } }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@keyframes pay { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes speak { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.stage-words { opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+.stage-words.is-now { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.25s; }
+.reality-tabs { scrollbar-width: none; }
+.reality-tabs::-webkit-scrollbar { display: none; }
+.reality-bar { position: absolute; inset: auto 0 0 0; height: 3px; background: rgb(var(--c-gold)); transform: scaleX(0); transform-origin: left; }
+.reality-bar.is-full { transform: none; }
+.reality-bar.is-running { animation: fill 8s linear both; }
+@keyframes fill { to { transform: none; } }
+
+/* Page headers: the same street, in the reality the page is about. */
 .nightfall { background-image: linear-gradient(#070918, #141838 85%); }
 .nightfall .scene { inset: auto 0 0 auto; height: 100%; width: min(100%, 900px); -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
 @media (max-width: 1023px) { .nightfall .scene { height: 210px; -webkit-mask-image: none; mask-image: none; } }

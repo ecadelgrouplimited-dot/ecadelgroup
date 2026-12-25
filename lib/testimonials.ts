@@ -1,5 +1,10 @@
+import { reberonHotel } from "./projects/reberon-hotel";
+
 /** Client words. Add one only with written permission; see docs/testimonial-drafts.md. */
+const reberon = reberonHotel.quote;
+
 export const testimonials = [
+  ...(reberon?.permission ? [{ quote: reberon.text, name: reberon.name, role: "Proprietor and Managing Director", organisation: "Reberon Hotel", project: "reberon-hotel" }] : []),
   {
     quote: "UK haulage compliance is not forgiving — one missed renewal or unmonitored expiry and you are facing a DVSA audit that can strip your Operator's Licence, or a Home Office review that threatens your Sponsor Licence. Before this system, compliance lived in folders, spreadsheets, and the memory of whoever was on shift. ECADEL built us something that watches every driver, every vehicle, and every certificate, every single day. What started as our compliance hub has grown into FLEETS.HQ — the platform we now run the whole operation on, from dispatch through to settlement. Audit evidence that used to take days to assemble now takes minutes. It is the most operationally critical system we run, and it was delivered with the precision the industry demands.",
     name: "Director", role: "Director", organisation: "256 Logistics Ltd", project: "fleets-hq",

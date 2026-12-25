@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 import { platforms } from "@/lib/platforms";
+import { sectors } from "@/lib/sectors";
 import { services } from "@/lib/services";
 import { SITE, whatsappLink } from "@/lib/site";
 import Logo from "./Logo";
@@ -12,6 +13,7 @@ const columns = [
   {
     title: "Company",
     links: [
+      ...sectors.map((s) => ({ label: `Guide: ${s.name.toLowerCase()}`, href: `/sectors/${s.slug}` })),
       { label: "About", href: "/about" }, { label: "Labs", href: "/labs" }, { label: "Contact", href: "/contact" },
       { label: "Privacy", href: "/legal#privacy" }, { label: "Terms", href: "/legal#terms" },
       { label: "Cookies", href: "/legal#cookies" }, { label: "Data processing", href: "/legal#dpa" },

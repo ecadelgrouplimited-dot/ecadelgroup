@@ -11,7 +11,7 @@ import { JsonLd, ORG_ID, abs, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const places: Record<string, ScenePlace> = { "smart-business-book": "shop", "kazi-os": "school", "saferoad-ug": "depot", hapa: "shop", proseq: "clinic", "pame-ai": "hotel" };
+const places: Record<string, ScenePlace> = { "smart-business-book": "shop", "kazi-os": "school", "saferoad-ug": "depot", hapa: "shop", proseq: "clinic" };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => platforms.map((p) => ({ slug: p.slug }));

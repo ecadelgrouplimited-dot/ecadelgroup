@@ -118,7 +118,13 @@ export const reberonHotel: ClientProject = {
       { time: "Night", text: "The team closes the day with seven checks, so nothing is left for tomorrow by mistake." },
     ],
   },
-  // Add `results` and `quote` when the owner has approved them in writing.
+  // Add `results` when the owner has approved them in writing.
+  // The owner asked us to draft this. Set permission to true once they have approved these exact words:
+  // it then appears on this page and first under "What clients say".
+  quote: {
+    text: "A hotel does not stop when the internet stops. Now ours keeps running, and wherever I am, I know how the day went.",
+    name: "Denis Mayamba", role: "Proprietor and Managing Director, Reberon Hotel", permission: false,
+  },
   gallery: [
     photo("hotel-aerial", "The hotel from the air, with green hills behind it and a red earth road in front", "From the air", 1125),
     photo("restaurant-terrace", "Tables along a glass wall that looks onto the garden", "Garden dining"),

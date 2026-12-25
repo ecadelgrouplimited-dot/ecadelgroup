@@ -1,5 +1,7 @@
 export type Platform = {
   slug: string;
+  /** true takes the product off the site without deleting it. */
+  paused?: boolean;
   name: string;
   tagline: string;
   /** Short state shown on the card. */
@@ -17,7 +19,7 @@ export type Platform = {
   seo: { title: string; description: string };
 };
 
-export const platforms: Platform[] = [
+const all: Platform[] = [
   {
     slug: "akili-os",
     name: "Akili OS",
@@ -46,7 +48,7 @@ export const platforms: Platform[] = [
     ],
     features: ["Mobile money messages read automatically", "Invoices and collections", "Payroll and staff", "NGO mode", "Kiongozi AI assistant", "Several businesses in one account", "Tax records", "Financial reports"],
     visual: "sbb",
-    url: "https://sbb.finance",
+    url: "https://smartbusinessbook.io",
     category: "BusinessApplication",
     free: true,
     os: "Web, Android, iOS",
@@ -73,6 +75,7 @@ export const platforms: Platform[] = [
   },
   {
     slug: "pame-ai",
+    paused: true, // since 2026-12-25; may be discontinued
     name: "PAME AI",
     tagline: "Your agentic extended brain",
     stage: "In development",
@@ -132,5 +135,7 @@ export const platforms: Platform[] = [
     seo: { title: "PROSEQ: consequence intelligence", description: "PROSEQ maps where a decision leads, in what order, and when it becomes hard to reverse. In development at Ecadel Group." },
   },
 ];
+
+export const platforms = all.filter((p) => !p.paused);
 
 export const getPlatform = (slug: string) => platforms.find((p) => p.slug === slug);

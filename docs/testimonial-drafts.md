@@ -1,6 +1,6 @@
 # Testimonial Drafts — Awaiting Client Sign-Off
 
-**Status: NOT LIVE. Do not copy these into `components/sections/Testimonials.tsx`
+**Status: NOT LIVE. Do not copy these into `lib/testimonials.ts`
 until the named client has approved the wording in writing.**
 
 A testimonial on ecadelgroup.com is a public endorsement attributed to a real
@@ -14,8 +14,18 @@ point for a conversation with the client, not copy.
    write your own."*
 2. Get approval by email and keep it.
 3. Move the approved text into the `testimonials` array in
-   `components/sections/Testimonials.tsx`.
+   `lib/testimonials.ts`.
 4. Delete the draft from this file.
+
+---
+
+## Reberon Hotel (requested by the owner)
+
+- **Attribute to:** Denis Mayamba, Proprietor and Managing Director
+- The owner asked us to write this and has approved the page. The exact words still need a yes.
+- It is already in `lib/projects/reberon-hotel.ts`. Set `permission: true` there and it appears on the hotel's page and first under "What clients say".
+
+> **Draft:** "A hotel does not stop when the internet stops. Now ours keeps running, and wherever I am, I know how the day went."
 
 ---
 

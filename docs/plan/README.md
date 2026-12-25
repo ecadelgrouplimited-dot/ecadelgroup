@@ -7,7 +7,7 @@ Started 25 December 2026. One goal: **more of the right people start a project c
 | [01 Structure](01-structure.md) | Which pages exist, what each is for, where old links go |
 | [02 Client showcase](02-client-showcase.md) | The reusable client page, its data, and how to add a client |
 | [03 Search and conversion](03-search-and-conversion.md) | Search targets, structured data, calls to action, what to measure |
-| [04 Theme, accessibility, language](04-theme-accessibility-language.md) | Light and dark, accessibility rules, how translation will work |
+| [04 Theme, accessibility, language](04-theme-accessibility-language.md) | Themes, accessibility rules, languages |
 | [06 Story](06-story.md) | **Read first.** Why we exist, how the site tells it, how it looks |
 | [05 Roadmap](05-roadmap.md) | What is done, what is next, what we are waiting for |
 
