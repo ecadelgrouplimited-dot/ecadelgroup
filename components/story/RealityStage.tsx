@@ -82,11 +82,11 @@ export default function RealityStage({ scene, children }: { scene: ReactNode; ch
         </div>
       </div>
       <div data-controls className="relative border-t border-white/15 bg-obsidian">
-        <div className="wrap flex items-stretch gap-2">
+        <div className="wrap flex items-stretch gap-2 lg:!pr-44 min-[1700px]:!pr-6">
           <button type="button" onClick={() => { setPlaying(!playing); setChosen(false); }} aria-label={playing ? "Pause the scene" : "Play the scene"} className="flex w-11 shrink-0 items-center justify-center text-softwhite hover:text-emerald-glow">
             {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
           </button>
-          <div role="tablist" aria-label="African realities" onKeyDown={onKey} className="reality-tabs flex min-w-0 flex-1 overflow-x-auto">
+          <div role="tablist" aria-label="African realities" onKeyDown={onKey} className="reality-tabs flex min-w-0 flex-1 overflow-x-auto pr-16 lg:pr-0">
             {realities.map((r, i) => (
               <button
                 key={r.id} id={`reality-${r.id}`} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab"
