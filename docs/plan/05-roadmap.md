@@ -27,11 +27,12 @@
 - [x] Swahili and French pages, and Google translation of every page ([04](04-theme-accessibility-language.md))
 - [x] Guides for hotels, transport and security companies
 - [x] About and Labs rewritten in plain words
+- [x] Reberon review approved and published
+- [x] New mailbox password, so receipts go out again
 
 ## Waiting for someone
 
-- [ ] New password for `ecadel@ecadelgroup.com`, so receipts go out again. `alerts@fleetshq.com` needs one too
-- [ ] Reberon's owner approves the wording in `docs/testimonial-drafts.md`. Then set `permission: true` in `lib/projects/reberon-hotel.ts`
+- [ ] New password for `alerts@fleetshq.com`, so FLEETS.HQ can email its alerts
 - [ ] A fluent speaker approves the Swahili and French text. Then set `reviewed: true` in `lib/translations.ts`
 - [ ] Demo-hotel screenshots: front desk, guest menu, evening report
 - [ ] Reberon results after the first full months, approved by the owner

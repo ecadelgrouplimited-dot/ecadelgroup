@@ -119,11 +119,10 @@ export const reberonHotel: ClientProject = {
     ],
   },
   // Add `results` when the owner has approved them in writing.
-  // The owner asked us to draft this. Set permission to true once they have approved these exact words:
-  // it then appears on this page and first under "What clients say".
+  // Drafted by us at the owner's request. These exact words were approved on 25 December 2026.
   quote: {
     text: "A hotel does not stop when the internet stops. Now ours keeps running, and wherever I am, I know how the day went.",
-    name: "Denis Mayamba", role: "Proprietor and Managing Director, Reberon Hotel", permission: false,
+    name: "Denis Mayamba", role: "Proprietor and Managing Director, Reberon Hotel", permission: true,
   },
   gallery: [
     photo("hotel-aerial", "The hotel from the air, with green hills behind it and a red earth road in front", "From the air", 1125),

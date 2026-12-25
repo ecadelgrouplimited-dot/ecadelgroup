@@ -4,6 +4,7 @@ import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import CustomCursor from "@/components/CustomCursor";
 import Track from "@/components/Track";
+import TranslatedLinks from "@/components/TranslatedLinks";
 import { themeScript } from "@/lib/theme";
 import { JsonLd, ORG_ID } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -89,6 +90,7 @@ export default function RootLayout({
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
         <JsonLd data={organisation} />
+        <TranslatedLinks />
         <Track />
       </body>
     </html>

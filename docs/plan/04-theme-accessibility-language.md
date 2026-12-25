@@ -27,6 +27,7 @@ ARIA is added only where HTML has no element for the job.
 
 - **Our own pages:** `/sw` and `/fr`, one complete page each, from `lib/translations.ts`. Until a fluent speaker approves the text and `reviewed` is set to true, search engines are told not to list them.
 - **Every other page:** the language menu opens it on Google Translate, marked "by Google". This covers nine languages, including Luganda.
+- Google keeps the language in the page address. `components/TranslatedLinks.tsx` carries it from page to page, and the contact form sends to the real site.
 - The menu never switches a visitor's language by location.
 
 To add a language: copy an entry in `lib/translations.ts`, translate it, and set `page` for it in `lib/languages.ts`.

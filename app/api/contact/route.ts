@@ -2,14 +2,26 @@ import { randomUUID } from "node:crypto";
 import { after, NextResponse } from "next/server";
 import { TYPES, notifyTeam, thankSender, type Enquiry } from "@/lib/mail";
 import { append, tooMany } from "@/lib/store";
+import { GOOGLE_COPY } from "@/lib/translated";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+// The form also works on Google's translated copy of the site, and nowhere else.
+const allow = (response: NextResponse) => {
+  response.headers.set("Access-Control-Allow-Origin", GOOGLE_COPY);
+  response.headers.set("Access-Control-Allow-Headers", "Content-Type");
+  response.headers.set("Vary", "Origin");
+  return response;
+};
+
+export const OPTIONS = () => allow(new NextResponse(null, { status: 204 }));
+export const POST = async (request: Request) => allow(await receive(request));
 
 /**
  * An enquiry is written down first and emailed second, so a mail fault can never lose one.
  * Read them on the server with: npm run enquiries
  */
-export async function POST(request: Request) {
+async function receive(request: Request) {
   if (tooMany(request, "contact", 6, 10)) return NextResponse.json({ error: "Too many messages" }, { status: 429 });
 
   let body: Record<string, unknown>;

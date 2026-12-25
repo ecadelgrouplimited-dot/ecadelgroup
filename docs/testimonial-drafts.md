@@ -19,16 +19,6 @@ point for a conversation with the client, not copy.
 
 ---
 
-## Reberon Hotel (requested by the owner)
-
-- **Attribute to:** Denis Mayamba, Proprietor and Managing Director
-- The owner asked us to write this and has approved the page. The exact words still need a yes.
-- It is already in `lib/projects/reberon-hotel.ts`. Set `permission: true` there and it appears on the hotel's page and first under "What clients say".
-
-> **Draft:** "A hotel does not stop when the internet stops. Now ours keeps running, and wherever I am, I know how the day went."
-
----
-
 ## 1. Reberon Investments Co. Limited
 
 - **Attribute to:** Denis Mayamba, Managing Director

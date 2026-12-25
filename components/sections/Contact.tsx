@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { SITE, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/events";
+import { api } from "@/lib/translated";
 import { Mail, MapPin, Phone, Send, ArrowUpRight } from "lucide-react";
 
 
@@ -53,7 +54,7 @@ export default function Contact() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(api("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
