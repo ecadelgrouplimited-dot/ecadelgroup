@@ -98,15 +98,15 @@ export default function Contact() {
 
             {/* phone / WhatsApp */}
             <div className="flex items-start gap-4 mb-6">
-              <Phone size={13} className="text-emerald-deep mt-1 flex-shrink-0" />
+              <Phone size={20} className="text-emerald-deep mt-1 flex-shrink-0" />
               <div>
-                <div className="text-platinum/75 text-[10px] tracking-[0.2em] uppercase mb-1">
+                <div className="mb-1 text-[15px] text-platinum">
                   Phone and WhatsApp
                 </div>
                 <div className="flex items-center gap-3 flex-wrap">
                   <a
                     href="tel:+256760512691"
-                    className="text-softwhite/85 text-sm hover:text-emerald-glow transition-colors duration-200"
+                    className="text-softwhite text-lg hover:text-emerald-glow transition-colors duration-200"
                   >
                     +256 760 512 691
                   </a>
@@ -115,7 +115,7 @@ export default function Contact() {
                     href={whatsappLink("Hello Ecadel Group, I would like to talk about a project.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-emerald-glow text-xs font-display uppercase tracking-wider border border-emerald-deep/40 bg-emerald-deep/10 px-2.5 py-1 hover:bg-emerald-deep hover:text-obsidian transition-all duration-200"
+                    className="inline-flex items-center gap-1 link text-lg"
                   >
                     WhatsApp {SITE.whatsapp.display} <ArrowUpRight size={11} />
                   </a>
@@ -124,8 +124,8 @@ export default function Contact() {
             </div>
 
             {/* location */}
-            <div className="flex items-center gap-3 text-platinum/75 text-sm">
-              <MapPin size={13} className="text-emerald-deep flex-shrink-0" />
+            <div className="flex items-center gap-3 text-platinum text-base">
+              <MapPin size={20} className="text-emerald-deep flex-shrink-0" />
               <span>Kampala, Uganda</span>
             </div>
           </div>
@@ -133,14 +133,14 @@ export default function Contact() {
           {/* right: form */}
           <div className="lg:col-span-7">
             {submitted ? (
-              <div role="status" className="h-full flex flex-col items-center justify-center text-center py-16 px-6 border border-emerald-deep/30 bg-obsidian/80">
-                <div className="w-12 h-12 border border-emerald-deep flex items-center justify-center mb-6">
+              <div role="status" className="h-full flex flex-col items-center justify-center text-center py-16 px-6 rounded-[22px] bg-carbon">
+                <div className="h-14 w-14 rounded-full border-2 border-emerald-deep flex items-center justify-center mb-6">
                   <Send size={18} className="text-emerald-glow" />
                 </div>
-                <h2 className="font-display font-semibold text-softwhite text-xl mb-3">
+                <h2 className="font-display font-extrabold text-softwhite text-3xl mb-3">
                   We have your message
                 </h2>
-                <p className="text-platinum/75 text-sm max-w-sm">
+                <p className="text-platinum text-base max-w-sm">
                   Thank you for reaching out to ECADEL GROUP LIMITED. We will reply within 24 hours.
                 </p>
               </div>
@@ -149,11 +149,11 @@ export default function Contact() {
                 id="brief"
                 aria-label="Project brief"
                 onSubmit={handleSubmit}
-                className="scroll-mt-28 space-y-5 bg-obsidian/65 border border-white/10 p-6 sm:p-8 md:p-10"
+                className="scroll-mt-28 space-y-6 rounded-[22px] bg-carbon p-6 sm:p-9"
               >
                 {/* Quick Project Scope Selector */}
                 <div>
-                  <div className="text-[10px] tracking-[0.22em] uppercase text-emerald-glow font-mono mb-2.5">
+                  <div className="mb-3 font-display text-[15px] font-semibold text-softwhite">
                     What do you need? (optional)
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -165,12 +165,7 @@ export default function Contact() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => handleScopeSelect(sc.label, sc.type)}
-                          className="min-h-[40px] text-[13px] font-display px-3 py-1.5 border transition-all duration-200"
-                          style={{
-                            borderColor: active ? "var(--gold)" : "rgb(var(--c-line) / 0.08)",
-                            background: active ? "rgb(var(--c-gold) / 0.16)" : "rgb(var(--c-raised) / 0.7)",
-                            color: active ? "var(--cream)" : "rgb(var(--c-text-2) / 0.75)",
-                          }}
+                          className="pill !min-h-[42px] !px-4 !text-sm"
                         >
                           {sc.label}
                         </button>
@@ -181,7 +176,7 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
+                    <label htmlFor="contact-name" className="mb-2 block font-display text-[15px] font-semibold text-softwhite">
                       Full Name *
                     </label>
                     <input
@@ -190,12 +185,12 @@ export default function Contact() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200"
+                      className="min-h-[52px] w-full rounded-xl border border-white/20 bg-obsidian px-4 py-3 text-base text-softwhite placeholder-platinum/75 transition-colors duration-200 focus:border-emerald-deep focus:outline-none"
                       placeholder="Your full name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-org" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
+                    <label htmlFor="contact-org" className="mb-2 block font-display text-[15px] font-semibold text-softwhite">
                       Organisation
                     </label>
                     <input
@@ -203,7 +198,7 @@ export default function Contact() {
                       autoComplete="organization"
                       value={form.org}
                       onChange={(e) => setForm({ ...form, org: e.target.value })}
-                      className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200"
+                      className="min-h-[52px] w-full rounded-xl border border-white/20 bg-obsidian px-4 py-3 text-base text-softwhite placeholder-platinum/75 transition-colors duration-200 focus:border-emerald-deep focus:outline-none"
                       placeholder="Company or institution"
                     />
                   </div>
@@ -211,7 +206,7 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-email" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
+                    <label htmlFor="contact-email" className="mb-2 block font-display text-[15px] font-semibold text-softwhite">
                       Email Address *
                     </label>
                     <input
@@ -221,20 +216,20 @@ export default function Contact() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200"
+                      className="min-h-[52px] w-full rounded-xl border border-white/20 bg-obsidian px-4 py-3 text-base text-softwhite placeholder-platinum/75 transition-colors duration-200 focus:border-emerald-deep focus:outline-none"
                       placeholder="you@organisation.com"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-type" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
+                    <label htmlFor="contact-type" className="mb-2 block font-display text-[15px] font-semibold text-softwhite">
                       About
                     </label>
                     <select
                       id="contact-type"
                       value={form.type}
                       onChange={(e) => setForm({ ...form, type: e.target.value })}
-                      className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200"
+                      className="min-h-[52px] w-full rounded-xl border border-white/20 bg-obsidian px-4 py-3 text-base text-softwhite transition-colors duration-200 focus:border-emerald-deep focus:outline-none"
                     >
                       <option value="services">Custom Software / Web / System Build</option>
                       <option value="partnership">Enterprise / Institutional Partnership</option>
@@ -248,7 +243,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-[10px] tracking-[0.25em] uppercase text-platinum/75 mb-2">
+                  <label htmlFor="contact-message" className="mb-2 block font-display text-[15px] font-semibold text-softwhite">
                     Project Brief / Message *
                   </label>
                   <textarea
@@ -257,7 +252,7 @@ export default function Contact() {
                     rows={5}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full bg-carbon border border-white/10 px-4 py-3 text-sm text-softwhite placeholder-platinum/75 focus:outline-none focus:border-emerald-deep/70 transition-colors duration-200 resize-none"
+                    className="min-h-[52px] w-full rounded-xl border border-white/20 bg-obsidian px-4 py-3 text-base text-softwhite placeholder-platinum/75 transition-colors duration-200 focus:border-emerald-deep focus:outline-none resize-none"
                     placeholder="What does your organisation do, and where does the work get stuck?"
                   />
                 </div>
@@ -276,8 +271,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-emerald-deep text-obsidian text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] hover:bg-emerald-glow transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={{ boxShadow: "0 0 28px rgb(var(--c-gold) / 0.28)" }}
+                  className="btn btn-main w-full !min-h-[58px] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {/* Whole pieces are swapped here, never loose text, so it also works on a translated page. */}
                   {loading ? (
@@ -289,7 +283,7 @@ export default function Contact() {
                     </span>
                   ) : (
                     <span key="send" className="contents">
-                      <Send size={14} />
+                      <Send size={18} aria-hidden="true" />
                       Send your brief
                     </span>
                   )}

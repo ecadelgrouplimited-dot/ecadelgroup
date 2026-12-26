@@ -13,11 +13,11 @@ export default function Realities() {
       <div className="wrap">
         <h2 id="why" className="h-page max-w-[17ch]">Most software was made for somewhere else</h2>
         <p className="lead mt-6">It arrives here with somebody else’s assumptions inside it. Then the lights go out, and a business stops. Ecadel exists because Africa needs systems that begin with how things really are.</p>
-        <ul className="mt-16 sm:mt-20">
+        <ul className="mt-14 grid gap-4">
           {realities.map((r) => (
-            <li key={r.assumed} className="reality grid gap-x-10 gap-y-3 border-t border-white/15 py-8 sm:py-10 lg:grid-cols-[1fr_1.5fr_1.25fr] lg:items-baseline">
+            <li key={r.assumed} className="reality tile grid gap-x-10 gap-y-3 lg:grid-cols-[1fr_1.45fr_1.25fr] lg:items-center">
               <p className="text-xl text-platinum"><span className="sr-only">It assumed: </span><s className="decoration-[rgb(var(--c-alert)/0.6)] decoration-[1.5px]">{r.assumed}</s></p>
-              <p className="font-display text-2xl font-semibold leading-tight tracking-tight text-softwhite sm:text-[2rem]"><span className="sr-only">Here: </span>{r.here}</p>
+              <p className="font-display text-2xl font-extrabold leading-tight tracking-tight text-softwhite sm:text-[1.9rem]"><span className="sr-only">Here: </span>{r.here}</p>
               <p className="max-w-[44ch] leading-relaxed text-platinum"><span className="sr-only">So: </span>{r.so}</p>
             </li>
           ))}

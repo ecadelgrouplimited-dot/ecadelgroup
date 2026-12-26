@@ -10,10 +10,10 @@ export default function WorkGrid({ projects }: { projects: ProjectSummary[] }) {
 
   return (
     <>
-      <div role="group" aria-label="Filter by sector" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter by sector" className="flex flex-wrap gap-2.5">
         {sectors.map((s) => (
           <button key={s} type="button" aria-pressed={s === sector} onClick={() => setSector(s)}
-            className="min-h-[44px] border border-white/20 px-4 text-[15px] text-platinum transition-colors hover:border-emerald-deep hover:text-softwhite aria-pressed:border-emerald-deep aria-pressed:bg-emerald-deep aria-pressed:font-semibold aria-pressed:text-obsidian">
+            className="pill">
             {s}
           </button>
         ))}

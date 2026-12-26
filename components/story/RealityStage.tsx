@@ -65,11 +65,10 @@ export default function RealityStage({ scene, children }: { scene: ReactNode; ch
 
   return (
     <section ref={stage} aria-label="How our systems meet African realities" data-power={power} data-reality={now.id} className="night stage relative isolate overflow-hidden">
-      <div className="relative flex min-h-[690px] flex-col sm:min-h-[min(860px,max(640px,calc(100svh-130px)))]">
+      <div className="relative flex min-h-[660px] flex-col sm:min-h-[720px]">
         <div className="absolute inset-0 -z-10">{scene}</div>
         <div className="wrap flex-1 pb-[215px] pt-9 sm:pb-[300px] sm:pt-16 lg:pt-20">
-          {/* The page's one h1 stays the same for search engines and screen readers. */}
-          <h1 className="sr-only">Software and systems built for African realities</h1>
+          <h2 className="sr-only">How our systems meet African realities</h2>
           <div id="reality-panel" role="tabpanel" aria-labelledby={`reality-${now.id}`} aria-live={chosen ? "polite" : "off"} className="grid">
             {realities.map((r, i) => (
               <div key={r.id} aria-hidden={i !== index} className={`stage-words col-start-1 row-start-1 ${i === index ? "is-now" : ""}`}>
@@ -81,8 +80,8 @@ export default function RealityStage({ scene, children }: { scene: ReactNode; ch
           <div className="mt-8">{children}</div>
         </div>
       </div>
-      <div data-controls className="relative border-t border-white/15 bg-obsidian">
-        <div className="wrap flex items-stretch gap-2 lg:!pr-44 min-[1700px]:!pr-6">
+      <div data-controls className="relative bg-obsidian">
+        <div className="wrap flex items-stretch gap-2">
           <button type="button" onClick={() => { setPlaying(!playing); setChosen(false); }} aria-label={playing ? "Pause the scene" : "Play the scene"} className="flex w-11 shrink-0 items-center justify-center text-softwhite hover:text-emerald-glow">
             {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
           </button>
@@ -102,7 +101,7 @@ export default function RealityStage({ scene, children }: { scene: ReactNode; ch
         <ul aria-label="What keeps working" className="wrap grid gap-x-8 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {now.places.map((p) => (
             <li key={p.name} className="border-b border-white/10 py-5 sm:py-7 lg:border-b-0">
-              <span className="flex items-center gap-2.5 font-display text-lg font-semibold text-softwhite"><span aria-hidden="true" className="h-2.5 w-2.5 bg-emerald-glow" />{p.name}</span>
+              <span className="flex items-center gap-2.5 font-display text-lg font-bold text-softwhite"><span aria-hidden="true" className="h-3.5 w-3 rounded-t-full bg-emerald-glow" />{p.name}</span>
               <span className="mt-1.5 block min-h-[3.4rem] leading-relaxed text-platinum">{p.text}</span>
             </li>
           ))}

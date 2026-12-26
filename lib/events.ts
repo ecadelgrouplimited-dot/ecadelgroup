@@ -1,7 +1,7 @@
 import { api } from "./translated";
 
 /** Everything we count. Nothing here can identify a visitor. */
-export const EVENTS = ["page", "whatsapp", "brief", "client-site", "call", "email", "theme", "language", "scene"] as const;
+export const EVENTS = ["page", "whatsapp", "brief", "client-site", "call", "email", "theme", "language", "scene", "film"] as const;
 export type EventName = (typeof EVENTS)[number];
 
 export function track(name: EventName, detail = "") {

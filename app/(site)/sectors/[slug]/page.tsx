@@ -36,21 +36,21 @@ export default async function SectorPage({ params }: Props) {
           <ul className="mt-12 grid gap-x-12 sm:grid-cols-2">
             {s.losses.items.map((i) => (
               <li key={i.title} className="border-t border-white/20 py-7">
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-softwhite">{i.title}</h3>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-softwhite">{i.title}</h3>
                 <p className="mt-2 max-w-[44ch] text-lg leading-relaxed text-platinum">{i.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section aria-labelledby="ask" className="border-y border-white/10 bg-graphite py-20 sm:py-28">
+      <section aria-labelledby="ask" className="bg-graphite py-20 sm:py-28">
         <div className="wrap">
           <h2 id="ask" className="h-section">Six questions to ask before you pay</h2>
           <ol className="mt-12">
             {s.ask.map((q, i) => (
               <li key={q.question} className="grid gap-x-8 gap-y-2 border-t border-white/15 py-7 lg:grid-cols-[3rem_1.2fr_1fr]">
-                <span aria-hidden="true" className="font-display text-2xl font-semibold text-emerald-glow">{i + 1}</span>
-                <h3 className="font-display text-xl font-semibold leading-snug text-softwhite sm:text-2xl">{q.question}</h3>
+                <span aria-hidden="true" className="font-display text-2xl font-bold text-emerald-glow">{i + 1}</span>
+                <h3 className="font-display text-xl font-bold leading-snug text-softwhite sm:text-2xl">{q.question}</h3>
                 <p className="max-w-[50ch] leading-relaxed text-platinum">{q.why}</p>
               </li>
             ))}

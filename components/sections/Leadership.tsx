@@ -6,13 +6,14 @@ const leaders = [
 
 export default function Leadership() {
   return (
-    <section aria-labelledby="people" className="border-y border-white/10 bg-graphite py-20 sm:py-28">
+    <section aria-labelledby="people" className="bg-graphite py-20 sm:py-28">
       <div className="wrap">
         <h2 id="people" className="h-section">The people behind the systems</h2>
-        <ul className="mt-12 grid gap-x-10 gap-y-12 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 lg:grid-cols-3">
           {leaders.map((l) => (
-            <li key={l.name} className="border-t-2 border-emerald-deep pt-6">
-              <h3 className="font-display text-2xl font-semibold tracking-tight text-softwhite">{l.name}</h3>
+            <li key={l.name} className="tile">
+              <span aria-hidden="true" className="door mb-5 !h-14 !w-12">{l.name[0]}</span>
+              <h3 className="font-display text-2xl font-bold tracking-tight text-softwhite">{l.name}</h3>
               <p className="mt-1 text-emerald-glow">{l.title}</p>
               <p className="mt-4 text-lg leading-relaxed text-platinum">{l.bio}</p>
             </li>

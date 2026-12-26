@@ -21,7 +21,7 @@ export function CaseHero({ project: p }: { project: ClientProject }) {
       <div className="mt-9 flex flex-col gap-3 sm:flex-row">
         <Link href={briefLink(p.callToAction.subject)} className="btn btn-main">Request a system like this</Link>
         {p.liveUrl && (
-          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={onPhoto ? "btn border border-snow/60 text-snow hover:bg-snow hover:text-ink" : "btn btn-line"}>
+          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={onPhoto ? "btn border-2 border-snow/70 text-snow hover:bg-snow hover:text-ink" : "btn btn-line"}>
             Visit {host(p.liveUrl)} <ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span>
           </a>
         )}
@@ -52,7 +52,7 @@ export function CaseHero({ project: p }: { project: ClientProject }) {
 
 export function Facts({ facts }: { facts: ClientProject["facts"] }) {
   return (
-    <section aria-labelledby="at-a-glance" className="border-y border-white/10 bg-graphite py-14 sm:py-16">
+    <section aria-labelledby="at-a-glance" className="bg-graphite py-14 sm:py-16">
       <div className="wrap">
         <h2 id="at-a-glance" className="sr-only">At a glance</h2>
         <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -105,7 +105,7 @@ export function Built({ built }: { built: ClientProject["built"] }) {
             {pictured.map((item, i) => (
               <div key={item.title} className="rise grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
                 <div className={`lg:col-span-4 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <h3 className="font-display text-2xl font-semibold text-softwhite sm:text-3xl">{item.title}</h3>
+                  <h3 className="font-display text-2xl font-bold text-softwhite sm:text-3xl">{item.title}</h3>
                   <p className="mt-4 text-lg leading-relaxed text-platinum/90">{item.text}</p>
                 </div>
                 <div className="lg:col-span-8">{item.image && <FramedPicture picture={item.image} sizes="(min-width: 1024px) 800px, 100vw" />}</div>
@@ -116,8 +116,8 @@ export function Built({ built }: { built: ClientProject["built"] }) {
         {plain.length > 0 && (
           <ul className={`grid gap-x-10 gap-y-10 sm:grid-cols-2 ${plain.length % 3 === 0 ? "lg:grid-cols-3" : ""} ${pictured.length ? "mt-20 sm:mt-28" : "mt-12"}`}>
             {plain.map((item) => (
-              <li key={item.title} className="border-t-2 border-emerald-deep pt-5">
-                <h3 className="font-display text-xl font-semibold text-softwhite">{item.title}</h3>
+              <li key={item.title} className="tile">
+                <h3 className="font-display text-xl font-bold text-softwhite">{item.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-platinum/90">{item.text}</p>
               </li>
             ))}
@@ -136,7 +136,7 @@ export function Different({ different }: { different: NonNullable<ClientProject[
         <ul className="border-t border-white/15">
           {different.items.map((d) => (
             <li key={d.title} className="grid gap-2 border-b border-white/15 py-6 sm:grid-cols-[1fr_1.3fr] sm:gap-8">
-              <h3 className="font-display text-xl font-semibold text-softwhite">{d.title}</h3>
+              <h3 className="font-display text-xl font-bold text-softwhite">{d.title}</h3>
               <p className="leading-relaxed text-platinum/90">{d.text}</p>
             </li>
           ))}
@@ -156,7 +156,7 @@ export function Day({ day }: { day: NonNullable<ClientProject["day"]> }) {
         <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {day.steps.map((s) => (
             <li key={s.time} className="border-t border-snow/50 pt-5">
-              <h3 className="font-display text-xl font-semibold text-snow">{s.time}</h3>
+              <h3 className="font-display text-xl font-bold text-snow">{s.time}</h3>
               <p className="mt-2.5 leading-relaxed text-snow/95">{s.text}</p>
             </li>
           ))}
@@ -173,7 +173,7 @@ export function Results({ results }: { results: NonNullable<ClientProject["resul
         <h2 id="results" className="h-section">What changed</h2>
         <dl className="mt-12 grid gap-10 sm:grid-cols-3">
           {results.map((r) => (
-            <div key={r.label} className="border-t-2 border-emerald-deep pt-5">
+            <div key={r.label} className="tile">
               <dt className="text-softwhite">{r.label}</dt>
               <dd className="mt-2">
                 <span className="font-display text-4xl font-bold text-emerald-glow">{r.after}</span>
@@ -190,9 +190,9 @@ export function Results({ results }: { results: NonNullable<ClientProject["resul
 
 export function Quote({ quote }: { quote: NonNullable<ClientProject["quote"]> }) {
   return (
-    <section aria-label="Client quote" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+    <section aria-label="Client quote" className="bg-graphite py-20 sm:py-28">
       <figure className="wrap">
-        <blockquote className="max-w-[30ch] font-serif text-4xl leading-tight text-softwhite sm:text-5xl">“{quote.text}”</blockquote>
+        <blockquote className="max-w-[30ch] font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-softwhite sm:text-5xl">“{quote.text}”</blockquote>
         <figcaption className="mt-8 text-lg text-platinum/90">{quote.name}, {quote.role}</figcaption>
       </figure>
     </section>

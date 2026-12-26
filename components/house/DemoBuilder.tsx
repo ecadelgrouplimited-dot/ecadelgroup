@@ -7,7 +7,7 @@ import Chips from "./Chips";
 import { DemoOnWhatsApp, useVisitor } from "./Visitor";
 
 const same = (list: readonly string[]) => list.map((v) => ({ value: v, label: v }));
-const field = "mt-2 min-h-[48px] w-full border border-white/30 bg-obsidian px-4 text-base text-softwhite placeholder:text-platinum/80";
+const field = "mt-2 min-h-[48px] w-full rounded-xl border border-white/30 bg-obsidian px-4 text-base text-softwhite placeholder:text-platinum/80";
 
 /** Writes the visitor's demo request while they press. Nothing is sent until they send it themselves. */
 export default function DemoBuilder() {
@@ -32,7 +32,7 @@ export default function DemoBuilder() {
         </div>
       </form>
 
-      <section aria-labelledby="your-message" className="self-start border-2 border-emerald-deep p-5 sm:p-7 lg:sticky lg:top-28">
+      <section aria-labelledby="your-message" className="self-start rounded-[22px] border-2 border-emerald-deep p-5 sm:p-7 lg:sticky lg:top-28">
         <h3 id="your-message" className="font-display text-xl font-semibold text-softwhite">Your message is ready</h3>
         <p className="mt-5 whitespace-pre-line break-words rounded-2xl rounded-tr-none bg-[#D9FDD3] px-5 py-4 leading-relaxed text-ink">{message}</p>
         <div className="mt-6 flex flex-col gap-3">

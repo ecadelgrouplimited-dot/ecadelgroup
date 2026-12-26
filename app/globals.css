@@ -7,31 +7,31 @@
    opacity. A client page may override --c-gold and --c-gold-2 on its wrapper. */
 :root {
   color-scheme: dark;
-  --c-page: 6 6 8;
-  --c-surface: 14 16 24;
-  --c-raised: 19 23 32;
-  --c-alert: 248 113 113;
-  --c-gold: 200 169 110;
-  --c-gold-2: 212 185 126;
-  --c-steel: 139 167 199;
-  --c-text: 240 237 230;
-  --c-text-2: 200 196 190;
+  --c-page: 16 48 43;       /* ink */
+  --c-surface: 10 33 29;    /* deep */
+  --c-raised: 27 68 60;     /* panel */
+  --c-alert: 255 141 122;
+  --c-gold: 242 181 68;     /* lamp */
+  --c-gold-2: 250 202 110;
+  --c-steel: 139 190 178;
+  --c-text: 245 246 244;    /* paper */
+  --c-text-2: 200 214 209;
   --c-line: 255 255 255;
   --c-shadow: 0 0 0;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-page: 250 248 243;
-  --c-surface: 241 237 228;
+  --c-page: 245 246 244;
+  --c-surface: 232 238 235;
   --c-raised: 255 255 255;
   --c-alert: 176 32 32;
-  --c-gold: 125 91 28;
-  --c-gold-2: 104 74 18;
-  --c-steel: 52 86 124;
-  --c-text: 22 21 26;
-  --c-text-2: 44 42 46;
-  --c-line: 30 26 18;
-  --c-shadow: 120 104 76;
+  --c-gold: 11 107 91;
+  --c-gold-2: 8 86 73;
+  --c-steel: 52 96 86;
+  --c-text: 16 48 43;
+  --c-text-2: 62 82 76;
+  --c-line: 16 48 43;
+  --c-shadow: 16 48 43;
 }
 :root {
   --gold: rgb(var(--c-gold));
@@ -80,16 +80,6 @@ body {
   overflow-x: clip;
 }
 
-/* The custom cursor replaces the native one only where there is a real mouse.
-   Gating on pointer capability (rather than viewport width) means touch and
-   hybrid devices never end up with a hidden pointer and nothing drawn in its
-   place — if the JS cursor fails to mount, the system cursor is still there. */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-}
-
 ::selection {
   background-color: rgb(var(--c-gold) / 0.25);
   color: var(--cream);
@@ -104,7 +94,6 @@ p {
 }
 
 /* ── Focus visibility ─────────────────────────────────────────────────────── */
-/* The page hides the native cursor, so keyboard affordance has to be explicit. */
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
@@ -127,7 +116,7 @@ button:focus-visible,
   background: var(--carbon);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -154,17 +143,6 @@ button:focus-visible,
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--gold) var(--obsidian);
-}
-
-/* ── Film grain — breaks up the flat dark fields on large displays ────────── */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* glass effect */
@@ -216,19 +194,28 @@ body::after {
 @layer components {
   main section h2, main section h3 { scroll-margin-top: 7rem; }
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-6; }
-  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 px-6 py-3 text-center font-display text-[15px] font-semibold transition-colors duration-200; }
-  .btn-main { @apply bg-emerald-deep text-obsidian hover:bg-emerald-glow; }
-  .btn-line { @apply border border-white/25 text-softwhite hover:border-emerald-deep hover:text-emerald-glow; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-7 py-3 text-center font-display text-base font-bold transition duration-200; }
+  .btn-main { background: #F2B544; color: #10302B; }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgb(0 0 0 / 0.2); }
+  .btn-line { box-shadow: inset 0 0 0 2px currentColor; @apply text-softwhite hover:-translate-y-0.5; }
+  .tile { @apply rounded-[18px] bg-carbon p-7 sm:p-8; box-shadow: 0 1px 0 rgb(var(--c-line) / 0.06), 0 14px 40px rgb(var(--c-shadow) / 0.07); }
+  /* A number in a lit doorway: the mark of The House, used to count steps. */
+  .door { @apply inline-grid h-12 w-10 place-items-center rounded-t-full pt-1.5 font-display text-xl font-extrabold; background: #F2B544; color: #10302B; }
+  .pill { @apply min-h-[46px] flex-none rounded-full bg-carbon px-5 font-display text-[15px] font-semibold text-softwhite transition-colors; box-shadow: inset 0 0 0 1px rgb(var(--c-line) / 0.16); }
+  .pill:hover { box-shadow: inset 0 0 0 2px rgb(var(--c-gold)); }
+  .pill[aria-pressed="true"], .pill[aria-selected="true"] { background: rgb(var(--c-text)); color: rgb(var(--c-page)); box-shadow: none; }
+  .night .pill[aria-pressed="true"], .night .pill[aria-selected="true"] { background: #F2B544; color: #10302B; }
+  .hot { color: rgb(var(--c-gold)); }
   .link { @apply inline-flex items-center gap-1.5 font-medium text-emerald-glow underline decoration-emerald-deep/40 underline-offset-4 transition-colors hover:decoration-emerald-deep; }
-  .h-page { @apply font-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-softwhite sm:text-6xl; }
-  .h-section { @apply font-display text-[1.875rem] font-bold leading-[1.12] tracking-[-0.02em] text-softwhite sm:text-[2.75rem]; }
-  .lead { @apply max-w-[62ch] text-lg leading-relaxed text-platinum/90; }
+  .h-page { @apply font-display text-[2.6rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-softwhite sm:text-[3.6rem]; }
+  .h-section { @apply font-display text-[2rem] font-extrabold leading-[1.1] tracking-[-0.028em] text-softwhite sm:text-[3rem]; }
+  .lead { @apply max-w-[58ch] text-lg leading-relaxed text-platinum sm:text-xl; }
 }
 
-.fab-whatsapp { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 10px 30px rgb(6 6 8 / 0.35); }
+.fab-whatsapp { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 10px 30px rgb(5 14 12 / 0.35); }
 @media print { .fab-whatsapp { display: none; } }
 
-dialog::backdrop { background: rgb(6 6 8 / 0.88); }
+dialog::backdrop { background: rgb(5 14 12 / 0.9); }
 
 /* section transitions */
 .section-fade-in {
@@ -258,43 +245,35 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
     scroll-behavior: auto;
   }
 
-  /* Restore the system cursor — the custom cursor is motion-driven. */
-  body {
-    cursor: auto;
-  }
 
-  /* Grain is static, but drop it too: it reads as noise to motion-sensitive users. */
-  body::after,
-  [data-loading-curtain] {
-    display: none !important;
-    position: static !important;
-    z-index: auto !important;
-  }
 }
 
 /* ── The story: light that stays on ───────────────────────────────────────── */
 /* .night keeps a section dark in both themes, by using the dark colours inside it. */
 .night {
   color-scheme: dark;
-  --c-page: 7 8 15; --c-surface: 15 17 32; --c-raised: 24 27 48;
-  --c-gold: 232 180 96; --c-gold-2: 246 201 125; --c-steel: 139 167 199;
-  --c-text: 246 241 231; --c-text-2: 208 206 212; --c-line: 255 255 255; --c-shadow: 0 0 0;
+  --c-page: 16 48 43; --c-surface: 10 33 29; --c-raised: 27 68 60;
+  --c-gold: 242 181 68; --c-gold-2: 250 202 110; --c-steel: 139 190 178;
+  --c-text: 245 246 244; --c-text-2: 200 214 209; --c-line: 255 255 255; --c-shadow: 0 0 0;
   --gold: rgb(var(--c-gold)); --gold-light: rgb(var(--c-gold-2)); --cream: rgb(var(--c-text)); --obsidian: rgb(var(--c-page));
   background-color: rgb(var(--c-page));
   color: rgb(var(--c-text));
 }
+/* One step darker, so two dark sections can follow each other. */
+.night.deep { --c-page: 10 33 29; --c-surface: 16 48 43; }
+:root:not([data-theme="light"]) section.night:not(.deep):not(.stage):not(.nightfall) { --c-page: 10 33 29; --c-surface: 16 48 43; }
 .client-accent .night { --c-gold: var(--a-dark); --c-gold-2: var(--a-dark); }
 /* Nightfall, with a full-dark sky laid over it when the power goes. */
-.stage { background-image: linear-gradient(#14163A 0%, #2B2350 34%, #6A3B55 58%, #C0703F 78%); }
-.stage::before { content: ""; position: absolute; inset: 0; z-index: -20; background: linear-gradient(#04050B, #0B0F26 80%); opacity: 0; transition: opacity 1.1s ease; }
+.stage { background-image: linear-gradient(#0D2B26 0%, #1B4A40 38%, #5B6B49 62%, #D79C48 84%); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -20; background: linear-gradient(#051512, #0C2D27 80%); opacity: 0; transition: opacity 1.1s ease; }
 .stage[data-power="off"]::before { opacity: 1; }
 /* Words sit on the sky: this darkens it behind them, and stays behind the street so no light is dimmed. */
-.stage::after { content: ""; position: absolute; inset: 0; z-index: -15; pointer-events: none; background: linear-gradient(100deg, rgb(10 11 28 / 0.8) 0%, rgb(10 11 28 / 0.55) 42%, transparent 72%); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: -15; pointer-events: none; background: linear-gradient(100deg, rgb(8 28 24 / 0.82) 0%, rgb(8 28 24 / 0.55) 42%, transparent 72%); }
 .scene { position: absolute; inset: auto 0 0 0; width: 100%; height: 330px; }
 @media (min-width: 640px) { .scene { height: 78%; } }
 .s-stars { opacity: 0.12; transition: opacity 1.8s ease 0.3s; }
 .s-grid { transition: opacity 0.12s linear; }
-.s-wire { stroke: #07080F; stroke-width: 2.2; }
+.s-wire { stroke: #061A16; stroke-width: 2.2; }
 [data-power="off"] .s-stars { opacity: 0.95; }
 [data-power="off"] .s-grid { opacity: 0; animation: power-fails 0.95s linear; }
 [data-power="back"] .s-grid { transition: opacity 0.5s ease; }
@@ -305,31 +284,17 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
 .light-ring { transition: opacity 0.7s ease; }
 
 /* ── Realities ────────────────────────────────────────────────────────────────
-   The reality on show colours the whole page. Dark values first, then light ones.
-   Client pages keep their own colour. */
-:root:has([data-reality="network"]) { --c-gold: 134 170 250; --c-gold-2: 164 192 255; }
-:root:has([data-reality="rain"]) { --c-gold: 92 200 190; --c-gold-2: 128 220 210; }
-:root:has([data-reality="money"]) { --c-gold: 236 196 72; --c-gold-2: 250 214 104; }
-:root:has([data-reality="language"]) { --c-gold: 240 150 112; --c-gold-2: 252 176 142; }
-:root[data-theme="light"]:has([data-reality="network"]) { --c-gold: 38 82 176; --c-gold-2: 26 64 148; }
-:root[data-theme="light"]:has([data-reality="rain"]) { --c-gold: 6 96 92; --c-gold-2: 4 78 76; }
-:root[data-theme="light"]:has([data-reality="money"]) { --c-gold: 122 88 0; --c-gold-2: 100 72 0; }
-:root[data-theme="light"]:has([data-reality="language"]) { --c-gold: 156 58 24; --c-gold-2: 130 46 18; }
-:root:has([data-reality="network"]) .night { --c-gold: 150 182 255; --c-gold-2: 176 200 255; }
-:root:has([data-reality="rain"]) .night { --c-gold: 108 212 202; --c-gold-2: 140 226 217; }
-:root:has([data-reality="money"]) .night { --c-gold: 244 206 86; --c-gold-2: 252 220 120; }
-:root:has([data-reality="language"]) .night { --c-gold: 246 164 128; --c-gold-2: 255 188 156; }
-
+   Each reality has its own sky. The rest of the page keeps the one palette. */
 /* The sky of each one: late dusk, storm, market evening, first light. */
 .stage, .nightfall { transition: background-color 0.8s ease; }
-.stage[data-reality="network"] { background-image: linear-gradient(#0D1333 0%, #1F2A63 45%, #4A5C9E 80%); }
-.stage[data-reality="rain"] { background-image: linear-gradient(#0B1B22 0%, #17343B 45%, #35605F 82%); }
-.stage[data-reality="money"] { background-image: linear-gradient(#1B1736 0%, #4B2A45 38%, #A65A34 66%, #E3A444 84%); }
-.stage[data-reality="language"] { background-image: linear-gradient(#1C2150 0%, #54407A 36%, #B4627A 62%, #F0A47C 84%); }
-.nightfall[data-reality="network"] { background-image: linear-gradient(#070B1F, #182457 85%); }
-.nightfall[data-reality="rain"] { background-image: linear-gradient(#06131A, #143138 85%); }
-.nightfall[data-reality="money"] { background-image: linear-gradient(#120E22, #43262F 85%); }
-.nightfall[data-reality="language"] { background-image: linear-gradient(#101430, #43305C 85%); }
+.stage[data-reality="network"] { background-image: linear-gradient(#0B2B33 0%, #15505A 45%, #3C8790 82%); }
+.stage[data-reality="rain"] { background-image: linear-gradient(#0A2422 0%, #173F3B 45%, #3A6A62 82%); }
+.stage[data-reality="money"] { background-image: linear-gradient(#12302B 0%, #45543A 40%, #A98440 68%, #F2B544 88%); }
+.stage[data-reality="language"] { background-image: linear-gradient(#123A34 0%, #3F6351 40%, #B08A57 68%, #F0BC7C 88%); }
+.nightfall[data-reality="network"] { background-image: linear-gradient(#0A2529, #114049 85%); }
+.nightfall[data-reality="rain"] { background-image: linear-gradient(#092220, #14403A 85%); }
+.nightfall[data-reality="money"] { background-image: linear-gradient(#0F2B27, #3C4A30 85%); }
+.nightfall[data-reality="language"] { background-image: linear-gradient(#0F2F2A, #2F5445 85%); }
 
 .w { opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
 [data-reality="network"] .w-network, [data-reality="rain"] .w-rain, [data-reality="money"] .w-money, [data-reality="language"] .w-language { opacity: 1; visibility: visible; transition: opacity 0.7s ease; }
@@ -357,7 +322,7 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
 @keyframes fill { to { transform: none; } }
 
 /* Page headers: the same street, in the reality the page is about. */
-.nightfall { background-image: linear-gradient(#070918, #141838 85%); }
+.nightfall { background-image: linear-gradient(#0A211D, #123A33 85%); }
 .nightfall .scene { inset: auto 0 0 auto; height: 100%; width: min(100%, 900px); -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
 @media (max-width: 1023px) { .nightfall .scene { height: 210px; -webkit-mask-image: none; mask-image: none; } }
 
@@ -382,3 +347,16 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
 @media (min-width: 1024px) { .cable-cut { background: linear-gradient(to right, rgb(var(--c-gold)) 8%, transparent 8% 92%, rgb(var(--c-line) / 0.35) 92%); } }
 @media (prefers-reduced-motion: no-preference) { .door-glow { animation: door 6s ease-in-out infinite; } }
 @keyframes door { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+/* ── The opening: real work gliding by ─────────────────────────────────────── */
+.gallery { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 74vw; margin: 8px -30px -10px -10px; overflow: hidden; transform: rotate(6deg) scale(1.08); -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.gallery ul { display: grid; gap: 14px; align-content: start; animation: glide 60s linear infinite; }
+.gallery ul + ul { animation-direction: reverse; }
+.gallery li { position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; border-radius: 12px; background: rgb(27 68 60); box-shadow: 0 14px 40px rgb(0 0 0 / 0.35); }
+@media (min-width: 1024px) {
+  .gallery { position: absolute; top: -14%; right: -7%; width: 56%; height: 130%; margin: 0; gap: 22px; transform: rotate(7deg); -webkit-mask-image: linear-gradient(to right, transparent, #000 26%); mask-image: linear-gradient(to right, transparent, #000 26%); }
+  .gallery ul { gap: 22px; } .gallery li { border-radius: 16px; }
+}
+/* Each list holds its pictures twice, so half its height (and half a gap) brings it back to the start. */
+@keyframes glide { to { transform: translateY(calc(-50% - 11px)); } }
+@media (max-width: 1023px) { @keyframes glide { to { transform: translateY(calc(-50% - 7px)); } } }

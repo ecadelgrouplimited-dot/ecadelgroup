@@ -11,7 +11,7 @@ export default function PageHeader({ trail, title, intro, place = "shop", realit
       <div className="wrap pb-[230px] pt-6 lg:flex lg:min-h-[500px] lg:flex-col lg:pb-16">
         <Breadcrumbs trail={trail} />
         <div className="mt-10 lg:my-auto lg:max-w-[620px]">
-          <h1 className="h-page max-w-[18ch]">{title}</h1>
+          <h1 className="h-page max-w-[16ch]">{title}</h1>
           <p className="lead mt-6 !max-w-[46ch] !text-platinum">{intro}</p>
           {children}
         </div>

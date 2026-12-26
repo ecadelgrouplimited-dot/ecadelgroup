@@ -55,7 +55,7 @@ The company profile document lives at `docs/ecadel_group_profile.html` — a sta
 | Animations | Framer Motion |
 | Icons | Lucide React |
 | Email | Nodemailer (Hostinger SMTP) |
-| Fonts | Inter (body) · Space Grotesk (display) · Instrument Serif (pull-quotes) |
+| Fonts | Inter (body) · Plus Jakarta Sans (headings, buttons, quotes) |
 | Runtime | Node.js 20 LTS |
 | Process Manager | PM2 |
 | Web Server | Nginx (reverse proxy) |
@@ -100,7 +100,7 @@ The site runs at **http://localhost:3000**
 | `npm run lint` | Run ESLint |
 | `npm run audit` | Responsive audit — no horizontal overflow, nav fits, form fields labelled (needs `npm run start` running, and Chrome) |
 | `npm run audit:scroll` | Scroll audit — asserts vertical scrolling works, horizontal scrolling is impossible, and fixed/scroll-driven behaviour survives the viewport clip |
-| `npm run audit:reduced-motion` | Accessibility audit — asserts nothing keeps moving and the native cursor returns |
+| `npm run audit:reduced-motion` | Accessibility audit — asserts nothing keeps moving |
 
 There is no unit-test suite; `npm run lint` is the automated gate, and the three `npm run
 audit*` scripts are how layout, scroll and accessibility regressions get caught (see §16).
@@ -199,8 +199,10 @@ and update the version number in its footer.
 
 ## 7. Theme
 
-With no choice made, the site follows the sun in Kampala: light from 07:00 to 19:00 there. The
-reality shown on a page also sets its accent colour, in `app/globals.css` under "Realities".
+The look is shared with The House: ink green, paper, and the yellow of a lit door (`#F2B544`).
+The site is light unless the visitor chooses dark, and the choice is remembered. Most pages
+alternate paper, pale and `.night` sections; `.night.deep` is one step darker. Shared shapes
+are `.btn`, `.pill`, `.tile` (card) and `.door` (a number in a lit doorway).
 
 The idea behind the design is in [docs/plan/06-story.md](docs/plan/06-story.md). Read it before changing the look.
 
@@ -632,7 +634,7 @@ audits after any change to a section's layout, entry animations or the nav — a
 |---------|---------|
 | `npm run audit` | On 13 pages at nine widths (360–1920px): no horizontal overflow, the header fits, one main heading, labelled form fields, every image has `alt` |
 | `npm run audit:scroll` | Vertical scrolling works, horizontal scrolling is impossible, the header and WhatsApp button stay in place, the progress bar follows |
-| `npm run audit:reduced-motion` | `prefers-reduced-motion` is honoured on 13 pages: native cursor restored, nothing keeps moving |
+| `npm run audit:reduced-motion` | `prefers-reduced-motion` is honoured on 13 pages: nothing keeps moving |
 | `./deploy.sh` (on the VPS) | Static files clean, app responds 200, previous state backed up and rollback printed |
 
 All three need the production server already running (`npm run start`) and launch their own
@@ -668,15 +670,11 @@ a cheerful PASS on a broken page. Both audits now assert the stylesheet actually
 otherwise. **Restart the server after every build before auditing.**
 
 **2 · Reduced motion is honoured.** `prefers-reduced-motion: reduce` must:
-- restore the native cursor (`CustomCursor.tsx` + the `@media` gate in `globals.css`),
-- freeze the orbit rings and other loops.
+- stop the gliding pictures on the home page, the street scene and other loops.
 
-CSS alone cannot do the second one — Framer Motion drives transforms from JS and ignores
+CSS alone is not enough — Framer Motion drives transforms from JS and ignores
 the media query — so `components/MotionProvider.tsx` wraps the app in
 `<MotionConfig reducedMotion="user">`. Put any new global motion policy there.
-
-The custom cursor is also gated on `(hover: hover) and (pointer: fine)`, so a touch or
-hybrid device can never end up with the native cursor hidden and nothing drawn in its place.
 
 **3 · The published static files are not defaced.** On 28 August 2026 an
 intruder overwrote `public/favicon.ico`, `public/robots.txt` and

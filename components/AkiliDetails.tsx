@@ -16,7 +16,7 @@ const providers = ["OpenRouter", "SubQ", "Anthropic", "OpenAI", "Google Gemini",
 export default function AkiliDetails() {
   return (
     <>
-      <section aria-labelledby="fundi" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+      <section aria-labelledby="fundi" className="bg-graphite py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.7fr]">
           <div>
             <h2 id="fundi" className="h-section">Meet Fundi, the harness</h2>
@@ -24,8 +24,8 @@ export default function AkiliDetails() {
           </div>
           <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
             {fundi.map((f) => (
-              <li key={f.title} className="border-t-2 border-emerald-deep pt-5">
-                <h3 className="font-display text-xl font-semibold text-softwhite">{f.title}</h3>
+              <li key={f.title} className="tile">
+                <h3 className="font-display text-xl font-bold text-softwhite">{f.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-platinum/90">{f.text}</p>
               </li>
             ))}
@@ -38,14 +38,14 @@ export default function AkiliDetails() {
           <dl className="mt-10 border-t border-white/15">
             {modes.map((m) => (
               <div key={m.name} className="grid gap-2 border-b border-white/15 py-6 sm:grid-cols-[12rem_1fr]">
-                <dt className="font-display text-2xl font-semibold text-emerald-glow">{m.name}</dt>
+                <dt className="font-display text-2xl font-bold text-emerald-glow">{m.name}</dt>
                 <dd className="max-w-[62ch] text-lg leading-relaxed text-platinum/90">{m.text}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
-      <section aria-labelledby="models" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+      <section aria-labelledby="models" className="bg-graphite py-20 sm:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-2">
           <div>
             <h2 id="models" className="h-section">Works with the model you choose</h2>

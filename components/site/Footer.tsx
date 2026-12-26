@@ -23,7 +23,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-obsidian pb-28 pt-16 sm:pb-24">
+    <footer className="night deep pb-28 pt-16 sm:pb-24">
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
           <div>

@@ -21,7 +21,7 @@
 - [x] PAME AI paused: chat widget removed, product hidden, old address sent to `/platforms`
 - [x] Full write-ups for every client
 - [x] Five African realities that change the scene and the colours ([06](06-story.md))
-- [x] Theme that follows the sun in Kampala, with a manual choice
+- [x] The look of The House on every page: ink, paper and lamp yellow, light by default
 - [x] Enquiries saved on the server before they are emailed
 - [x] Visit and lead counts, with no cookies ([03](03-search-and-conversion.md))
 - [x] Swahili and French pages, and Google translation of every page ([04](04-theme-accessibility-language.md))

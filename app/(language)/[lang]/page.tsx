@@ -60,14 +60,14 @@ export default async function LanguagePage({ params }: Props) {
             <ul className="mt-12">
               {realityIds.map((id) => (
                 <li key={id} className="grid gap-2 border-t border-white/15 py-7 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-softwhite">{t.realities[id].title}</h3>
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-softwhite">{t.realities[id].title}</h3>
                   <p className="max-w-[56ch] text-lg leading-relaxed text-platinum">{t.realities[id].text}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
-        <section aria-labelledby="build" className="border-y border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="build" className="bg-graphite py-20 sm:py-28">
           <div className="wrap">
             <h2 id="build" className="h-section">{t.build.heading}</h2>
             <p className="lead mt-5">{t.build.text}</p>
@@ -88,11 +88,11 @@ export default async function LanguagePage({ params }: Props) {
         <section aria-labelledby="steps" className="py-20 sm:py-28">
           <div className="wrap">
             <h2 id="steps" className="h-section">{t.steps.heading}</h2>
-            <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {t.steps.items.map((s, i) => (
-                <li key={s.title} className="border-t-2 border-emerald-deep pt-5">
-                  <span aria-hidden="true" className="font-display text-lg text-emerald-glow">{i + 1}</span>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-softwhite">{s.title}</h3>
+                <li key={s.title} className="tile">
+                  <span aria-hidden="true" className="door">{i + 1}</span>
+                  <h3 className="mt-5 font-display text-xl font-bold text-softwhite">{s.title}</h3>
                   <p className="mt-2.5 leading-relaxed text-platinum">{s.text}</p>
                 </li>
               ))}

@@ -82,7 +82,7 @@ export function FramedPicture({ picture: p, priority = false, sizes = "(min-widt
   return (
     <figure className={phone ? "mx-auto w-full max-w-[290px]" : ""}>
       <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`Enlarge: ${p.alt}`}
-        className={`group relative block w-full overflow-hidden ${phone ? "rounded-[2.2rem] border-[7px] border-ink outline outline-1 outline-white/25" : "border border-white/15"}`}>
+        className={`group relative block w-full overflow-hidden ${phone ? "rounded-[2.2rem] border-[7px] border-ink outline outline-1 outline-white/25" : "rounded-[14px] border border-white/15"}`}>
         <Image src={p.src} alt={p.alt} width={p.width} height={p.height} priority={priority} sizes={phone ? "290px" : sizes} className="h-auto w-full" />
         <span aria-hidden="true" className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center bg-ink/75 text-snow opacity-90 group-hover:opacity-100"><Maximize2 size={16} /></span>
       </button>

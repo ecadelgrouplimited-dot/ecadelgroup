@@ -36,6 +36,14 @@ export const story: ScreenStep[] = [
   { title: "You see it all", text: "Room, drink, payment and cost are in your figures, wherever you are. Nobody wrote anything down twice.", picture: ownerBrief },
 ];
 
+/** From the staff and payroll guide. Pictures are of Demo Lodge. */
+export const team: ScreenStep[] = [
+  { title: "Who is at work", text: "The roster shows who should be in, who has arrived, who is late and who has the day off.", picture: pic("team", "The roster: a list of staff with their shift, when they came in and whether they are late", 1200, false, 1920) },
+  { title: "Payday", text: "Pay is worked out from each person’s record, with the rules for Uganda, Kenya or Tanzania built in. You check it before anybody is paid.", picture: pic("payroll", "The payroll list, with each person’s pay, deductions and what they take home", 1200, false, 1920) },
+  { title: "Your first screen", text: "The clock, a search box, and a short list of what needs you now.", picture: pic("home", "The home screen of The House, with the time, a search box and a list of what needs attention", 1200, false, 1920) },
+  { title: "At night", text: "The same screen, dark, for the night shift.", picture: pic("home-night", "The home screen of The House in its dark theme", 1200, false, 1920) },
+];
+
 export const roles: ScreenStep[] = [
   { title: "Front desk", text: "Who arrives, who stays, who leaves, and which rooms are ready. Walk-ins, room moves and late arrivals are on the same screen.", picture: pic("front-desk", "The front desk screen, with today’s arrivals and a live board of rooms marked clean, dirty or occupied", 1125) },
   { title: "Kitchen and bar", text: "Orders ring and appear in turn, with the time each has waited. Notes such as “no chilli” stand out.", picture: pic("kitchen", "The kitchen screen, with new orders on the left and columns for cooking and ready to serve", 1125) },
@@ -139,6 +147,7 @@ export const houseFaqs = [
   { question: "What does The House cost?", answer: "It depends on how many rooms, tills and computers you have, and which parts you switch on. Tell us those when you ask for a demo, and we will give you a price in writing before you decide anything." },
   { question: "Who uses it already?", answer: "Reberon Hotel in Kapchorwa, Uganda, was the first. It has twenty rooms, a restaurant, a bar, a health club and a conference hall, and runs them on The House." },
   { question: "Does it really work without internet?", answer: "Yes. The desktop app goes on selling and checking in, and sends the work once when the line is back. If you add a small server in the building, tills, kitchen, reception and phones also go on working together. The server option is new: it has passed our own tests, and when we install one we pull the cable with you before we leave." },
+  { question: "We already have a website. Must we change it?", answer: "No. Keep it. Two lines in your page add a box with your free rooms and today’s prices, and guests finish the booking on a page of The House. It can also tell your other systems when a booking arrives. This part is new: it has passed our own tests." },
   { question: "What about a power cut?", answer: "The computers need power, so we recommend a UPS or battery for the server, the router and one till. When power returns, the server starts The House again by itself." },
   { question: "Do I need special machines?", answer: "No. It runs on Windows 10 or 11, Mac and Linux, and on the phones your staff already have. Receipt printers, cash drawers, customer displays and barcode scanners connect too." },
   { question: "How do guests pay online?", answer: "With mobile money or card, through Pesapal, or at the desk when they arrive." },

@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
-import CustomCursor from "@/components/CustomCursor";
 import Track from "@/components/Track";
 import TranslatedLinks from "@/components/TranslatedLinks";
 import { themeScript } from "@/lib/theme";
@@ -15,18 +14,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-// Editorial serif — used for pull-quotes, testimonials, and project descriptors.
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -70,7 +60,7 @@ const organisation = {
 
 // Browser UI colour — keeps the mobile address bar on-brand instead of white.
 export const viewport: Viewport = {
-  themeColor: "#060608",
+  themeColor: "#10302B",
 };
 
 export default function RootLayout({
@@ -79,15 +69,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${jakarta.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
         <JsonLd data={organisation} />
         <TranslatedLinks />

@@ -76,20 +76,20 @@ export default function Skyline({ place, className = "" }: { place?: ScenePlace;
       </defs>
       <path className="s-stars" d={stars} fill="#E8EDFF" />
 
-      <path d={hillPath(farHill)} fill="#1A1C36" />
-      <path d={hillPath(nearHill)} fill="#131529" />
+      <path d={hillPath(farHill)} fill="#17433B" />
+      <path d={hillPath(nearHill)} fill="#103630" />
       <path className="s-grid" d={hillLights} fill="#FFB45E" />
       <path className="s-held" d={hillHeld} fill="#FFD48A" />
-      <path d={blocks} fill="#0D0F1F" />
+      <path d={blocks} fill="#0B2823" />
       <path className="s-grid" d={blockLights} fill="#F2A04E" opacity="0.8" />
 
       {/* mast */}
-      <path d="M1478 566L1496 236L1514 566M1484 470h24M1487 410h18M1490 350h12M1484 470L1505 410L1490 350M1508 470L1487 410L1502 350" stroke="#2A2D4C" strokeWidth="3" fill="none" />
+      <path d="M1478 566L1496 236L1514 566M1484 470h24M1487 410h18M1490 350h12M1484 470L1505 410L1490 350M1508 470L1487 410L1502 350" stroke="#2F5C52" strokeWidth="3" fill="none" />
       <circle className="s-held" cx="1496" cy="232" r="5" fill="#FF6B57" />
 
       {/* ground */}
-      <path d={`M0 ${GROUND}h${W}v${H - GROUND}H0z`} fill="#07080F" />
-      <path d={`M0 ${GROUND + 34}h${W}`} stroke="#24263C" strokeWidth="2" strokeDasharray="34 26" />
+      <path d={`M0 ${GROUND}h${W}v${H - GROUND}H0z`} fill="#071A17" />
+      <path d={`M0 ${GROUND + 34}h${W}`} stroke="#24463F" strokeWidth="2" strokeDasharray="34 26" />
 
       {/* light on the ground under everything that stays on */}
       <g className="s-held">
@@ -97,39 +97,39 @@ export default function Skyline({ place, className = "" }: { place?: ScenePlace;
       </g>
 
       {/* school */}
-      <path d="M182 484L206 452H398L422 484z" fill="#33283A" /><path d="M196 484h212v82H196z" fill="#1E2038" />
+      <path d="M182 484L206 452H398L422 484z" fill="#2C4A42" /><path d="M196 484h212v82H196z" fill="#17403A" />
       <path className="s-held" d={`${schoolWindows}${box(292, 532, 22, 34)}`} fill="#FFCB73" />
-      <path d="M440 566V470" stroke="#3A3D60" strokeWidth="3" /><path d="M441 472h30v18h-30z" fill="#C8A96E" />
+      <path d="M440 566V470" stroke="#3B665C" strokeWidth="3" /><path d="M441 472h30v18h-30z" fill="#F2B544" />
 
       {/* clinic */}
-      <path d="M484 458h128v108H484z" fill="#262947" /><path d="M476 450h144v10H476z" fill="#363A60" />
+      <path d="M484 458h128v108H484z" fill="#1D4B42" /><path d="M476 450h144v10H476z" fill="#356A5E" />
       <path className="s-held" d={`${box(496, 500, 26, 26)}${box(574, 500, 26, 26)}${box(534, 510, 28, 56)}`} fill="#FFE0A3" />
       <path className="s-held" d="M543 466h10v-8h8v8h10v8h-10v8h-8v-8h-10z" fill="#FF7A66" transform="translate(-9 4)" />
 
       {/* shop: awning, counter, a customer */}
-      <path d="M742 480h160v86H742z" fill="#2B2438" />
+      <path d="M742 480h160v86H742z" fill="#24463E" />
       <path className="s-held" d={box(758, 500, 128, 44)} fill="#FFC766" />
-      <path d="M734 480h176l10 24H724z" fill="#C8A96E" /><path d="M756 480h22l-2 24h-24zM800 480h22v24h-22zM844 480h22l4 24h-24z" fill="#7A2E2A" />
+      <path d="M734 480h176l10 24H724z" fill="#F2B544" /><path d="M756 480h22l-2 24h-24zM800 480h22v24h-22zM844 480h22l4 24h-24z" fill="#9A3F33" />
       <path d="M758 540h128v8H758z" fill="#4A3A34" />
       <path d="M768 520v20h10v-20zM784 514v26h8v-26zM798 522v18h12v-18z" fill="#8A5A34" />
-      <circle cx="846" cy="517" r="8" fill="#22182A" /><path d="M834 544c0-14 5-19 12-19s12 5 12 19z" fill="#22182A" />
-      <circle cx="916" cy="524" r="8.5" fill="#05060C" /><path d="M904 566v-22c0-9 5-12 12-12s12 4 12 12v22z" fill="#05060C" />
+      <circle cx="846" cy="517" r="8" fill="#0A1F1B" /><path d="M834 544c0-14 5-19 12-19s12 5 12 19z" fill="#0A1F1B" />
+      <circle cx="916" cy="524" r="8.5" fill="#04110F" /><path d="M904 566v-22c0-9 5-12 12-12s12 4 12 12v22z" fill="#04110F" />
       <path className="s-held" d={box(899, 538, 6, 10)} fill="#BFE3FF" />
 
       {/* hotel */}
-      <path d="M1046 300h128v266h-128z" fill="#2A2340" /><path d="M1038 290h144v12h-144z" fill="#3C3158" /><path d="M1086 268h48v22h-48z" fill="#2A2340" />
+      <path d="M1046 300h128v266h-128z" fill="#1F4C43" /><path d="M1038 290h144v12h-144z" fill="#3A6F63" /><path d="M1086 268h48v22h-48z" fill="#1F4C43" />
       <path className="s-held" d={hotelWindows} fill="#FFCF7E" />
       <path className="s-held" d={box(1092, 526, 36, 40)} fill="#FFE3AE" />
       <path className="s-held" d={box(1096, 275, 28, 8)} fill="#FFB45E" />
 
       {/* depot and lorry */}
-      <path d="M1212 498L1296 470L1380 498V566H1212z" fill="#20233E" /><path className="s-held" d={box(1236, 516, 58, 50)} fill="#F5B95C" />
-      <path d="M1318 508h92v46h-92zM1412 522h22l14 16v16h-36z" fill="#3B3F68" /><path className="s-held" d="M1420 527h12l9 11h-21z" fill="#BFE3FF" />
-      <circle cx="1340" cy="557" r="10" fill="#05060C" /><circle cx="1428" cy="557" r="10" fill="#05060C" />
+      <path d="M1212 498L1296 470L1380 498V566H1212z" fill="#1A453D" /><path className="s-held" d={box(1236, 516, 58, 50)} fill="#F5B95C" />
+      <path d="M1318 508h92v46h-92zM1412 522h22l14 16v16h-36z" fill="#3B6F64" /><path className="s-held" d="M1420 527h12l9 11h-21z" fill="#BFE3FF" />
+      <circle cx="1340" cy="557" r="10" fill="#04110F" /><circle cx="1428" cy="557" r="10" fill="#04110F" />
       <path className="s-held" d="M1448 544L1580 528V572L1448 552z" fill={`url(#beam-${id})`} />
 
       {/* the grid: poles, wires and street lamps */}
-      <path d={poles.map((x) => `M${x} ${GROUND + 6}V362M${x - 20} 376h40M${x - 15} 390h30`).join("")} stroke="#05060C" strokeWidth="5" />
+      <path d={poles.map((x) => `M${x} ${GROUND + 6}V362M${x - 20} 376h40M${x - 15} 390h30`).join("")} stroke="#04110F" strokeWidth="5" />
       <path className="s-wire" d={wires} fill="none" />
       <g className="s-grid">
         {poles.map((x) => <path key={x} d={`M${x + 22} 434L${x - 26} ${GROUND + 4}H${x + 76}z`} fill="#FFB45E" opacity="0.13" />)}

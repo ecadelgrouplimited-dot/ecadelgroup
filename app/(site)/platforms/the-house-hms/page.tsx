@@ -1,3 +1,4 @@
+import Film from "@/components/site/Film";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import Faqs from "@/components/site/Faqs";
 import { getPlatform } from "@/lib/platforms";
 import { reberonHotel } from "@/lib/projects/reberon-hotel";
 import { JsonLd, ORG_ID, abs, pageMeta } from "@/lib/seo";
-import { HOUSE, beforeAfter, demoMessage, houseFaqs, ownerBrief, parts, promises, roles, start, story } from "@/lib/the-house";
+import { HOUSE, beforeAfter, demoMessage, houseFaqs, ownerBrief, parts, promises, roles, team, start, story } from "@/lib/the-house";
 
 const seo = getPlatform("the-house-hms")!.seo;
 export const metadata: Metadata = pageMeta({ ...seo, path: HOUSE.path, image: "/assets/house/og.jpg" });
@@ -38,7 +39,7 @@ export default function TheHousePage() {
             <Breadcrumbs trail={[{ label: "Platforms", href: "/platforms" }, { label: HOUSE.name, href: HOUSE.path }]} />
             <div className="grid items-end lg:grid-cols-[1.15fr_1fr]">
               <div className="pb-14 pt-12 lg:pb-28 lg:pt-20">
-                <p className="flex items-center gap-3 font-display text-xl font-semibold text-softwhite"><HouseMark size={30} /> {HOUSE.name}</p>
+                <p className="flex items-center gap-3 font-display text-xl font-bold text-softwhite"><HouseMark size={30} /> {HOUSE.name}</p>
                 <h1 className="h-page mt-7 max-w-[13ch] sm:!text-7xl">Your whole business under one roof</h1>
                 <p className="lead mt-7 !max-w-[50ch] !text-softwhite sm:!text-xl">A hotel management system for rooms, restaurant, bar, stock, staff and money. When the internet goes, you go on selling.</p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -51,6 +52,14 @@ export default function TheHousePage() {
             </div>
           </div>
         </div>
+
+        <section aria-labelledby="film" className="night deep py-20 sm:py-28">
+          <div className="wrap">
+            <h2 id="film" className="h-section">See it in one minute</h2>
+            <div className="mt-10"><Film src="/assets/house/film/the-house.mp4" captions="/assets/house/film/the-house.vtt" poster="/assets/house/film/cover.jpg" label="The House in one minute" /></div>
+            <p className="mt-6 text-lg text-platinum">There are ten more short films, one for each part of the business, on <a href="https://thehouse.ecadelgroup.com" className="link">the website of The House</a>.</p>
+          </div>
+        </section>
 
         <section aria-labelledby="one-system" className="py-20 sm:py-28">
           <div className="wrap">
@@ -73,7 +82,7 @@ export default function TheHousePage() {
           </div>
         </section>
 
-        <section aria-labelledby="story" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="story" className="bg-graphite py-20 sm:py-28">
           <div className="wrap">
             <h2 id="story" className="h-section">One guest, one night</h2>
             <p className="lead mb-12 mt-5">Follow Aisha from her booking to your evening figures. Nobody writes anything down twice.</p>
@@ -97,7 +106,15 @@ export default function TheHousePage() {
           </div>
         </section>
 
-        <section aria-labelledby="parts" className="border-y border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="team" className="night py-20 sm:py-28">
+          <div className="wrap">
+            <h2 id="team" className="h-section max-w-[20ch]">Your people, from the first shift to payday</h2>
+            <p className="lead mb-12 mt-5">Staff records, rosters, days off and pay sit beside the work itself.</p>
+            <ScreenTabs steps={team} label="Staff and payroll screens" />
+          </div>
+        </section>
+
+        <section aria-labelledby="parts" className="bg-graphite py-20 sm:py-28">
           <div className="wrap">
             <h2 id="parts" className="h-section max-w-[20ch]">Twelve parts. Switch on what you need.</h2>
             <p className="lead mb-10 mt-5">It is not only for hotels. A gym has members, not guests, and The House uses the right words for each.</p>
@@ -110,17 +127,17 @@ export default function TheHousePage() {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-obsidian/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-obsidian lg:from-[34%] lg:to-transparent lg:to-[66%]" />
           <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-obsidian to-transparent" />
           <div className="wrap flex min-h-[620px] flex-col justify-center py-20">
-            <h2 id="reberon" className="font-display text-xl font-semibold text-emerald-glow">Reberon Hotel, Kapchorwa: our first users</h2>
+            <h2 id="reberon" className="font-display text-xl font-bold text-emerald-glow">Reberon Hotel, Kapchorwa: our first users</h2>
             {quote?.permission && (
               <figure className="mt-6">
-                <blockquote className="max-w-[24ch] font-serif text-4xl leading-tight text-softwhite sm:text-[3.4rem]">“{quote.text}”</blockquote>
+                <blockquote className="max-w-[24ch] font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-softwhite sm:text-[3.4rem]">“{quote.text}”</blockquote>
                 <figcaption className="mt-7 text-lg text-softwhite">{quote.name}, {quote.role}</figcaption>
               </figure>
             )}
             <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-platinum">Twenty rooms, a restaurant, a bar, a health club and a conference hall, in the highlands where the line can drop. The House was shaped there first.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <DemoOnWhatsApp label="I want this for my business" showMe="how Reberon Hotel uses it" />
-              <Link href="/work/reberon-hotel" className="btn btn-line bg-obsidian/50">Read the Reberon story</Link>
+              <Link href="/work/reberon-hotel" className="btn btn-line">Read the Reberon story</Link>
             </div>
           </div>
         </section>
@@ -131,7 +148,7 @@ export default function TheHousePage() {
             <dl className="border-t border-white/20">
               {promises.map((p) => (
                 <div key={p.title} className="grid gap-2 border-b border-white/20 py-6 sm:grid-cols-[1fr_1.4fr] sm:gap-8">
-                  <dt className="font-display text-xl font-semibold text-softwhite">{p.title}</dt>
+                  <dt className="font-display text-xl font-bold text-softwhite">{p.title}</dt>
                   <dd className="leading-relaxed text-platinum">{p.text}</dd>
                 </div>
               ))}
@@ -139,14 +156,14 @@ export default function TheHousePage() {
           </div>
         </section>
 
-        <section aria-labelledby="start" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="start" className="bg-graphite py-20 sm:py-28">
           <div className="wrap">
             <h2 id="start" className="h-section">From the first hour to the first sale</h2>
             <p className="lead mt-5">Nine short steps set up a new business. Leave any of them and come back: The House remembers where you were.</p>
             <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {start.map((s) => (
-                <li key={s.title} className="border-t-2 border-emerald-deep pt-5">
-                  <h3 className="font-display text-2xl font-semibold text-softwhite">{s.title}</h3>
+                <li key={s.title} className="tile">
+                  <h3 className="font-display text-2xl font-bold text-softwhite">{s.title}</h3>
                   <p className="mt-2.5 leading-relaxed text-platinum">{s.text}</p>
                 </li>
               ))}

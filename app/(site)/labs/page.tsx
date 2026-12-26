@@ -29,23 +29,23 @@ export default function LabsPage() {
       <section aria-labelledby="questions" className="py-20 sm:py-32">
         <div className="wrap">
           <h2 id="questions" className="h-page max-w-[16ch]">The questions we are working on</h2>
-          <ul className="mt-14">
+          <ul className="mt-14 grid gap-4">
             {questions.map((q) => (
-              <li key={q.title} className="grid gap-3 border-t border-white/20 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-                <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-softwhite sm:text-[2rem]">{q.title}</h3>
+              <li key={q.title} className="tile grid gap-3 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
+                <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-softwhite sm:text-[1.75rem]">{q.title}</h3>
                 <p className="max-w-[52ch] text-lg leading-relaxed text-platinum">{q.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section aria-labelledby="doing" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+      <section aria-labelledby="doing" className="bg-graphite py-20 sm:py-28">
         <div className="wrap">
           <h2 id="doing" className="h-section">What the Labs are for</h2>
-          <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2">
             {doing.map((d) => (
-              <li key={d.title} className="border-t-2 border-emerald-deep pt-5">
-                <h3 className="font-display text-xl font-semibold text-softwhite sm:text-2xl">{d.title}</h3>
+              <li key={d.title} className="tile">
+                <h3 className="font-display text-xl font-bold text-softwhite sm:text-2xl">{d.title}</h3>
                 <p className="mt-2.5 text-lg leading-relaxed text-platinum">{d.text}</p>
               </li>
             ))}

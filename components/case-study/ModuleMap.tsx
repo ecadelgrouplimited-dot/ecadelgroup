@@ -24,7 +24,7 @@ export default function ModuleMap({ groups, label }: { groups: ModuleGroup[]; la
   };
 
   return (
-    <div className="grid border border-white/15 bg-obsidian lg:grid-cols-[300px_1fr]">
+    <div className="grid overflow-hidden rounded-[18px] border border-white/15 bg-obsidian lg:grid-cols-[300px_1fr]">
       <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="grid grid-cols-1 border-b border-white/15 sm:grid-cols-2 lg:grid-cols-1 lg:border-b-0 lg:border-r">
         {groups.map((g, i) => (
           <button key={g.name} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab"

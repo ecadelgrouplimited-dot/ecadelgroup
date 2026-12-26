@@ -27,12 +27,12 @@ const config: Config = {
         white: "rgb(var(--c-line) / <alpha-value>)",
         // Fixed in both themes, for use over photographs.
         snow: "#FFFFFF",
-        ink: "#060608",
+        ink: "#0A211D",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        serif: ["var(--font-jakarta)", "system-ui", "sans-serif"], // quotes
       },
       backgroundImage: {
         "grid-pattern":

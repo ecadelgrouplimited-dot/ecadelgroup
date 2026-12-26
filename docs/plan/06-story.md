@@ -14,18 +14,20 @@ Client projects are proof. They never set the limit of what we offer. A service 
 
 ## How it looks
 
+The home page opens with real work gliding by, then a film of The House. The street comes after it.
+
 One street in Kampala, drawn in `components/story/Skyline.tsx`. Five things happen to it, and the buildings keep working through all of them.
 
-| Reality | What changes | Colour |
+| Reality | What changes | Sky |
 | --- | --- | --- |
-| Blackout | Grid lights fail, stars come out | Gold |
-| No signal | The mast loses its waves, the places stay linked to each other | Blue |
-| Rain and bad roads | Storm, flooded road | Teal |
-| Mobile Money and cash | Payments travel from a customer's phone | Yellow |
-| Many languages | Greetings in seven languages | Coral |
+| Blackout | Grid lights fail, stars come out | Night green |
+| No signal | The mast loses its waves, the places stay linked to each other | Blue green |
+| Rain and bad roads | Storm, flooded road | Grey green |
+| Mobile Money and cash | Payments travel from a customer's phone | Lamp yellow |
+| Many languages | Greetings in seven languages | Dusk |
 
 - The home page moves through them every eight seconds. Choosing one stops the movement for good. There is a pause button.
-- The reality on show colours the **whole page**. Inner pages use the one their subject has to survive: transport gets rain, finance gets Mobile Money. Set it with `reality` on `PageHeader`.
+- The reality on show changes the **sky** only. The accent colour is the same on every page. Inner pages use the one their subject has to survive: transport gets rain, finance gets Mobile Money. Set it with `reality` on `PageHeader`.
 - Words are in `lib/realities.ts`, colours in `app/globals.css` under "Realities", drawings in `components/story/Weather.tsx`.
 - Client pages keep the client's own colour.
 - `.night` keeps a section dark in both themes.

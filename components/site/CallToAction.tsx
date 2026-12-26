@@ -6,13 +6,13 @@ export default function CallToAction({ heading, text, subject, primaryLabel = "S
   heading: string; text: string; subject: string; primaryLabel?: string;
 }) {
   return (
-    <section aria-labelledby="next-step" className="night nightfall py-20 sm:py-28">
-      <div className="wrap grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <section aria-labelledby="next-step" className="night py-24 text-center sm:py-32">
+      <div className="wrap flex flex-col items-center gap-9">
         <div>
-          <h2 id="next-step" className="h-page max-w-[16ch]">{heading}</h2>
-          <p className="lead mt-5 !text-platinum">{text}</p>
+          <h2 id="next-step" className="h-page mx-auto max-w-[18ch]">{heading}</h2>
+          <p className="lead mx-auto mt-5 !text-platinum">{text}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <Link href={briefLink(subject)} className="btn btn-main">{primaryLabel}</Link>
           <a href={whatsappLink(`Hello Ecadel Group, I would like to talk about: ${subject}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-line">
             <WhatsAppIcon /> Chat on WhatsApp

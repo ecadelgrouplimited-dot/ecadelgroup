@@ -14,7 +14,7 @@ function Place({ place, cut, setup }: { place: (typeof places)[number]; cut: boo
   const now = cut ? place.cut[setup] : { state: "on" as CutState, text: place.normal };
   const lit = now.state === "on";
   return (
-    <li className={`border p-5 transition-colors duration-500 ${lit ? "border-emerald-deep/60 bg-emerald-deep/[0.09]" : "border-white/20 bg-obsidian/60"}`}>
+    <li className={`rounded-[14px] border p-5 transition-colors duration-500 ${lit ? "border-emerald-deep/60 bg-emerald-deep/[0.09]" : "border-white/20 bg-obsidian/60"}`}>
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-3 font-display text-lg font-semibold text-softwhite"><Icon name={place.icon} size={20} className={lit ? "text-emerald-glow" : "text-platinum"} />{place.name}</span>
         <span className={`flex items-center gap-2 text-sm ${lit ? "text-emerald-glow" : "text-platinum"}`}>
@@ -37,7 +37,7 @@ export default function CablePull() {
   return (
     <div>
       <div className="grid items-stretch lg:grid-cols-[1.7fr_190px_1fr]">
-        <section aria-label="Your building" className={`border-2 p-5 transition-[border-color,box-shadow] duration-700 sm:p-7 ${cut ? "border-emerald-deep shadow-glow" : "border-white/25"}`}>
+        <section aria-label="Your building" className={`rounded-[22px] border-2 p-5 transition-[border-color,box-shadow] duration-700 sm:p-7 ${cut ? "border-emerald-deep shadow-glow" : "border-white/25"}`}>
           <h3 className="mb-5 font-display text-xl font-semibold text-softwhite">Your building</h3>
           <ul className="grid gap-3 sm:grid-cols-2">{inside.map((p) => <Place key={p.name} place={p} cut={cut} setup={setup} />)}</ul>
         </section>
@@ -50,7 +50,7 @@ export default function CablePull() {
           </button>
         </div>
 
-        <section aria-label="Outside" className="border-2 border-dashed border-white/25 p-5 sm:p-7">
+        <section aria-label="Outside" className="rounded-[22px] border-2 border-dashed border-white/25 p-5 sm:p-7">
           <h3 className="mb-5 font-display text-xl font-semibold text-softwhite">Out in the world</h3>
           <ul className="grid gap-3">{outside.map((p) => <Place key={p.name} place={p} cut={cut} setup={setup} />)}</ul>
         </section>

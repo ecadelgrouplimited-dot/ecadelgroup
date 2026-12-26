@@ -6,7 +6,7 @@ import type { Platform } from "@/lib/platforms";
 
 function SafeRoadMockup() {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center gap-2 px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex gap-1.5">
@@ -61,7 +61,7 @@ function SafeRoadMockup() {
 
 function SBBMockup() {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center justify-between px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ function SBBMockup() {
 
 function PAMEMockup() {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center gap-2 px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex gap-1.5">
@@ -213,7 +213,7 @@ function PAMEMockup() {
 
 function HapaMockup() {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center gap-2 px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex gap-1.5">
@@ -282,7 +282,7 @@ function HapaMockup() {
 
 function ProseqMockup() {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center gap-2 px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex gap-1.5">
@@ -340,7 +340,7 @@ const KAZI_APPS = [
 
 function KaziOSMockup() {
   return (
-    <div className="relative w-full rounded-sm overflow-hidden bg-carbon border border-white/5"
+    <div className="relative w-full rounded-[18px] overflow-hidden bg-carbon border border-white/5"
       style={{ boxShadow: "0 20px 60px rgb(var(--c-shadow) / 0.5)" }}>
       <div className="flex items-center gap-2 px-4 py-3 bg-graphite border-b border-white/5">
         <div className="flex gap-1.5">

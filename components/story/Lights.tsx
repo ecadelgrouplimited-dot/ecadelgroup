@@ -32,10 +32,10 @@ export default function Lights({ rings }: { rings: string[] }) {
         {rings.map((d, i) => <path key={i} d={d} className="light-ring fill-emerald-glow" style={{ opacity: i <= active ? 1 : 0 }} />)}
       </svg>
       <div>
-        <div role="tablist" aria-label="Size of system" onKeyDown={onKeyDown} className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Size of system" onKeyDown={onKeyDown} className="flex flex-wrap gap-2.5">
           {sizes.map((s, i) => (
             <button key={s.name} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}
-              className="min-h-[48px] border border-white/25 px-4 font-display text-base text-softwhite transition-colors hover:border-emerald-glow aria-selected:border-emerald-deep aria-selected:bg-emerald-deep aria-selected:font-semibold aria-selected:text-obsidian">
+              className="pill">
               {s.name}
             </button>
           ))}
@@ -44,7 +44,7 @@ export default function Lights({ rings }: { rings: string[] }) {
           {/* Stacked in one cell, so the page does not jump between sizes. */}
           {sizes.map((s, i) => (
             <div key={s.name} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} tabIndex={i === active ? 0 : -1} className={`col-start-1 row-start-1 pt-9 ${i === active ? "" : "invisible"}`}>
-              <h3 className="font-display text-3xl font-bold tracking-tight text-softwhite sm:text-4xl">{s.title}</h3>
+              <h3 className="font-display text-3xl font-extrabold tracking-tight text-softwhite sm:text-4xl">{s.title}</h3>
               <p className="lead mt-3">{s.text}</p>
               <ul className="mt-7 border-t border-white/20">{s.examples.map((x) => <li key={x} className="border-b border-white/20 py-3.5 text-lg text-softwhite">{x}</li>)}</ul>
             </div>

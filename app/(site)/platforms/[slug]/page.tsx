@@ -43,7 +43,7 @@ export default async function PlatformPage({ params }: Props) {
         )}
       </PageHeader>
       {p.visual === "akili" ? <AkiliDetails /> : (
-        <section aria-labelledby="about-product" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="about-product" className="bg-graphite py-20 sm:py-28">
           <div className="wrap grid items-center gap-14 lg:grid-cols-2">
             <div>
               <h2 id="about-product" className="h-section">{live ? "What it does" : "What we are building"}</h2>

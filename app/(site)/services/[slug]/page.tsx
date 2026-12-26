@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: Props) {
       <PageHeader trail={[{ label: "Services", href: "/services" }, { label: s.name, href: `/services/${s.slug}` }]} title={s.headline} intro={s.intro} place={s.place}>
         <Link href={briefLink(s.callToAction.subject)} className="btn btn-main mt-9">{s.callToAction.primaryLabel ?? "Send a short brief"}</Link>
       </PageHeader>
-      <section aria-labelledby="included" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+      <section aria-labelledby="included" className="bg-graphite py-20 sm:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-[1.9fr_1fr] lg:gap-20">
           <div>
             <h2 id="included" className="h-section">What’s included</h2>
@@ -48,15 +48,15 @@ export default async function ServicePage({ params }: Props) {
               ))}
             </ul>
           </div>
-          <aside aria-labelledby="good-for" className="self-start border border-white/15 bg-obsidian p-7 lg:sticky lg:top-28">
-            <h2 id="good-for" className="font-display text-xl font-semibold text-softwhite">A good fit for</h2>
+          <aside aria-labelledby="good-for" className="tile self-start lg:sticky lg:top-28">
+            <h2 id="good-for" className="font-display text-xl font-bold text-softwhite">A good fit for</h2>
             <ul className="mt-4 space-y-3 text-platinum/90">{s.goodFor.map((g) => <li key={g}>{g}</li>)}</ul>
           </aside>
         </div>
       </section>
       <section aria-labelledby="blackout" className="night bg-obsidian py-20 sm:py-28">
         <div className="wrap">
-          <h2 id="blackout" className="font-display text-xl font-semibold text-emerald-glow">When the power goes</h2>
+          <h2 id="blackout" className="font-display text-xl font-bold text-emerald-glow">When the power goes</h2>
           <p className="mt-5 max-w-[28ch] font-display text-3xl font-bold leading-[1.15] tracking-tight text-softwhite sm:text-5xl">{s.blackout}</p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
             <ul>
               {own.map((p) => (
                 <li key={p.slug} className="group relative border-t border-white/20 py-6">
-                  <h3 className="font-display text-2xl font-semibold text-softwhite group-hover:text-emerald-glow"><Link href={`/platforms/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
+                  <h3 className="font-display text-2xl font-bold text-softwhite group-hover:text-emerald-glow"><Link href={`/platforms/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
                   <p className="mt-1.5 leading-relaxed text-platinum">{p.summary}</p>
                   <p className="mt-1.5 text-sm text-emerald-glow">{p.stage}</p>
                 </li>

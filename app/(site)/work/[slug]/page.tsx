@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
       <Challenge challenge={p.challenge} highlights={p.highlights} />
       <Built built={p.built} />
       {p.modules && (
-        <section aria-labelledby="modules" className="border-t border-white/10 bg-graphite py-20 sm:py-28">
+        <section aria-labelledby="modules" className="bg-graphite py-20 sm:py-28">
           <div className="wrap">
             <h2 id="modules" className="h-section">{p.modules.heading}</h2>
             <p className="lead mb-12 mt-5">{p.modules.intro}</p>

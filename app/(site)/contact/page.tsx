@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function ContactPage() {
   return (
-    <div className="night nightfall">
+    <div className="night">
       <div className="wrap pt-6"><Breadcrumbs trail={[{ label: "Contact", href: "/contact" }]} /></div>
       <Contact />
     </div>
