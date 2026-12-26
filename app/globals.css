@@ -368,3 +368,17 @@ dialog::backdrop { background: rgb(6 6 8 / 0.88); }
   }
 }
 @keyframes switch-on { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* ── The House HMS: its own colours, ink and paper with a lit door ─────────── */
+.the-house {
+  --c-page: 11 30 27; --c-surface: 16 43 38; --c-raised: 23 58 51; --c-text: 245 246 244; --c-text-2: 200 214 209;
+  --c-gold: 242 181 68; --c-gold-2: 250 202 110; --gold: rgb(var(--c-gold)); --gold-light: rgb(var(--c-gold-2)); --cream: rgb(var(--c-text)); --obsidian: rgb(var(--c-page));
+  background-color: rgb(var(--c-page)); color: rgb(var(--c-text));
+}
+:root[data-theme="light"] .the-house { --c-page: 245 246 244; --c-surface: 229 238 234; --c-raised: 255 255 255; --c-text: 16 43 38; --c-text-2: 52 74 68; --c-gold: 11 107 91; --c-gold-2: 8 86 73; --c-line: 16 48 43; }
+.the-house .night, :root[data-theme="light"] .the-house .night { --c-page: 16 48 43; --c-surface: 23 62 55; --c-raised: 30 74 66; --c-text: 245 246 244; --c-text-2: 206 220 215; --c-gold: 242 181 68; --c-gold-2: 250 202 110; --c-line: 255 255 255; }
+/* A pulled cable: two ends with a gap between them. */
+.cable-cut { background: linear-gradient(to bottom, rgb(var(--c-gold)) 14%, transparent 14% 86%, rgb(var(--c-line) / 0.35) 86%); }
+@media (min-width: 1024px) { .cable-cut { background: linear-gradient(to right, rgb(var(--c-gold)) 8%, transparent 8% 92%, rgb(var(--c-line) / 0.35) 92%); } }
+@media (prefers-reduced-motion: no-preference) { .door-glow { animation: door 6s ease-in-out infinite; } }
+@keyframes door { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }

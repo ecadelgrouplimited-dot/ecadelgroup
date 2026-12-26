@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 const places: Record<string, ScenePlace> = { "smart-business-book": "shop", "kazi-os": "school", "saferoad-ug": "depot", hapa: "shop", proseq: "clinic" };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => platforms.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => platforms.filter((p) => !p.ownPage).map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPlatform((await params).slug);
@@ -50,7 +50,7 @@ export default async function PlatformPage({ params }: Props) {
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-platinum/90">{p.description.map((d) => <p key={d}>{d}</p>)}</div>
               <ul className="mt-9 grid gap-x-8 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="border-t border-white/15 py-3 text-softwhite">{f}</li>)}</ul>
             </div>
-            <PlatformVisual visual={p.visual} />
+            {p.visual && <PlatformVisual visual={p.visual} />}
           </div>
         </section>
       )}

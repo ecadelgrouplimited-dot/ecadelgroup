@@ -56,7 +56,7 @@ export default function Home() {
         <div className="wrap flex min-h-[620px] flex-col justify-center py-20">
           <h2 id="proof" className="h-page max-w-[16ch]">On Mount Elgon the internet drops. The hotel doesn’t stop.</h2>
           <p className="lead mt-6 !max-w-[50ch] !text-softwhite">Reberon Hotel runs its rooms, restaurant, bar, stores and staff on one system. When the connection goes, reception and the tills keep working.</p>
-          <div><Link href={`/work/${lead.slug}`} className="btn btn-main mt-9">Read the Reberon story</Link></div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link href="/platforms/the-house-hms" className="btn btn-main">See The House, its system</Link><Link href={`/work/${lead.slug}`} className="btn btn-line bg-obsidian/50">Read the Reberon story</Link></div>
         </div>
       </section>
 

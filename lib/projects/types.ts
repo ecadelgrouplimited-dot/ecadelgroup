@@ -36,7 +36,7 @@ export type ClientProject = {
   highlights?: { value: string; label: string }[];
   challenge: { heading: string; paragraphs: string[] };
   built: { heading: string; items: { title: string; text: string; image?: Picture }[] };
-  modules?: { heading: string; intro: string; groups: ModuleGroup[] };
+  modules?: { heading: string; intro: string; groups: ModuleGroup[]; more?: { label: string; href: string } };
   different?: { heading: string; items: { title: string; text: string }[] };
   day?: { heading: string; image?: Picture; steps: { time: string; text: string }[] };
   results?: { label: string; before?: string; after: string; period: string; source: string }[];

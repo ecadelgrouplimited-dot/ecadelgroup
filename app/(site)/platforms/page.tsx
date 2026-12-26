@@ -5,8 +5,8 @@ import PlatformList from "@/components/site/PlatformList";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our platforms: Akili OS, Smart Business Book, Kazi OS and more",
-  description: "Software products owned and run by Ecadel Group, including Akili OS, Smart Business Book and Kazi OS, all available now, and more in development.",
+  title: "Our platforms: The House HMS, Akili OS, Kazi OS and more",
+  description: "Software products owned and run by Ecadel Group, including The House HMS for hotels, Akili OS, Smart Business Book and Kazi OS, with more in development.",
   path: "/platforms",
 });
 

@@ -5,12 +5,15 @@ export type Platform = {
   name: string;
   tagline: string;
   /** Short state shown on the card. */
-  stage: "Available now" | "In development";
+  stage: "Available now" | "Open for demos" | "In development";
+  /** Has a page of its own in app/(site)/platforms, and a large card in the list. */
+  ownPage?: true;
+  image?: { src: string; alt: string };
   summary: string;
   description: string[];
   features: string[];
   /** Which illustration in FlagshipProjects.tsx to draw. */
-  visual: "sbb" | "pame" | "saferoad" | "hapa" | "proseq" | "akili" | "kazi";
+  visual?: "sbb" | "pame" | "saferoad" | "hapa" | "proseq" | "akili" | "kazi";
   url?: string;
   docs?: string;
   category: string;
@@ -20,6 +23,20 @@ export type Platform = {
 };
 
 const all: Platform[] = [
+  {
+    slug: "the-house-hms",
+    ownPage: true,
+    name: "The House HMS",
+    tagline: "Your whole business under one roof",
+    stage: "Open for demos",
+    summary: "A hotel management system for rooms, restaurant, bar, stock, staff and money. When the internet goes, you go on selling. First used at Reberon Hotel.",
+    description: [],
+    features: [],
+    image: { src: "/assets/house/owner-brief.webp", alt: "The Owner Brief in The House, with tonight’s rooms, money collected and what needs attention" },
+    category: "BusinessApplication",
+    os: "Windows, macOS, Linux, Android, iOS",
+    seo: { title: "The House HMS: hotel management system that works offline", description: "Run rooms, restaurant, bar, stock, staff and money on one hotel management system that goes on working without internet. Request a 20-minute demo." },
+  },
   {
     slug: "akili-os",
     name: "Akili OS",

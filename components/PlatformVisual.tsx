@@ -385,7 +385,7 @@ function KaziOSMockup() {
 
 const drawings = { saferoad: SafeRoadMockup, sbb: SBBMockup, pame: PAMEMockup, hapa: HapaMockup, proseq: ProseqMockup, kazi: KaziOSMockup };
 
-export default function PlatformVisual({ visual }: { visual: Platform["visual"] }) {
+export default function PlatformVisual({ visual }: { visual: NonNullable<Platform["visual"]> }) {
   if (visual === "akili") return null;
   const Drawing = drawings[visual];
   if (visual === "kazi") return <Drawing />;

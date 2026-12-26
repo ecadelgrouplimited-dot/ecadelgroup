@@ -16,7 +16,9 @@ export default function WhatsAppButton() {
     // The new page's title can arrive just after the path changes.
     const t = setTimeout(() => {
       const page = document.title.split(" | ")[0];
-      setMessage(pathname === "/" ? plain : `Hello Ecadel Group, I was reading “${page}” on your website and would like to talk about a project.`);
+      // A page can bring its own message.
+      const own = document.querySelector<HTMLElement>("[data-whatsapp]")?.dataset.whatsapp;
+      setMessage(own ?? (pathname === "/" ? plain : `Hello Ecadel Group, I was reading “${page}” on your website and would like to talk about a project.`));
     }, 400);
     return () => clearTimeout(t);
   }, [pathname]);

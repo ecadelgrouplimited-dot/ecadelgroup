@@ -9,6 +9,7 @@ Started 25 December 2026. One goal: **more of the right people start a project c
 | [03 Search and conversion](03-search-and-conversion.md) | Search targets, structured data, calls to action, what to measure |
 | [04 Theme, accessibility, language](04-theme-accessibility-language.md) | Themes, accessibility rules, languages |
 | [06 Story](06-story.md) | **Read first.** Why we exist, how the site tells it, how it looks |
+| [07 The House](07-the-house.md) | The product page: what it may claim, its pictures, its demo requests |
 | [05 Roadmap](05-roadmap.md) | What is done, what is next, what we are waiting for |
 
 ## Rules that apply everywhere

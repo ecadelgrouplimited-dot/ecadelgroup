@@ -25,7 +25,7 @@ const REDUCED_MOTION = ARGS.includes("--reduced-motion");
 const URL_ = ARGS.find((a) => !a.startsWith("--")) || "http://localhost:3100/";
 const PORT = Number(process.env.CHROME_PORT ?? 9333);
 const PAGES = ["/", "/work", "/work/reberon-hotel", "/work/fleets-hq", "/services", "/services/hotel-management-system", "/services/government-and-civic",
-  "/platforms", "/platforms/akili-os", "/about", "/labs", "/contact", "/legal", "/sectors/hotels", "/sw", "/work/neptune-guards", "/work/256-logistics"];
+  "/platforms", "/platforms/akili-os", "/about", "/labs", "/contact", "/legal", "/sectors/hotels", "/sw", "/platforms/the-house-hms", "/work/neptune-guards", "/work/256-logistics"];
 const TABS = 4; // pages measured at the same time
 const WIDTHS = [360, 390, 768, 834, 1024, 1180, 1280, 1440, 1920];
 

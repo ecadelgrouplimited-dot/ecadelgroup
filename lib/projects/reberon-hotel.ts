@@ -88,6 +88,7 @@ export const reberonHotel: ClientProject = {
   modules: {
     heading: "Look inside The House",
     intro: "Every tool the hotel uses sits in one of seven groups. Choose a group to see what is in it.",
+    more: { label: "See The House HMS, and ask for a demo", href: "/platforms/the-house-hms" },
     groups: [
       { name: "Front Desk & Stays", icon: "bell", summary: "Everything about a guest’s stay, from booking to departure.", tools: ["Front Desk", "Bookings", "Room Rack", "Housekeeping", "Guests", "Reviews", "Lost & Found"] },
       { name: "Operations & POS", icon: "utensils", summary: "Restaurant, bar, health club and stores, with the stock behind them.", tools: ["POS", "Tables", "Guest Menu", "Health Club", "Inventory", "Categories", "Units", "Store locations", "Requisitions", "Stock IQ", "Maintenance", "Rounds"] },
@@ -152,5 +153,5 @@ export const reberonHotel: ClientProject = {
     description: "How Ecadel Group built the website, booking engine and hotel management system for Reberon Hotel in Kapchorwa, Uganda.",
     image: `${DIR}/og.jpg`,
   },
-  updated: "2026-12-25",
+  updated: "2026-12-26",
 };

@@ -109,6 +109,7 @@ export const services: Service[] = [
   },
   {
     slug: "hotel-management-system",
+    platforms: ["the-house-hms"],
     group: "run",
     place: "hotel",
     blackout: "Reception checks guests in and the till keeps selling. Everything catches up when the connection returns.",

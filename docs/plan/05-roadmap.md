@@ -30,6 +30,14 @@
 - [x] Reberon review approved and published
 - [x] New mailbox password, so receipts go out again
 
+## Phase 3: The House HMS, 26 December 2026
+
+- [x] A page of its own at `/platforms/the-house-hms` ([07](07-the-house.md)), with short addresses `/the-house` and `/hms`
+- [x] Demo requests with the message already written, by WhatsApp or by email
+- [x] Linked from the home page, platforms, the hotel service and the Reberon story
+- [ ] Prices or plans, once they are decided
+- [ ] A second business using it, and the first one with a server in the building
+
 ## Waiting for someone
 
 - [ ] New password for `alerts@fleetshq.com`, so FLEETS.HQ can email its alerts

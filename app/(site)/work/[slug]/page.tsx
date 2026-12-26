@@ -49,6 +49,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="modules" className="h-section">{p.modules.heading}</h2>
             <p className="lead mb-12 mt-5">{p.modules.intro}</p>
             <ModuleMap groups={p.modules.groups} label={p.modules.heading} />
+            {p.modules.more && <Link href={p.modules.more.href} className="btn btn-main mt-10">{p.modules.more.label}</Link>}
           </div>
         </section>
       )}

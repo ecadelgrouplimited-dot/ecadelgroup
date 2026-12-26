@@ -12,9 +12,9 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(message)}`;
 }
 
-/** Opens the brief form with the subject filled in. */
-export function briefLink(subject: string) {
-  return `/contact?about=${encodeURIComponent(subject)}#brief`;
+/** Opens the brief form with the subject filled in, and the whole message if there is one. */
+export function briefLink(subject: string, message?: string) {
+  return `/contact?about=${encodeURIComponent(subject)}${message ? `&message=${encodeURIComponent(message)}` : ""}#brief`;
 }
 
 export const NAV = [

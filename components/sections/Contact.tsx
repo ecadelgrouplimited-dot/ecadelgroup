@@ -34,8 +34,10 @@ export default function Contact() {
 
   // Links from a project or service page carry their subject: /contact?about=…
   useEffect(() => {
-    const about = new URLSearchParams(window.location.search).get("about")?.slice(0, 80);
-    if (about) setForm((prev) => (prev.message ? prev : { ...prev, message: `I would like to talk about: ${about}.\n\n` }));
+    const query = new URLSearchParams(window.location.search);
+    const about = query.get("about")?.slice(0, 80);
+    const message = query.get("message")?.slice(0, 1000) ?? (about && `I would like to talk about: ${about}.\n\n`);
+    if (message) setForm((prev) => (prev.message ? prev : { ...prev, message }));
   }, []);
 
   const handleScopeSelect = (scopeLabel: string, inquiryType: string) => {

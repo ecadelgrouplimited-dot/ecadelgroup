@@ -7,7 +7,7 @@ import { services } from "@/lib/services";
 import { translations } from "@/lib/translations";
 
 // Update when shared pages change. Client pages carry their own date.
-const UPDATED = "2026-12-25";
+const UPDATED = "2026-12-26";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, lastModified = UPDATED, images?: string[]) => ({ url: abs(path), lastModified, ...(images && { images }) });
