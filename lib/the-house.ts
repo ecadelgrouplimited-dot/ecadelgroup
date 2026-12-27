@@ -13,7 +13,7 @@ export const HOUSE = {
   path: "/platforms/the-house-hms",
   name: "The House HMS",
   overview: "https://thehouse.ecadelgroup.com/the-house-overview.pdf",
-  updated: "2026-12-26",
+  updated: "2026-12-28",
 } as const;
 
 export const ownerBrief = pic("owner-brief", "The Owner Brief: rooms sold tonight, money collected today, money owed, and what needs the owner’s attention", 1125);
@@ -46,10 +46,12 @@ export const team: ScreenStep[] = [
 
 export const roles: ScreenStep[] = [
   { title: "Front desk", text: "Who arrives, who stays, who leaves, and which rooms are ready. Walk-ins, room moves and late arrivals are on the same screen.", picture: pic("front-desk", "The front desk screen, with today’s arrivals and a live board of rooms marked clean, dirty or occupied", 1125) },
-  { title: "Kitchen and bar", text: "Orders ring and appear in turn, with the time each has waited. Notes such as “no chilli” stand out.", picture: pic("kitchen", "The kitchen screen, with new orders on the left and columns for cooking and ready to serve", 1125) },
+  { title: "Kitchen", text: "Orders ring and appear in turn, with the time each has waited. Notes such as “no chilli” stand out.", picture: pic("kitchen", "The kitchen screen, with new orders on the left and columns for cooking and ready to serve", 1125) },
+  { title: "Bar", text: "Who ordered first? The bar’s screen says who is next, and an order stays there until it is served, even when it is already paid.", picture: pic("bar", "The bar’s order line, with the next order to serve marked and how many are waiting behind it", 1125) },
   { title: "Stores", text: "Scan deliveries and counts with a phone. A department asks, a manager approves, and both names are on what is handed over.", picture: pic("stores", "The stock list, with what is on hand, the lowest level allowed and the cost of each item", 1125) },
   { title: "Guards and supervisors", text: "Staff scan a sticker at the gate, the generator or the kitchen, and answer a few questions. You know somebody was there.", picture: pic("rounds", "Duty rounds on a phone, with a button to scan a sticker and a list of places to check", 1248, true, 624) },
   { title: "Owner, at night", text: "Close the Day finds what was forgotten while people still remember it: open bills, late guests, cash that does not match.", picture: pic("close-day", "Close the Day, listing guests and bills to settle beside the day’s figures", 1125) },
+  { title: "Owner, checking the sales", text: "The Sales Ledger lists every item sold, by department, person or day, and follows it to the money. Bills left open, cancelled or given free are named.", picture: pic("sales-ledger", "The Sales Ledger: from everything sold down to the money collected, beside a list of checks that all agree", 1125) },
 ];
 
 /** What happens when the line is cut. From "When the internet is gone" in the owner's manual and docs/product/onsite-server.md. */
